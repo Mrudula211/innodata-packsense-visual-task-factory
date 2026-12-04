@@ -1,0 +1,519 @@
+{
+  "spec": {
+    "products": {
+      "A": {
+        "servings": 5,
+        "sugar": 8,
+        "fibre": 3,
+        "contains": "MILK",
+        "traces": "PEANUT",
+        "opened": "Cool, dry place",
+        "sealed": "Cool, dry place"
+      },
+      "B": {
+        "servings": 6,
+        "sugar": 9,
+        "fibre": 1,
+        "contains": "PEANUT",
+        "traces": "PEANUT",
+        "opened": "Refrigerate",
+        "sealed": "Cool, dry place"
+      }
+    },
+    "target": "A",
+    "hazard": "PEANUT",
+    "family": "nutrition",
+    "brand": "Tansel",
+    "flavour": "Orchard oat",
+    "order": [
+      "B",
+      "A"
+    ],
+    "palette": 2,
+    "swap_rows": false,
+    "angle": -2,
+    "scale": 0.8,
+    "blur": 0.35,
+    "seal": null
+  },
+  "fields": [
+    {
+      "pack": "B",
+      "key": "identity",
+      "text": "PACK B",
+      "box": [
+        70,
+        221,
+        170,
+        239
+      ],
+      "origin": [
+        70,
+        221
+      ],
+      "size": 24,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "servings",
+      "text": "6 servings per pack",
+      "box": [
+        264,
+        222,
+        496,
+        242
+      ],
+      "origin": [
+        264,
+        222
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "sugar_label",
+      "text": "Total sugars",
+      "box": [
+        70,
+        370,
+        216,
+        390
+      ],
+      "origin": [
+        70,
+        370
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "sugar",
+      "text": "9 g",
+      "box": [
+        445,
+        370,
+        487,
+        393
+      ],
+      "origin": [
+        445,
+        370
+      ],
+      "size": 24,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "fibre_label",
+      "text": "Fibre",
+      "box": [
+        70,
+        413,
+        130,
+        429
+      ],
+      "origin": [
+        70,
+        413
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "fibre",
+      "text": "1 g",
+      "box": [
+        445,
+        413,
+        487,
+        436
+      ],
+      "origin": [
+        445,
+        413
+      ],
+      "size": 24,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "contains_label",
+      "text": "Contains",
+      "box": [
+        70,
+        515,
+        173,
+        531
+      ],
+      "origin": [
+        70,
+        515
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "contains",
+      "text": "PEANUT",
+      "box": [
+        296,
+        515,
+        401,
+        532
+      ],
+      "origin": [
+        296,
+        515
+      ],
+      "size": 23,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "traces_label",
+      "text": "Shared facility",
+      "box": [
+        70,
+        554,
+        240,
+        574
+      ],
+      "origin": [
+        70,
+        554
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "traces",
+      "text": "PEANUT",
+      "box": [
+        296,
+        554,
+        401,
+        571
+      ],
+      "origin": [
+        296,
+        554
+      ],
+      "size": 23,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "sealed_label",
+      "text": "Before opening",
+      "box": [
+        70,
+        649,
+        244,
+        668
+      ],
+      "origin": [
+        70,
+        649
+      ],
+      "size": 20,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "sealed",
+      "text": "Cool, dry place",
+      "box": [
+        295,
+        649,
+        481,
+        671
+      ],
+      "origin": [
+        295,
+        649
+      ],
+      "size": 22,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "opened_label",
+      "text": "After opening",
+      "box": [
+        70,
+        686,
+        226,
+        705
+      ],
+      "origin": [
+        70,
+        686
+      ],
+      "size": 20,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "opened",
+      "text": "Refrigerate",
+      "box": [
+        295,
+        686,
+        439,
+        708
+      ],
+      "origin": [
+        295,
+        686
+      ],
+      "size": 22,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "identity",
+      "text": "PACK A",
+      "box": [
+        640,
+        221,
+        741,
+        239
+      ],
+      "origin": [
+        640,
+        221
+      ],
+      "size": 24,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "servings",
+      "text": "5 servings per pack",
+      "box": [
+        834,
+        222,
+        1066,
+        242
+      ],
+      "origin": [
+        834,
+        222
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "sugar_label",
+      "text": "Total sugars",
+      "box": [
+        640,
+        370,
+        786,
+        390
+      ],
+      "origin": [
+        640,
+        370
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "sugar",
+      "text": "8 g",
+      "box": [
+        1015,
+        370,
+        1057,
+        393
+      ],
+      "origin": [
+        1015,
+        370
+      ],
+      "size": 24,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "fibre_label",
+      "text": "Fibre",
+      "box": [
+        640,
+        413,
+        700,
+        429
+      ],
+      "origin": [
+        640,
+        413
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "fibre",
+      "text": "3 g",
+      "box": [
+        1015,
+        413,
+        1057,
+        436
+      ],
+      "origin": [
+        1015,
+        413
+      ],
+      "size": 24,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "contains_label",
+      "text": "Contains",
+      "box": [
+        640,
+        515,
+        743,
+        531
+      ],
+      "origin": [
+        640,
+        515
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "contains",
+      "text": "MILK",
+      "box": [
+        866,
+        515,
+        932,
+        532
+      ],
+      "origin": [
+        866,
+        515
+      ],
+      "size": 23,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "traces_label",
+      "text": "Shared facility",
+      "box": [
+        640,
+        554,
+        810,
+        574
+      ],
+      "origin": [
+        640,
+        554
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "traces",
+      "text": "PEANUT",
+      "box": [
+        866,
+        554,
+        971,
+        571
+      ],
+      "origin": [
+        866,
+        554
+      ],
+      "size": 23,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "sealed_label",
+      "text": "Before opening",
+      "box": [
+        640,
+        649,
+        814,
+        668
+      ],
+      "origin": [
+        640,
+        649
+      ],
+      "size": 20,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "sealed",
+      "text": "Cool, dry place",
+      "box": [
+        865,
+        649,
+        1051,
+        671
+      ],
+      "origin": [
+        865,
+        649
+      ],
+      "size": 22,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "opened_label",
+      "text": "After opening",
+      "box": [
+        640,
+        686,
+        796,
+        705
+      ],
+      "origin": [
+        640,
+        686
+      ],
+      "size": 20,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "opened",
+      "text": "Cool, dry place",
+      "box": [
+        865,
+        686,
+        1051,
+        708
+      ],
+      "origin": [
+        865,
+        686
+      ],
+      "size": 22,
+      "face": "Sans-Bold"
+    }
+  ],
+  "masks": [],
+  "png_sha256": "9570b61d01fe3f355c7a2f4d29f392b8c5dfccc10cf7999923779eb92af4729d"
+}

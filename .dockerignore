@@ -1,0 +1,9 @@
+.git
+.work
+.venv
+**/__pycache__
+.env*
+build
+dist
+submission
+

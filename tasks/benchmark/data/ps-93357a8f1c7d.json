@@ -1,0 +1,519 @@
+{
+  "spec": {
+    "products": {
+      "A": {
+        "servings": 7,
+        "sugar": 1,
+        "fibre": 4,
+        "contains": "MILK",
+        "traces": "SESAME",
+        "opened": "Cool, dry place",
+        "sealed": "Cool, dry place"
+      },
+      "B": {
+        "servings": 6,
+        "sugar": 9,
+        "fibre": 4,
+        "contains": "SESAME",
+        "traces": "SESAME",
+        "opened": "Refrigerate",
+        "sealed": "Cool, dry place"
+      }
+    },
+    "target": "B",
+    "hazard": "SESAME",
+    "family": "storage",
+    "brand": "Mirren",
+    "flavour": "Cocoa rye",
+    "order": [
+      "A",
+      "B"
+    ],
+    "palette": 0,
+    "swap_rows": true,
+    "angle": 2,
+    "scale": 0.75,
+    "blur": 0.35,
+    "seal": null
+  },
+  "fields": [
+    {
+      "pack": "A",
+      "key": "identity",
+      "text": "PACK A",
+      "box": [
+        70,
+        221,
+        171,
+        239
+      ],
+      "origin": [
+        70,
+        221
+      ],
+      "size": 24,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "servings",
+      "text": "7 servings per pack",
+      "box": [
+        264,
+        222,
+        496,
+        242
+      ],
+      "origin": [
+        264,
+        222
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "fibre_label",
+      "text": "Fibre",
+      "box": [
+        70,
+        370,
+        130,
+        386
+      ],
+      "origin": [
+        70,
+        370
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "fibre",
+      "text": "4 g",
+      "box": [
+        445,
+        370,
+        487,
+        393
+      ],
+      "origin": [
+        445,
+        370
+      ],
+      "size": 24,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "sugar_label",
+      "text": "Total sugars",
+      "box": [
+        70,
+        413,
+        216,
+        433
+      ],
+      "origin": [
+        70,
+        413
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "sugar",
+      "text": "1 g",
+      "box": [
+        445,
+        413,
+        487,
+        436
+      ],
+      "origin": [
+        445,
+        413
+      ],
+      "size": 24,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "traces_label",
+      "text": "Shared facility",
+      "box": [
+        70,
+        515,
+        240,
+        535
+      ],
+      "origin": [
+        70,
+        515
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "traces",
+      "text": "SESAME",
+      "box": [
+        296,
+        515,
+        403,
+        532
+      ],
+      "origin": [
+        296,
+        515
+      ],
+      "size": 23,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "contains_label",
+      "text": "Contains",
+      "box": [
+        70,
+        554,
+        173,
+        570
+      ],
+      "origin": [
+        70,
+        554
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "contains",
+      "text": "MILK",
+      "box": [
+        296,
+        554,
+        362,
+        571
+      ],
+      "origin": [
+        296,
+        554
+      ],
+      "size": 23,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "sealed_label",
+      "text": "Before opening",
+      "box": [
+        70,
+        649,
+        244,
+        668
+      ],
+      "origin": [
+        70,
+        649
+      ],
+      "size": 20,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "sealed",
+      "text": "Cool, dry place",
+      "box": [
+        295,
+        649,
+        481,
+        671
+      ],
+      "origin": [
+        295,
+        649
+      ],
+      "size": 22,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "opened_label",
+      "text": "After opening",
+      "box": [
+        70,
+        686,
+        226,
+        705
+      ],
+      "origin": [
+        70,
+        686
+      ],
+      "size": 20,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "opened",
+      "text": "Cool, dry place",
+      "box": [
+        295,
+        686,
+        481,
+        708
+      ],
+      "origin": [
+        295,
+        686
+      ],
+      "size": 22,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "identity",
+      "text": "PACK B",
+      "box": [
+        640,
+        221,
+        740,
+        239
+      ],
+      "origin": [
+        640,
+        221
+      ],
+      "size": 24,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "servings",
+      "text": "6 servings per pack",
+      "box": [
+        834,
+        222,
+        1066,
+        242
+      ],
+      "origin": [
+        834,
+        222
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "fibre_label",
+      "text": "Fibre",
+      "box": [
+        640,
+        370,
+        700,
+        386
+      ],
+      "origin": [
+        640,
+        370
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "fibre",
+      "text": "4 g",
+      "box": [
+        1015,
+        370,
+        1057,
+        393
+      ],
+      "origin": [
+        1015,
+        370
+      ],
+      "size": 24,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "sugar_label",
+      "text": "Total sugars",
+      "box": [
+        640,
+        413,
+        786,
+        433
+      ],
+      "origin": [
+        640,
+        413
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "sugar",
+      "text": "9 g",
+      "box": [
+        1015,
+        413,
+        1057,
+        436
+      ],
+      "origin": [
+        1015,
+        413
+      ],
+      "size": 24,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "traces_label",
+      "text": "Shared facility",
+      "box": [
+        640,
+        515,
+        810,
+        535
+      ],
+      "origin": [
+        640,
+        515
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "traces",
+      "text": "SESAME",
+      "box": [
+        866,
+        515,
+        973,
+        532
+      ],
+      "origin": [
+        866,
+        515
+      ],
+      "size": 23,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "contains_label",
+      "text": "Contains",
+      "box": [
+        640,
+        554,
+        743,
+        570
+      ],
+      "origin": [
+        640,
+        554
+      ],
+      "size": 21,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "contains",
+      "text": "SESAME",
+      "box": [
+        866,
+        554,
+        973,
+        571
+      ],
+      "origin": [
+        866,
+        554
+      ],
+      "size": 23,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "sealed_label",
+      "text": "Before opening",
+      "box": [
+        640,
+        649,
+        814,
+        668
+      ],
+      "origin": [
+        640,
+        649
+      ],
+      "size": 20,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "sealed",
+      "text": "Cool, dry place",
+      "box": [
+        865,
+        649,
+        1051,
+        671
+      ],
+      "origin": [
+        865,
+        649
+      ],
+      "size": 22,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "opened_label",
+      "text": "After opening",
+      "box": [
+        640,
+        686,
+        796,
+        705
+      ],
+      "origin": [
+        640,
+        686
+      ],
+      "size": 20,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "opened",
+      "text": "Refrigerate",
+      "box": [
+        865,
+        686,
+        1009,
+        708
+      ],
+      "origin": [
+        865,
+        686
+      ],
+      "size": 22,
+      "face": "Sans-Bold"
+    }
+  ],
+  "masks": [],
+  "png_sha256": "e341fe6df2092eedbb7e22b00d78651d0d56dc370835a8ee092e4e95fb591a24"
+}

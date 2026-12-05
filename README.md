@@ -6,6 +6,8 @@ Innodata Frontier AI Hackathon 2026 · Track 2
 
 PACKSENSE tests whether a vision-language model can read the correct carton, combine facts across a label, and recognize when the visible evidence is insufficient. Each task contains two fictional packages and one question about a named package. Controlled changes to the artwork let reviewers examine exactly which piece of evidence should change an answer.
 
+**Measured on CPU.** On the ten frozen tasks, fine-tuned ALBEF scored 4/10 and Tesseract OCR with explicit label rules scored 10/10. With blank images both scored 2/10. The reviewer shows each system’s actual reply before and after a fact changes. The report also compares their performance across the 80-task benchmark. [Results and reproduction](submission/evaluation/README.md)
+
 > **Try a final-set task.** Does the Contains line on Pack A list soy? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.
 
 ![Two synthetic cartons with an opaque strip covering Pack A’s allergen declaration](tasks/final/images/ps-b424aec9ec8b.png)
@@ -54,6 +56,8 @@ The validator regenerates each task and compares an answer derived from the pack
 
 | CLI provider | Model or behavior | Verification in the cloud smoke test |
 | --- | --- | --- |
+| `albef` | ALBEF fine-tuned for visual question answering | Completed real CPU inference on the frozen final set and matching blank-image control. |
+| `ocr` | Tesseract English LSTM and label-reading rules | Completed the final image and blank-control runs plus the 80-task benchmark on CPU. |
 | `mock` | Constant abstention | Completed five tasks across all four families. |
 | `smolvlm` | `HuggingFaceTB/SmolVLM2-2.2B-Instruct` | Preflight skipped inference on the CPU-only instance. |
 | `qwen` | `Qwen/Qwen3-VL-4B-Instruct` | GPU preflight blocked model loading. |

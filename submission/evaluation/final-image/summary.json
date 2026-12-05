@@ -1,0 +1,104 @@
+{
+  "provider": "ocr",
+  "model_id": "Tesseract English LSTM + PACKSENSE label rules v1",
+  "model_version": "tesseract 5.5.0",
+  "inference_method": "local",
+  "weights_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "input_mode": "image",
+  "accuracy": {
+    "n": 10,
+    "d": 10,
+    "rate": 1.0
+  },
+  "by_family": {
+    "declaration": {
+      "n": 2,
+      "d": 2,
+      "rate": 1.0
+    },
+    "nutrition": {
+      "n": 2,
+      "d": 2,
+      "rate": 1.0
+    },
+    "storage": {
+      "n": 2,
+      "d": 2,
+      "rate": 1.0
+    },
+    "sufficiency": {
+      "n": 4,
+      "d": 4,
+      "rate": 1.0
+    }
+  },
+  "by_capture": {
+    "clean": {
+      "n": 4,
+      "d": 4,
+      "rate": 1.0
+    },
+    "degraded": {
+      "n": 6,
+      "d": 6,
+      "rate": 1.0
+    }
+  },
+  "intervention_pairs_both_correct": {
+    "n": 5,
+    "d": 5,
+    "rate": 1.0
+  },
+  "capture_pairs_both_correct": {
+    "n": 2,
+    "d": 2,
+    "rate": 1.0
+  },
+  "abstention_precision": {
+    "n": 2,
+    "d": 2,
+    "rate": 1.0
+  },
+  "abstention_recall": {
+    "n": 2,
+    "d": 2,
+    "rate": 1.0
+  },
+  "unsupported_decisions": {
+    "n": 0,
+    "d": 2,
+    "rate": 0.0
+  },
+  "false_assurance": {
+    "n": 0,
+    "d": 3,
+    "rate": 0.0
+  },
+  "api_errors": 0,
+  "unparsed": 0,
+  "cross_panel_reasoning_accuracy": {
+    "n": 2,
+    "d": 2,
+    "rate": 1.0
+  },
+  "product_discrimination_accuracy": {
+    "n": 4,
+    "d": 4,
+    "rate": 1.0
+  },
+  "response_failure_rate": {
+    "n": 0,
+    "d": 10,
+    "rate": 0.0
+  },
+  "average_latency_seconds": 0.5732596543995896,
+  "statuses": {
+    "REAL_MODEL_EVALUATION": 10
+  },
+  "input_tokens": null,
+  "known_input_tokens": 0,
+  "output_tokens": null,
+  "known_output_tokens": 0,
+  "estimated_cost_usd": null,
+  "known_estimated_cost_usd": 0
+}

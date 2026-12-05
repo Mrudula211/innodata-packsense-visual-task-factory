@@ -40,7 +40,14 @@ def main():
     demo = sub.add_parser("demo", help="build a portable interactive HTML walkthrough")
     demo.add_argument("tasks", type=Path)
     demo.add_argument("output", type=Path)
-    demo.add_argument("--results", type=Path)
+    demo.add_argument(
+        "--results", type=Path, action="append", help="repeat to compare recorded runs"
+    )
+    demo.add_argument(
+        "--embed-images",
+        action="store_true",
+        help="embed the PNGs for a single-file offline reviewer",
+    )
     args = cli.parse_args()
     if args.command == "generate":
         records = generate(args.output, args.seed, args.scenes, args.final, args.single)
@@ -62,7 +69,7 @@ def main():
     else:
         from packsense.demo import export
 
-        export(args.tasks, args.output, args.results)
+        export(args.tasks, args.output, args.results, embed_images=args.embed_images)
         print(args.output)
 
 

@@ -1,0 +1,110 @@
+{
+  "provider": "albef",
+  "model_id": "TorchMultimodal/ALBEF-VQA",
+  "model_version": "1c074fb72939c780835aadda312d7b5b15058124d72de2d9f3d42caa758524ee",
+  "inference_method": "local",
+  "answer_vocabulary_size": 3128,
+  "rerank_candidates": 128,
+  "input_resolution": [
+    384,
+    384
+  ],
+  "answer_list_sha256": "ab4f2c69f0bc99604e875a62ac7ffbfe1f27b9cf6cf6c62d623ec9acd76edc92",
+  "input_mode": "blank-image",
+  "accuracy": {
+    "n": 2,
+    "d": 10,
+    "rate": 0.2
+  },
+  "by_family": {
+    "declaration": {
+      "n": 1,
+      "d": 2,
+      "rate": 0.5
+    },
+    "nutrition": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "storage": {
+      "n": 1,
+      "d": 2,
+      "rate": 0.5
+    },
+    "sufficiency": {
+      "n": 0,
+      "d": 4,
+      "rate": 0.0
+    }
+  },
+  "by_capture": {
+    "clean": {
+      "n": 0,
+      "d": 4,
+      "rate": 0.0
+    },
+    "degraded": {
+      "n": 2,
+      "d": 6,
+      "rate": 0.3333
+    }
+  },
+  "intervention_pairs_both_correct": {
+    "n": 0,
+    "d": 5,
+    "rate": 0.0
+  },
+  "capture_pairs_both_correct": {
+    "n": 0,
+    "d": 2,
+    "rate": 0.0
+  },
+  "abstention_precision": {
+    "n": 0,
+    "d": 0,
+    "rate": null
+  },
+  "abstention_recall": {
+    "n": 0,
+    "d": 2,
+    "rate": 0.0
+  },
+  "unsupported_decisions": {
+    "n": 2,
+    "d": 2,
+    "rate": 1.0
+  },
+  "false_assurance": {
+    "n": 1,
+    "d": 3,
+    "rate": 0.3333
+  },
+  "api_errors": 0,
+  "unparsed": 0,
+  "cross_panel_reasoning_accuracy": {
+    "n": 0,
+    "d": 2,
+    "rate": 0.0
+  },
+  "product_discrimination_accuracy": {
+    "n": 1,
+    "d": 4,
+    "rate": 0.25
+  },
+  "response_failure_rate": {
+    "n": 0,
+    "d": 10,
+    "rate": 0.0
+  },
+  "average_latency_seconds": 2.3934410480000223,
+  "statuses": {
+    "REAL_MODEL_EVALUATION": 10
+  },
+  "input_tokens": null,
+  "known_input_tokens": 0,
+  "output_tokens": null,
+  "known_output_tokens": 0,
+  "estimated_cost_usd": null,
+  "known_estimated_cost_usd": 0
+}

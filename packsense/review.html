@@ -1,6 +1,6 @@
 ﻿<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PACKSENSE Â· Evidence review</title>
+<title>PACKSENSE · Evidence review</title>
 <style>
 :root{color-scheme:light;--ink:#182d29;--green:#193e34;--muted:#54685e;--line:#d0d6c9;--paper:#faf9f4;--lime:#e0edac}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif}
@@ -19,6 +19,7 @@ aside{padding:clamp(18px,2.2vw,34px);display:flex;flex-direction:column;gap:17px
 #feedback{font-weight:600;color:#354b22}#proof{background:#eef3df;border-left:4px solid #698330;padding:14px;font-size:15px}
 #proof b{font:700 22px Georgia,serif;display:block;margin:3px 0 8px}.meta{color:var(--muted);font-size:13px}.nav{justify-content:space-between;padding-top:18px}
 #model div{border-top:1px solid var(--line);padding:6px 0;font-size:13px;overflow-wrap:anywhere}
+#model pre{white-space:pre-wrap} #model summary{cursor:pointer}
 @media(max-width:850px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.scene{max-width:100%}main{padding:18px}.nav span{font-size:12px}}
 </style></head><body>
 <header><strong>PACKSENSE</strong><span>Regnum Carya &nbsp; / &nbsp; Track 2</span></header>
@@ -30,26 +31,46 @@ aside{padding:clamp(18px,2.2vw,34px);display:flex;flex-direction:column;gap:17px
 <p id="feedback" role="status"></p><button class="primary" id="reveal" aria-pressed="false">Reveal evidence</button>
 <div id="proof" hidden><span class="cap">Reference answer</span><b id="ref"></b><p id="why"></p><p class="meta" id="check"></p></div>
 <section id="model" hidden aria-label="Recorded model replies"></section></aside></div>
-<div class="nav"><button id="prev">â† Previous</button><span id="meta" class="meta"></span><button id="next">Next â†’</button></div>
+<div class="nav"><button id="prev">← Previous</button><span id="meta" class="meta"></span><button id="next">Next →</button></div>
 </main>
 <script>
 const tasks=/*TASKS*/[];
 const el=id=>document.getElementById(id), ctx=el("marks").getContext("2d");
 const names={nutrition:"Whole-pack arithmetic",declaration:"Declaration binding",storage:"Storage instruction",sufficiency:"Evidence sufficiency"};
 let idx=0,revealed=false;
-tasks.forEach((t,i)=>el("item").add(new Option(String(i+1).padStart(2,"0")+" Â· "+names[t.question_type],i)));
+tasks.forEach((t,i)=>el("item").add(new Option(String(i+1).padStart(2,"0")+" · "+names[t.question_type],i)));
 function mate(axis){const t=tasks[idx];return tasks.findIndex(u=>u.seed===t.seed&&u.question_type===t.question_type&&(axis==="fact"?u.capture===t.capture&&u.intervention!==t.intervention:u.capture!==t.capture&&u.intervention===t.intervention))}
 function draw(){const t=tasks[idx];ctx.clearRect(0,0,1200,788);if(!revealed)return;ctx.save();ctx.translate(600,394);ctx.rotate(-t.checks.rotation_degrees*Math.PI/180);ctx.translate(-600,-394);
 t.checks.required_boxes.forEach(([x,y,r,b],i)=>{ctx.lineWidth=3;ctx.strokeStyle=t.checks.coverage[i]?"#b74918":"#18734e";ctx.strokeRect(x-5,y-5,r-x+10,b-y+10)});ctx.restore()}
 function showEvidence(on){revealed=on;el("proof").hidden=!on;el("model").hidden=!on||!tasks[idx].replies.length;el("reveal").textContent=on?"Hide evidence":"Reveal evidence";el("reveal").setAttribute("aria-pressed",String(on));draw()}
 function select(i){idx=i;const t=tasks[i];el("item").value=i;el("photo").src=t.src;el("q").textContent=t.question;el("family").textContent=names[t.question_type];el("ref").textContent=t.answer;el("why").textContent=t.reason;
-el("check").textContent="Lowest visible glyph overlap: "+(100*t.checks.min_glyph_iou).toFixed(1)+"%.";el("meta").textContent="Seed "+t.seed+" Â· "+t.capture+" capture Â· "+(i+1)+" of "+tasks.length;
+el("check").textContent="Lowest visible glyph overlap: "+(100*t.checks.min_glyph_iou).toFixed(1)+"%.";el("meta").textContent="Seed "+t.seed+" · "+t.capture+" capture · "+(i+1)+" of "+tasks.length;
 el("guess").value="";el("feedback").textContent="";el("twin").disabled=mate("fact")<0;el("twin").textContent=t.question_type==="sufficiency"?"Move the label seal":"Change one fact";el("quality").disabled=mate("capture")<0;el("quality").textContent=t.capture==="clean"?"View degraded capture":"View clean capture";
 el("prev").disabled=i===0;el("next").disabled=i===tasks.length-1;el("model").replaceChildren();
-for(const r of t.replies){const line=document.createElement("div");line.textContent=r.model+" Â· "+r.response+" ("+(r.correct==="1"?"correct":"incorrect")+")";el("model").append(line)}showEvidence(false)}
+for (const reply of t.replies) {
+  const line = document.createElement("div");
+  const title = document.createElement("strong");
+  title.textContent = [reply.model, reply.mode, reply.status].filter(Boolean).join(" · ");
+  line.append(title);
+  const result = document.createElement("p");
+  const verdict = reply.correct === null ? "unscored" : reply.correct ? "correct" : "incorrect";
+  result.textContent = (reply.response ?? "No saved response") + " (" + verdict + ")";
+  line.append(result);
+  if (reply.observed_text) {
+    const details = document.createElement("details");
+    const label = document.createElement("summary");
+    label.textContent = "Inspect recognized text";
+    const text = document.createElement("pre");
+    text.textContent = reply.observed_text.map((panel, n) =>
+      (n === 0 ? "Left carton" : "Right carton") + "\n" + (panel.trim() || "(no text recognized)")
+    ).join("\n\n");
+    details.append(label, text);
+    line.append(details);
+  }
+  el("model").append(line);
+}
+showEvidence(false)}
 function norm(s){const v=String(s).trim().toUpperCase().replace(/^[ .!]+|[ .!]+$/g,"").trim();if(["YES","NO","CANNOT DETERMINE"].includes(v))return v;const n=v.match(/^(\d+)(?:\.0+)?(?:\s*(?:G|GRAMS?))?$/);return n?String(Number(n[1])):null}
 el("score").onsubmit=e=>{e.preventDefault();el("feedback").textContent=norm(el("guess").value)===norm(tasks[idx].answer)?"Correct.":"Incorrect.";showEvidence(true)};
 el("item").onchange=e=>select(+e.target.value);el("reveal").onclick=()=>showEvidence(!revealed);el("prev").onclick=()=>select(idx-1);el("next").onclick=()=>select(idx+1);el("twin").onclick=()=>select(mate("fact"));el("quality").onclick=()=>select(mate("capture"));select(0);
 </script></body></html>
-
-

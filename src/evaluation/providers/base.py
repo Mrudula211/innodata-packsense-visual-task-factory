@@ -14,6 +14,7 @@ class Reply:
     input_tokens: int | None = None
     output_tokens: int | None = None
     truncated: bool = False
+    observed_text: list[str] | None = None
 
 
 class VisionModelProvider(ABC):

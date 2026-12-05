@@ -1,6 +1,7 @@
 """Validate a frozen selection, collect blind replies, then score them independently."""
 
 import json
+from io import BytesIO
 import time
 from collections import Counter
 from datetime import UTC, date, datetime
@@ -121,7 +122,9 @@ def summarize(tasks, receipts):
     return summary
 
 
-def run(folder, output, provider, settings, count=5, approved_usd=None):
+def run(
+    folder, output, provider, settings, count=5, approved_usd=None, *, blank_image=False
+):
     if type(count) is not int or not 0 < count <= settings["max_tasks_per_run"]:
         raise ValueError("Task count exceeds configured range")
     if settings["max_retries"] != 0 or settings["require_cost_approval"] is not True:
@@ -151,7 +154,10 @@ def run(folder, output, provider, settings, count=5, approved_usd=None):
         reason = "Price region differs from invocation region"
     if provider.paid:
         provider.remaining = 0 if reason else count
-    metadata = provider.get_model_metadata()
+    metadata = dict(
+        **provider.get_model_metadata(),
+        input_mode="blank-image" if blank_image else "image",
+    )
     atomic_json(
         output / "run.json",
         dict(
@@ -167,7 +173,11 @@ def run(folder, output, provider, settings, count=5, approved_usd=None):
     )
     receipts = []
     for task, (image, question) in zip(tasks, inputs, strict=True):
+        if blank_image:
+            with Image.open(BytesIO(image)) as source:
+                image = encode(Image.new("RGB", source.size, "white"))
         row = dict(
+            input_png_sha256=digest(image),
             **metadata,
             task_id=task["task_id"],
             pixel_sha256=task["pixel_sha256"],
@@ -194,6 +204,8 @@ def run(folder, output, provider, settings, count=5, approved_usd=None):
                         rates, reply.input_tokens, reply.output_tokens
                     ),
                 )
+                if settings["save_raw_responses"] and reply.observed_text is not None:
+                    row["observed_text"] = reply.observed_text
                 if (
                     not isinstance(reply.text, str)
                     or not reply.text.strip()

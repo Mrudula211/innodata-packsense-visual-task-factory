@@ -109,7 +109,9 @@ def atomic_json(path, data):
     tmp.replace(path)
 
 
-def run(folder, output, model, endpoint, blind=False):
+def run(
+    folder, output, model, endpoint, blind=False, *, approved_usd=None, limits=None
+):
     folder, output = Path(folder), Path(output)
     validate(folder)
     records = rows(folder / "tasks.jsonl")
@@ -119,6 +121,17 @@ def run(folder, output, model, endpoint, blind=False):
         raise ValueError(
             "use localhost for local inference or https://openrouter.ai for event access"
         )
+    if not local:
+        from src.evaluation.costs import authorize, quote
+
+        config_path = (
+            limits or Path(__file__).resolve().parents[1] / "evaluation-limits.json"
+        )
+        settings = json.loads(Path(config_path).read_text())["evaluation"]
+        if len(records) > settings["max_tasks_per_run"]:
+            raise ValueError("Event run exceeds max_tasks_per_run")
+        _, estimate = quote(model, settings, len(records))
+        authorize(settings, estimate, approved_usd)
     key = "" if local else os.environ.get("OPENROUTER_API_KEY")
     if not local and not key:
         raise ValueError("set OPENROUTER_API_KEY for the event endpoint")

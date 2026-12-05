@@ -10,3 +10,5 @@ Freeze the following checks before running a model. Select the ten reported task
 * Measure exact task accuracy, complete twin pairs, clean/degraded pairs, abstention precision and recall, false negative declarations and unsupported answers on concealed declarations. Preserve denominators and raw replies, including failures. Compare the same fixed questions without images.
 * Run a real blind model through an image-and-question-only request. Record local weights separately from any organizer-authorized frontier model. Never substitute oracle output for a model run.
 
+
+[Multi-provider setup, smoke test and report definitions](multimodal-evaluation.md)

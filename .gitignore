@@ -11,3 +11,15 @@ dist/
 *.gguf
 ~$*
 
+!.env.example
+.aws/
+credentials.json
+.cache/
+checkpoints/
+*.safetensors
+pytorch_model*.bin
+evaluation-output/
+*.pt
+*.pth
+*.ckpt
+huggingface/

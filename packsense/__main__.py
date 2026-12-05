@@ -32,6 +32,10 @@ def main():
     run.add_argument("output", type=Path)
     run.add_argument("--model", required=True)
     run.add_argument("--endpoint", default="https://openrouter.ai/api/v1")
+    run.add_argument(
+        "--approve-usd", type=float, help="approved maximum for an event run"
+    )
+    run.add_argument("--limits", type=Path, help="evaluation limits for an event run")
     run.add_argument("--no-image", action="store_true")
     demo = sub.add_parser("demo", help="build a portable interactive HTML walkthrough")
     demo.add_argument("tasks", type=Path)
@@ -46,7 +50,15 @@ def main():
     elif args.command == "evaluate":
         from eval.runner import run as evaluate
 
-        evaluate(args.tasks, args.output, args.model, args.endpoint, args.no_image)
+        evaluate(
+            args.tasks,
+            args.output,
+            args.model,
+            args.endpoint,
+            args.no_image,
+            approved_usd=args.approve_usd,
+            limits=args.limits,
+        )
     else:
         from packsense.demo import export
 

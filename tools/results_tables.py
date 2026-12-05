@@ -90,8 +90,8 @@ def main():
     text = readme.read_text(encoding="utf-8")
     for key, build in BLOCKS.items():
         text = re.sub(
-            rf"(<!-- results:{key} -->\n).*?(\n<!-- /results:{key} -->)",
-            lambda m, build=build: m[1] + build() + m[2],
+            rf"(<!-- results:{key} -->\n).*?(<!-- /results:{key} -->)",
+            lambda m, build=build: m[1] + build() + "\n" + m[2],
             text,
             flags=re.S,
         )

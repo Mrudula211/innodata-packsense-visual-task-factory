@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-c637ac53139d",
+  "prompt": "Does the Contains line on Pack C list mustard? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "f6a8fb576e630ba56546eff008e4a059ed6340d1d212340b673356f4f406f677",
+  "started": "2026-12-05T22:41:26.181002+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "CANNOT DETERMINE",
+  "finish_reason": "stop",
+  "served_model": "../Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 7,
+    "prompt_tokens": 1620,
+    "total_tokens": 1627,
+    "prompt_tokens_details": {
+      "cached_tokens": 50
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "CANNOT DETERMINE"
+        }
+      }
+    ],
+    "created": 1796510492,
+    "model": "../Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 7,
+      "prompt_tokens": 1620,
+      "total_tokens": 1627,
+      "prompt_tokens_details": {
+        "cached_tokens": 50
+      }
+    },
+    "id": "chatcmpl-tInNZ8CJd3QI2fbLc9G04M84BgH09ezF",
+    "timings": {
+      "cache_n": 50,
+      "prompt_n": 1570,
+      "prompt_ms": 1892.697,
+      "prompt_per_token_ms": 1.2055394904458598,
+      "prompt_per_second": 829.5041414447215,
+      "predicted_n": 7,
+      "predicted_ms": 1903.65,
+      "predicted_per_token_ms": 317.27500000000003,
+      "predicted_per_second": 3.1518398865337636
+    }
+  },
+  "elapsed_seconds": 6.048
+}

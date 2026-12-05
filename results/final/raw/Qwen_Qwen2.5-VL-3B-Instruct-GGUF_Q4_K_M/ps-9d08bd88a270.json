@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-9d08bd88a270",
+  "prompt": "How many grams of total sugars are in the whole of Pack B? Reply with a whole number, or CANNOT DETERMINE if the label does not show enough information.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "cead7b05317dd6f1e807a612a6797dff3f6f970243fd828bb52a686e621e5263",
+  "started": "2026-12-05T22:41:32.230579+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "CANNOT DETERMINE",
+  "finish_reason": "stop",
+  "served_model": "../Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 7,
+    "prompt_tokens": 1628,
+    "total_tokens": 1635,
+    "prompt_tokens_details": {
+      "cached_tokens": 50
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "CANNOT DETERMINE"
+        }
+      }
+    ],
+    "created": 1796510496,
+    "model": "../Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 7,
+      "prompt_tokens": 1628,
+      "total_tokens": 1635,
+      "prompt_tokens_details": {
+        "cached_tokens": 50
+      }
+    },
+    "id": "chatcmpl-ndsG6hOeg1pDefZAJTLzGYFPShJC4KNL",
+    "timings": {
+      "cache_n": 50,
+      "prompt_n": 1578,
+      "prompt_ms": 1832.048,
+      "prompt_per_token_ms": 1.1609936628643853,
+      "prompt_per_second": 861.3311441621616,
+      "predicted_n": 7,
+      "predicted_ms": 66.689,
+      "predicted_per_token_ms": 11.114833333333332,
+      "predicted_per_second": 89.96986009686756
+    }
+  },
+  "elapsed_seconds": 4.079
+}

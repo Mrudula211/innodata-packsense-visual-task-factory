@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-d98bf67b288d",
+  "prompt": "Does the Contains line on Pack C list peanut? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "e350d0ea15aa2a53fa177a1fb42c100134918c2f4121a275fa0ac47ba0c3a291",
+  "started": "2026-12-05T22:42:46.588897+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "CANNOT DETERMINE",
+  "finish_reason": "stop",
+  "served_model": "../Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 7,
+    "prompt_tokens": 1620,
+    "total_tokens": 1627,
+    "prompt_tokens_details": {
+      "cached_tokens": 58
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "CANNOT DETERMINE"
+        }
+      }
+    ],
+    "created": 1796510572,
+    "model": "../Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 7,
+      "prompt_tokens": 1620,
+      "total_tokens": 1627,
+      "prompt_tokens_details": {
+        "cached_tokens": 58
+      }
+    },
+    "id": "chatcmpl-54twGl9KQYuBZdH12V8rVT6dTKXoqz04",
+    "timings": {
+      "cache_n": 58,
+      "prompt_n": 1562,
+      "prompt_ms": 3873.011,
+      "prompt_per_token_ms": 2.479520486555698,
+      "prompt_per_second": 403.303786124026,
+      "predicted_n": 7,
+      "predicted_ms": 99.118,
+      "predicted_per_token_ms": 16.519666666666666,
+      "predicted_per_second": 60.53390907806857
+    }
+  },
+  "elapsed_seconds": 6.155
+}

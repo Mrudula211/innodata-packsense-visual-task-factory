@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-f9d126d873af",
+  "prompt": "Does the Contains line on Pack B list milk? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "3bb020ae09d2a826e559a5501d149a455988b6bfbc242e239c7d45f6ac3c0b78",
+  "started": "2026-12-05T22:44:24.448627+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "NO\n\nANSWER: NO",
+  "finish_reason": "stop",
+  "served_model": "../Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 7,
+    "prompt_tokens": 1620,
+    "total_tokens": 1627,
+    "prompt_tokens_details": {
+      "cached_tokens": 50
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "NO\n\nANSWER: NO"
+        }
+      }
+    ],
+    "created": 1796510670,
+    "model": "../Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 7,
+      "prompt_tokens": 1620,
+      "total_tokens": 1627,
+      "prompt_tokens_details": {
+        "cached_tokens": 50
+      }
+    },
+    "id": "chatcmpl-QYyZBea0faMoHmhTHpSkSq2fbkXVYxC1",
+    "timings": {
+      "cache_n": 50,
+      "prompt_n": 1570,
+      "prompt_ms": 4008.883,
+      "prompt_per_token_ms": 2.553428662420382,
+      "prompt_per_second": 391.6302870400558,
+      "predicted_n": 7,
+      "predicted_ms": 98.377,
+      "predicted_per_token_ms": 16.396166666666666,
+      "predicted_per_second": 60.98986551734653
+    }
+  },
+  "elapsed_seconds": 6.234
+}

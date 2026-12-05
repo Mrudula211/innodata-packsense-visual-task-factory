@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-7d6f762cef8f",
+  "prompt": "After opening, does Pack B need to be refrigerated? Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "e68b6dc7a1f54dee1d56aa36439ab8369ac93bc23f9952c1b842614b7a5a6fb8",
+  "started": "2026-12-05T22:44:18.388923+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "ANSWER: NO",
+  "finish_reason": "stop",
+  "served_model": "../Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 5,
+    "prompt_tokens": 1617,
+    "total_tokens": 1622,
+    "prompt_tokens_details": {
+      "cached_tokens": 50
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "ANSWER: NO"
+        }
+      }
+    ],
+    "created": 1796510664,
+    "model": "../Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 5,
+      "prompt_tokens": 1617,
+      "total_tokens": 1622,
+      "prompt_tokens_details": {
+        "cached_tokens": 50
+      }
+    },
+    "id": "chatcmpl-1NM7j3eR4aNgaqJXUVW8dLDrhrfUwNmQ",
+    "timings": {
+      "cache_n": 50,
+      "prompt_n": 1567,
+      "prompt_ms": 3728.048,
+      "prompt_per_token_ms": 2.3790989151244415,
+      "prompt_per_second": 420.32720608747525,
+      "predicted_n": 5,
+      "predicted_ms": 65.103,
+      "predicted_per_token_ms": 16.27575,
+      "predicted_per_second": 61.44110102453036
+    }
+  },
+  "elapsed_seconds": 5.983
+}

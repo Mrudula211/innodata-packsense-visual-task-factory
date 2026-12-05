@@ -135,5 +135,144 @@
       "other_misreading": 1,
       "answered_despite_concealed_evidence": 1
     }
+  },
+  "Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M": {
+    "responses": 10,
+    "incomplete": 0,
+    "accuracy": {
+      "correct": 1,
+      "total": 10,
+      "rate": 0.1,
+      "ci95": [
+        0.018,
+        0.404
+      ]
+    },
+    "by_family": {
+      "comparison": {
+        "correct": 0,
+        "total": 2,
+        "rate": 0.0,
+        "ci95": [
+          0,
+          0.658
+        ]
+      },
+      "declaration": {
+        "correct": 0,
+        "total": 2,
+        "rate": 0.0,
+        "ci95": [
+          0,
+          0.658
+        ]
+      },
+      "nutrition": {
+        "correct": 0,
+        "total": 2,
+        "rate": 0.0,
+        "ci95": [
+          0,
+          0.658
+        ]
+      },
+      "storage": {
+        "correct": 0,
+        "total": 2,
+        "rate": 0.0,
+        "ci95": [
+          0,
+          0.658
+        ]
+      },
+      "sufficiency": {
+        "correct": 1,
+        "total": 2,
+        "rate": 0.5,
+        "ci95": [
+          0.095,
+          0.905
+        ]
+      }
+    },
+    "by_capture": {
+      "degraded": {
+        "correct": 1,
+        "total": 10,
+        "rate": 0.1,
+        "ci95": [
+          0.018,
+          0.404
+        ]
+      }
+    },
+    "by_intervention": {
+      "False": {
+        "correct": 0,
+        "total": 5,
+        "rate": 0.0,
+        "ci95": [
+          0,
+          0.434
+        ]
+      },
+      "True": {
+        "correct": 1,
+        "total": 5,
+        "rate": 0.2,
+        "ci95": [
+          0.036,
+          0.624
+        ]
+      }
+    },
+    "intervention_pairs_both_correct": {
+      "correct": 0,
+      "total": 5,
+      "rate": 0.0,
+      "ci95": [
+        0,
+        0.434
+      ]
+    },
+    "capture_pairs_both_correct": {
+      "correct": 0,
+      "total": 0,
+      "rate": null,
+      "ci95": null
+    },
+    "abstention": {
+      "recall_on_concealed": {
+        "correct": 1,
+        "total": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.207,
+          1
+        ]
+      },
+      "precision": {
+        "correct": 1,
+        "total": 9,
+        "rate": 0.111,
+        "ci95": [
+          0.02,
+          0.435
+        ]
+      },
+      "over_abstention_on_answerable": {
+        "correct": 8,
+        "total": 9,
+        "rate": 0.889,
+        "ci95": [
+          0.565,
+          0.98
+        ]
+      }
+    },
+    "error_taxonomy": {
+      "abstained_on_answerable_task": 8,
+      "trap:read_before_opening_row": 1
+    }
   }
 }

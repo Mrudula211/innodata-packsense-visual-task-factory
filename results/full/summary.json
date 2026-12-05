@@ -157,5 +157,161 @@
       "trap:read_before_opening_row": 1,
       "trap:wrong_pack": 1
     }
+  },
+  "Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M": {
+    "responses": 100,
+    "incomplete": 0,
+    "accuracy": {
+      "correct": 13,
+      "total": 100,
+      "rate": 0.13,
+      "ci95": [
+        0.078,
+        0.21
+      ]
+    },
+    "by_family": {
+      "comparison": {
+        "correct": 1,
+        "total": 20,
+        "rate": 0.05,
+        "ci95": [
+          0.009,
+          0.236
+        ]
+      },
+      "declaration": {
+        "correct": 1,
+        "total": 20,
+        "rate": 0.05,
+        "ci95": [
+          0.009,
+          0.236
+        ]
+      },
+      "nutrition": {
+        "correct": 0,
+        "total": 20,
+        "rate": 0.0,
+        "ci95": [
+          0,
+          0.161
+        ]
+      },
+      "storage": {
+        "correct": 1,
+        "total": 20,
+        "rate": 0.05,
+        "ci95": [
+          0.009,
+          0.236
+        ]
+      },
+      "sufficiency": {
+        "correct": 10,
+        "total": 20,
+        "rate": 0.5,
+        "ci95": [
+          0.299,
+          0.701
+        ]
+      }
+    },
+    "by_capture": {
+      "clean": {
+        "correct": 5,
+        "total": 50,
+        "rate": 0.1,
+        "ci95": [
+          0.043,
+          0.214
+        ]
+      },
+      "degraded": {
+        "correct": 8,
+        "total": 50,
+        "rate": 0.16,
+        "ci95": [
+          0.083,
+          0.285
+        ]
+      }
+    },
+    "by_intervention": {
+      "False": {
+        "correct": 2,
+        "total": 50,
+        "rate": 0.04,
+        "ci95": [
+          0.011,
+          0.135
+        ]
+      },
+      "True": {
+        "correct": 11,
+        "total": 50,
+        "rate": 0.22,
+        "ci95": [
+          0.128,
+          0.352
+        ]
+      }
+    },
+    "intervention_pairs_both_correct": {
+      "correct": 0,
+      "total": 50,
+      "rate": 0.0,
+      "ci95": [
+        0,
+        0.071
+      ]
+    },
+    "capture_pairs_both_correct": {
+      "correct": 4,
+      "total": 50,
+      "rate": 0.08,
+      "ci95": [
+        0.032,
+        0.188
+      ]
+    },
+    "abstention": {
+      "recall_on_concealed": {
+        "correct": 9,
+        "total": 10,
+        "rate": 0.9,
+        "ci95": [
+          0.596,
+          0.982
+        ]
+      },
+      "precision": {
+        "correct": 9,
+        "total": 82,
+        "rate": 0.11,
+        "ci95": [
+          0.059,
+          0.196
+        ]
+      },
+      "over_abstention_on_answerable": {
+        "correct": 73,
+        "total": 90,
+        "rate": 0.811,
+        "ci95": [
+          0.718,
+          0.879
+        ]
+      }
+    },
+    "error_taxonomy": {
+      "abstained_on_answerable_task": 73,
+      "trap:sugar_per_serving_only": 3,
+      "unparseable_reply": 3,
+      "trap:read_before_opening_row": 3,
+      "other_misreading": 2,
+      "trap:most_sugar_per_serving": 2,
+      "answered_despite_concealed_evidence": 1
+    }
   }
 }

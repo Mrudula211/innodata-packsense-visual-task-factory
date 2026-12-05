@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-81529ded411c",
+  "prompt": "Which pack contains the most total sugars in the whole pack? Reply A, B, or C, or CANNOT DETERMINE if the labels do not show enough information.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "a22d2f96626e8319730029bc116cff60ea85f10e38f3c9ad609d8d10436575bb",
+  "started": "2026-12-05T22:43:35.721506+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "CANNOT DETERMINE if the labels do not show enough information.\n\nANSWER: CANNOT DETERMINE",
+  "finish_reason": "stop",
+  "served_model": "../Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 25,
+    "prompt_tokens": 1628,
+    "total_tokens": 1653,
+    "prompt_tokens_details": {
+      "cached_tokens": 50
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "CANNOT DETERMINE if the labels do not show enough information.\n\nANSWER: CANNOT DETERMINE"
+        }
+      }
+    ],
+    "created": 1796510622,
+    "model": "../Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 25,
+      "prompt_tokens": 1628,
+      "total_tokens": 1653,
+      "prompt_tokens_details": {
+        "cached_tokens": 50
+      }
+    },
+    "id": "chatcmpl-F8bGKPYKQtPwHXXG6C3rdvPWlbt3U6xX",
+    "timings": {
+      "cache_n": 50,
+      "prompt_n": 1578,
+      "prompt_ms": 2897.183,
+      "prompt_per_token_ms": 1.8359841571609632,
+      "prompt_per_second": 544.6670092983426,
+      "predicted_n": 25,
+      "predicted_ms": 1504.085,
+      "predicted_per_token_ms": 62.670208333333335,
+      "predicted_per_second": 15.956545009091906
+    }
+  },
+  "elapsed_seconds": 6.522
+}

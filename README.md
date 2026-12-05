@@ -85,19 +85,37 @@ The ten tasks were pre-registered in code (`FINAL` in `packsense/factory.py`) be
 
 ## Results
 
-All runs use temperature 0, `max_tokens` 4096, the same system prompt and template, and blind requests. The models were run locally on an 8 GB RTX 5060 laptop GPU with llama.cpp (`llama-server`, Vulkan backend), using Q4_K_M GGUF weights published by Qwen. Hosted frontier models can be added with one command (see [Run in Docker](#run-in-docker)); `qwen/qwen3-vl-8b-instruct` is also served on OpenRouter.
+All runs use temperature 0, `max_tokens` 4096, the same system prompt and template, and blind requests. The models were run locally on an 8 GB RTX 5060 laptop GPU with llama.cpp (`llama-server`, Vulkan backend), using Q4_K_M GGUF weights (Qwen3-VL-2B from Qwen, Qwen2.5-VL-3B converted by ggml-org). Hosted frontier models can be added with one command (see [Run in Docker](#run-in-docker)); `qwen/qwen3-vl-8b-instruct` is also served on OpenRouter.
 
 ### Reported set (10 tasks)
 
 <!-- results:final -->
+| Model | Accuracy · 95% CI | Intervention twins both right | Abstained when concealed | Abstained when answerable | Same questions, no image |
+| --- | --- | --- | --- | --- | --- |
+| `Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M` | 7/10 · 70% [40%–89%] | 2/5 | 0/1 | 0/9 | 2/10 |
+| `Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M` | 1/10 · 10% [2%–40%] | 0/5 | 1/1 | 8/9 | 1/10 |
 <!-- /results:final -->
 
 ### Full benchmark (100 tasks)
 
 <!-- results:full -->
+| Model | Accuracy · 95% CI | Intervention twins both right | Abstained when concealed | Abstained when answerable |
+| --- | --- | --- | --- | --- |
+| `Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M` | 48/95 · 50% [41%–60%] | 13/46 | 1/10 | 4/85 |
+| `Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M` | 13/100 · 13% [8%–21%] | 0/50 | 9/10 | 73/90 |
 <!-- /results:full -->
 
 <!-- results:full-families -->
+| Family | Qwen3-VL-2B:Q4_K_M | Qwen2.5-VL-3B:Q4_K_M |
+| --- | --- | --- |
+| nutrition | 7/18 | 0/20 |
+| comparison | 4/17 | 1/20 |
+| declaration | 18/20 | 1/20 |
+| storage | 11/20 | 1/20 |
+| sufficiency | 8/20 | 10/20 |
+| *clean capture* | 26/47 | 5/50 |
+| *degraded capture* | 22/48 | 8/50 |
+| *clean & degraded twin both right* | 17/45 | 4/50 |
 <!-- /results:full-families -->
 
 ### What made the models fail
@@ -105,11 +123,30 @@ All runs use temperature 0, `max_tokens` 4096, the same system prompt and templa
 Each wrong answer is matched against the shortcut answers recorded for its task. For the binary families, a wrong YES/NO always matches some shortcut by construction, so read those rows as "consistent with".
 
 <!-- results:full-taxonomy -->
+| Error type | Qwen3-VL-2B:Q4_K_M | Qwen2.5-VL-3B:Q4_K_M |
+| --- | --- | --- |
+| `abstained_on_answerable_task` | 4 | 73 |
+| `trap:most_sugar_per_serving` | 11 | 2 |
+| `other_misreading` | 8 | 2 |
+| `answered_despite_concealed_evidence` | 9 | 1 |
+| `trap:serving_size_times_sugar` | 8 | 0 |
+| `incomplete_response` | 5 | 0 |
+| `trap:read_before_opening_row` | 1 | 3 |
+| `trap:read_neighbour_pack` | 3 | 0 |
+| `unparseable_reply` | 0 | 3 |
+| `trap:sugar_per_serving_only` | 0 | 3 |
+| `trap:read_precautionary_line` | 2 | 0 |
+| `trap:wrong_pack` | 1 | 0 |
 <!-- /results:full-taxonomy -->
 
 ## Key findings
 
-<!-- findings -->
+1. **The image is necessary.** With the same 10 questions and no image, the models scored 2/10 and 1/10, which is the prior-only floor. Every correct answer above that came from reading the pixels.
+2. **Binding and arithmetic fail, not transcription.** Qwen3-VL-2B reads allergen declarations well (18/20) but gets whole-pack sugar right only 7/18 times and comparisons 4/17. 11 of its 13 wrong comparisons chose the pack with the most sugar per serving (in those scenes also the most per 100 g), which the generator rules out as the winner by construction: the model compared the printed rows instead of computing whole-pack totals. In 8 whole-pack sugar replies (nutrition and sufficiency) it multiplied serving size by sugar per serving, a unit error a careful reader would not make.
+3. **Twins expose shallow reading.** Qwen3-VL-2B answers 50% of the 100 tasks correctly, but gets both versions of a counterfactual twin right only 13/46 times. A model that read the changed fact would get both, so many correct answers were not grounded in it.
+4. **Abstention must be scored from both sides.** Qwen3-VL-2B answered 9 of 10 concealed tasks anyway, a false assurance on exactly the cases where the label does not support an answer. Qwen2.5-VL-3B abstained on 9/10 concealed tasks, which looks ideal in isolation, but it also abstained on 73/90 answerable ones. Its abstention carries no information. Reporting recall alone would have ranked the worse model first.
+5. **Capture quality matters less than reasoning at this scale.** Qwen3-VL-2B scored 26/47 on clean captures and 22/48 on degraded ones. The capture ladder keeps every required glyph legible, so the gap between the families is larger than the gap between the captures.
+6. **Small reported set, wide intervals.** Qwen3-VL-2B scores 7/10 on the reported set (95% CI 40–89%) against 50% on the benchmark. The ten tasks are one twin pair per family and should be read as a showcase; the 100-task benchmark is the estimate.
 
 ## Pilot results
 
@@ -185,12 +222,12 @@ python -m packsense evaluate tasks/final out/run --model qwen/qwen3-vl-8b-instru
 python -m packsense demo tasks/final out/review.html --results results/final   # offline reviewer
 ```
 
-To reproduce the local GPU results, start `llama-server -m Qwen3VL-8B-Instruct-Q4_K_M.gguf --mmproj mmproj-Qwen3VL-8B-Instruct-Q8_0.gguf -ngl 99 --port 8081`, then pass `--endpoint http://localhost:8081/v1 --model Qwen/Qwen3-VL-8B-Instruct-GGUF:Q4_K_M`. After new runs, `python tools/results_tables.py` refreshes the tables above from `summary.json`.
+To reproduce the local GPU results, download the Q4_K_M weights and Q8_0 `mmproj` from [Qwen/Qwen3-VL-2B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF) or [ggml-org/Qwen2.5-VL-3B-Instruct-GGUF](https://huggingface.co/ggml-org/Qwen2.5-VL-3B-Instruct-GGUF), start `llama-server -m <weights>.gguf --mmproj <mmproj>.gguf -ngl 99 --port 8081 -c 32768 -np 4 --temp 0`, then pass `--endpoint http://localhost:8081/v1 --model Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M` (or the 3B ID). The model ID is only a label for a local server; it is recorded in every receipt. The Qwen2.5-VL-3B weights are ggml-org's conversion of Qwen's release, labelled `Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M` in the results. After new runs, `python tools/results_tables.py` refreshes the tables above from `summary.json`.
 
 ## Reused components
 
 * [Pillow](https://python-pillow.org) for drawing, resampling, blur and JPEG; [DejaVu fonts](assets/LICENSE_DEJAVU), bundled for reproducible text rendering.
-* [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-server` for local, OpenAI-compatible inference, and [Qwen3-VL and Qwen2.5-VL GGUF weights](https://huggingface.co/Qwen) (Apache-2.0).
+* [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-server` for local, OpenAI-compatible inference, and Qwen3-VL-2B ([Qwen](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF)) and Qwen2.5-VL-3B ([ggml-org](https://huggingface.co/ggml-org/Qwen2.5-VL-3B-Instruct-GGUF)) GGUF weights.
 * The [OpenRouter](https://openrouter.ai) chat-completions API, the event endpoint.
 * The organisers' `check_submission.py` format checker, run on the final ZIP (not redistributed).
 * The pilot-1 baselines used Tesseract OCR and the public ALBEF VQA checkpoint. Neither is used by the current pipeline.

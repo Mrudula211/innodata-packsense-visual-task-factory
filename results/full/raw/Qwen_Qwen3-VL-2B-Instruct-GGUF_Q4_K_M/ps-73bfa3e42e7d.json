@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-73bfa3e42e7d",
+  "prompt": "Does the Contains line on Pack C list sesame? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "67754fb380ea84f7ef24d499a3ca4c80f1d53ad0fad321e457bb8e39aeb4584a",
+  "started": "2026-12-05T17:51:15.161587+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The \"Contains\" line on Pack C states \"Contains PEANUT, SESAME\". The question asks if it lists sesame. Since \"PEANUT, SESAME\" includes \"SESAME\", the answer is yes.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 50,
+    "prompt_tokens": 1236,
+    "total_tokens": 1286,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The \"Contains\" line on Pack C states \"Contains PEANUT, SESAME\". The question asks if it lists sesame. Since \"PEANUT, SESAME\" includes \"SESAME\", the answer is yes.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796493078,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 50,
+      "prompt_tokens": 1236,
+      "total_tokens": 1286,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-1injUEeQHYWuX304xUvAgKgz31cGclFn",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1236,
+      "prompt_ms": 529.926,
+      "prompt_per_token_ms": 0.428742718446602,
+      "prompt_per_second": 2332.401127704623,
+      "predicted_n": 50,
+      "predicted_ms": 407.328,
+      "predicted_per_token_ms": 8.312816326530612,
+      "predicted_per_second": 120.29617409065914
+    }
+  },
+  "elapsed_seconds": 3.108
+}

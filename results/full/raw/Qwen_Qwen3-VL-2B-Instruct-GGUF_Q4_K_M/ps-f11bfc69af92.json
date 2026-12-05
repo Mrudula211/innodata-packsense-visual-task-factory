@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-f11bfc69af92",
+  "prompt": "Does the Contains line on Pack C list mustard? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "76bd3cc6ae3d45721b058ce5c393450c6e71e5ada0a6b158f5e3be863572cbb2",
+  "started": "2026-12-05T17:54:06.219293+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The image shows three product packaging labels. The label for Pack C is for \"Mirren Maple corn crackers\". The \"Declarations\" section on this label states \"Contains MUSTARD, PEANUT\" and \"May contain MUSTARD\". This means that mustard is listed as a component that may be present in the product.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 70,
+    "prompt_tokens": 1236,
+    "total_tokens": 1306,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The image shows three product packaging labels. The label for Pack C is for \"Mirren Maple corn crackers\". The \"Declarations\" section on this label states \"Contains MUSTARD, PEANUT\" and \"May contain MUSTARD\". This means that mustard is listed as a component that may be present in the product.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796493250,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 70,
+      "prompt_tokens": 1236,
+      "total_tokens": 1306,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-44taXl3nVHREXwcp7IJZVMHhXjsvs25G",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1236,
+      "prompt_ms": 680.544,
+      "prompt_per_token_ms": 0.5506019417475728,
+      "prompt_per_second": 1816.194103540697,
+      "predicted_n": 70,
+      "predicted_ms": 1007.875,
+      "predicted_per_token_ms": 14.606884057971014,
+      "predicted_per_second": 68.460870643681
+    }
+  },
+  "elapsed_seconds": 3.867
+}

@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "task_id": "ps-6531eb485151",
+  "prompt": "Does the Contains line on Pack C list peanut? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "32d42fcc19e72b7b24ba6feecc68785d97b7c1d37e7deb4da432f4c16dcd0ffd",
+  "started": "2026-12-05T17:37:33.044592+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The \"Contains\" line on Pack C states \"Contains MILK\". There is no mention of peanut in this line.\n\nANSWER: NO",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 1236,
+    "total_tokens": 1265,
+    "prompt_tokens_details": {
+      "cached_tokens": 102
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The \"Contains\" line on Pack C states \"Contains MILK\". There is no mention of peanut in this line.\n\nANSWER: NO"
+        }
+      }
+    ],
+    "created": 1796492257,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 29,
+      "prompt_tokens": 1236,
+      "total_tokens": 1265,
+      "prompt_tokens_details": {
+        "cached_tokens": 102
+      }
+    },
+    "id": "chatcmpl-COTop3B99HM2imElBFvXgOaY7IDuseHI",
+    "timings": {
+      "cache_n": 102,
+      "prompt_n": 1134,
+      "prompt_ms": 579.734,
+      "prompt_per_token_ms": 0.5112292768959436,
+      "prompt_per_second": 1956.0695077397565,
+      "predicted_n": 29,
+      "predicted_ms": 1340.412,
+      "predicted_per_token_ms": 47.871857142857145,
+      "predicted_per_second": 20.889099769324655
+    }
+  },
+  "elapsed_seconds": 4.291
+}

@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "task_id": "ps-434107cb83e0",
+  "prompt": "After opening, does Pack B need to be refrigerated? Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "108065b6894d931e5bd6da654472c6cd2d74784879d4a52c66fcf84204825db8",
+  "started": "2026-12-05T17:37:37.406974+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The image shows three product packaging labels: Pack A, Pack B, and Pack C. The label for Pack B is on the right, and it is for \"Brindle Cocoa rye crackers\". The storage guide on this label states: \"After opening Cool, dry place\". This information is visible and sufficient to answer the question.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 72,
+    "prompt_tokens": 1233,
+    "total_tokens": 1305,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The image shows three product packaging labels: Pack A, Pack B, and Pack C. The label for Pack B is on the right, and it is for \"Brindle Cocoa rye crackers\". The storage guide on this label states: \"After opening Cool, dry place\". This information is visible and sufficient to answer the question.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796492262,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 72,
+      "prompt_tokens": 1233,
+      "total_tokens": 1305,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-KOWJ8GPdBpGWq0bQkEDICo5PUMrYQqVt",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1233,
+      "prompt_ms": 1139.729,
+      "prompt_per_token_ms": 0.9243544201135442,
+      "prompt_per_second": 1081.8361206918485,
+      "predicted_n": 72,
+      "predicted_ms": 1733.289,
+      "predicted_per_token_ms": 24.412521126760563,
+      "predicted_per_second": 40.962586158453675
+    }
+  },
+  "elapsed_seconds": 5.184
+}

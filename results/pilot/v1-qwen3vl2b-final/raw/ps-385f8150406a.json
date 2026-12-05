@@ -1,0 +1,47 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "task_id": "ps-385f8150406a",
+  "question": "Does Pack A instruct the reader to refrigerate it after opening? Answer YES, NO, or CANNOT DETERMINE.",
+  "image_sha256": "ac9c541207435997c8cf57350322fd4c4c643ad46e9b60d52b2ef92198799e96",
+  "started": "2026-12-05T17:25:21.664132+00:00",
+  "status": "ok",
+  "response": "YES",
+  "finish_reason": "stop",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "YES"
+        }
+      }
+    ],
+    "created": 1796491524,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 2,
+      "prompt_tokens": 1030,
+      "total_tokens": 1032,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-AbKgwiIwLp1zGVT6T0ZXnVAaQmrLf7Jc",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1030,
+      "prompt_ms": 490.677,
+      "prompt_per_token_ms": 0.4763854368932039,
+      "prompt_per_second": 2099.1405751645175,
+      "predicted_n": 2,
+      "predicted_ms": 7.982,
+      "predicted_per_token_ms": 7.982,
+      "predicted_per_second": 125.28188423953895
+    }
+  },
+  "elapsed_seconds": 2.669
+}

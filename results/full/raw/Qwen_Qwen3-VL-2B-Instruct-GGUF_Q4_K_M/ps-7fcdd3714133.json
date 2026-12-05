@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-7fcdd3714133",
+  "prompt": "Does the Contains line on Pack C list sesame? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "7b3cb9c2d97bc3dc89cfd1cb5daebfea75b5585ee3564061c62bac792b912104",
+  "started": "2026-12-05T17:51:18.271733+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The image shows three product packaging labels. The question asks about the contents of Pack C.\n\nLooking at the packaging for Pack C, under the \"Declarations\" section, it states:\n- \"May contain SESAME\"\n- \"Contains PEANUT, SESAME\"\n\nThe line \"Contains\" is followed by \"PEANUT, SESAME\" and the \"May contain\" line is followed by \"SESAME\". This indicates that sesame is listed as a potential ingredient.\n\nTherefore, the Contains line on Pack C lists sesame.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 1236,
+    "total_tokens": 1347,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The image shows three product packaging labels. The question asks about the contents of Pack C.\n\nLooking at the packaging for Pack C, under the \"Declarations\" section, it states:\n- \"May contain SESAME\"\n- \"Contains PEANUT, SESAME\"\n\nThe line \"Contains\" is followed by \"PEANUT, SESAME\" and the \"May contain\" line is followed by \"SESAME\". This indicates that sesame is listed as a potential ingredient.\n\nTherefore, the Contains line on Pack C lists sesame.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796493083,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 111,
+      "prompt_tokens": 1236,
+      "total_tokens": 1347,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-pQhqn0Wv9LPiDrbpqGB7cD1mWlH2aYMB",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1236,
+      "prompt_ms": 552.278,
+      "prompt_per_token_ms": 0.446826860841424,
+      "prompt_per_second": 2238.0033244127053,
+      "predicted_n": 111,
+      "predicted_ms": 2478.377,
+      "predicted_per_token_ms": 22.5307,
+      "predicted_per_second": 44.383885098998256
+    }
+  },
+  "elapsed_seconds": 5.232
+}

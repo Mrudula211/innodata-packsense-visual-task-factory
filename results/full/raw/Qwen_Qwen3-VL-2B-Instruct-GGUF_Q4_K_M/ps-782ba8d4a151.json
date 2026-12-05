@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-782ba8d4a151",
+  "prompt": "After opening, does Pack B need to be refrigerated? Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "3f571474cec332f0683390a08940edba053e87c9c534addfc9cd37ac4b89ebd0",
+  "started": "2026-12-05T17:52:37.406615+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The information about storage for Pack B is located in the \"Storage guide\" section of its label. The text states: \"After opening: Cool, dry place\". This indicates that after opening, Pack B does not need to be refrigerated. The answer is NO.\n\nANSWER: NO",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 59,
+    "prompt_tokens": 1233,
+    "total_tokens": 1292,
+    "prompt_tokens_details": {
+      "cached_tokens": 50
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The information about storage for Pack B is located in the \"Storage guide\" section of its label. The text states: \"After opening: Cool, dry place\". This indicates that after opening, Pack B does not need to be refrigerated. The answer is NO.\n\nANSWER: NO"
+        }
+      }
+    ],
+    "created": 1796493162,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 59,
+      "prompt_tokens": 1233,
+      "total_tokens": 1292,
+      "prompt_tokens_details": {
+        "cached_tokens": 50
+      }
+    },
+    "id": "chatcmpl-PERhfxdva7KOAq3EonfIaL6w0q8wOiAP",
+    "timings": {
+      "cache_n": 50,
+      "prompt_n": 1183,
+      "prompt_ms": 798.328,
+      "prompt_per_token_ms": 0.6748334742180896,
+      "prompt_per_second": 1481.8470603561445,
+      "predicted_n": 59,
+      "predicted_ms": 2108.554,
+      "predicted_per_token_ms": 36.35437931034483,
+      "predicted_per_second": 27.50700242915287
+    }
+  },
+  "elapsed_seconds": 5.194
+}

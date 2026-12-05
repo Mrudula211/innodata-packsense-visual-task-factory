@@ -1,0 +1,139 @@
+{
+  "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M": {
+    "responses": 10,
+    "incomplete": 0,
+    "accuracy": {
+      "correct": 7,
+      "total": 10,
+      "rate": 0.7,
+      "ci95": [
+        0.397,
+        0.892
+      ]
+    },
+    "by_family": {
+      "comparison": {
+        "correct": 1,
+        "total": 2,
+        "rate": 0.5,
+        "ci95": [
+          0.095,
+          0.905
+        ]
+      },
+      "declaration": {
+        "correct": 2,
+        "total": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.342,
+          1
+        ]
+      },
+      "nutrition": {
+        "correct": 1,
+        "total": 2,
+        "rate": 0.5,
+        "ci95": [
+          0.095,
+          0.905
+        ]
+      },
+      "storage": {
+        "correct": 2,
+        "total": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.342,
+          1
+        ]
+      },
+      "sufficiency": {
+        "correct": 1,
+        "total": 2,
+        "rate": 0.5,
+        "ci95": [
+          0.095,
+          0.905
+        ]
+      }
+    },
+    "by_capture": {
+      "degraded": {
+        "correct": 7,
+        "total": 10,
+        "rate": 0.7,
+        "ci95": [
+          0.397,
+          0.892
+        ]
+      }
+    },
+    "by_intervention": {
+      "False": {
+        "correct": 3,
+        "total": 5,
+        "rate": 0.6,
+        "ci95": [
+          0.231,
+          0.882
+        ]
+      },
+      "True": {
+        "correct": 4,
+        "total": 5,
+        "rate": 0.8,
+        "ci95": [
+          0.376,
+          0.964
+        ]
+      }
+    },
+    "intervention_pairs_both_correct": {
+      "correct": 2,
+      "total": 5,
+      "rate": 0.4,
+      "ci95": [
+        0.118,
+        0.769
+      ]
+    },
+    "capture_pairs_both_correct": {
+      "correct": 0,
+      "total": 0,
+      "rate": null,
+      "ci95": null
+    },
+    "abstention": {
+      "recall_on_concealed": {
+        "correct": 0,
+        "total": 1,
+        "rate": 0.0,
+        "ci95": [
+          0,
+          0.793
+        ]
+      },
+      "precision": {
+        "correct": 0,
+        "total": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "over_abstention_on_answerable": {
+        "correct": 0,
+        "total": 9,
+        "rate": 0.0,
+        "ci95": [
+          0,
+          0.299
+        ]
+      }
+    },
+    "error_taxonomy": {
+      "trap:serving_size_times_sugar": 1,
+      "other_misreading": 1,
+      "answered_despite_concealed_evidence": 1
+    }
+  }
+}

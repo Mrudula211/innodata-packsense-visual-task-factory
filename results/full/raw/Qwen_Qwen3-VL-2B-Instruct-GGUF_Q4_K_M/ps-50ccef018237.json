@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-50ccef018237",
+  "prompt": "Does the Contains line on Pack C list mustard? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "fc771a96c57c84a933394bdba137de269acfe3cdce6f7c93c716997e68d9eff0",
+  "started": "2026-12-05T17:49:54.261522+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The \"Contains\" line on Pack C states \"Contains EGG MUSTARD\". This means that mustard is listed as a component of the product.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 34,
+    "prompt_tokens": 1236,
+    "total_tokens": 1270,
+    "prompt_tokens_details": {
+      "cached_tokens": 1235
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The \"Contains\" line on Pack C states \"Contains EGG MUSTARD\". This means that mustard is listed as a component of the product.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796492997,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 34,
+      "prompt_tokens": 1236,
+      "total_tokens": 1270,
+      "prompt_tokens_details": {
+        "cached_tokens": 1235
+      }
+    },
+    "id": "chatcmpl-jlh3V89YOASrlIlIpfFxrTXVKV8eaDu6",
+    "timings": {
+      "cache_n": 1235,
+      "prompt_n": 1,
+      "prompt_ms": 20.237,
+      "prompt_per_token_ms": 20.237,
+      "prompt_per_second": 49.4144388990463,
+      "predicted_n": 34,
+      "predicted_ms": 530.155,
+      "predicted_per_token_ms": 16.065303030303028,
+      "predicted_per_second": 62.24594694004584
+    }
+  },
+  "elapsed_seconds": 3.683
+}

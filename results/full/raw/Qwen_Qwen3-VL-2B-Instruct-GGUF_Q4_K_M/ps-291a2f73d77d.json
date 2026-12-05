@@ -1,0 +1,61 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-291a2f73d77d",
+  "prompt": "Does the Contains line on Pack B list milk? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "f5cb06abed44a058cfe4cddd7d3f3b73099cfc306d7e1e7b4f6a8fd099b4a504",
+  "started": "2026-12-05T17:52:46.970387+00:00",
+  "attempts": [
+    "<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>",
+    "HTTP Error 500: Internal Server Error {\"error\":{\"code\":500,\"message\":\"failed to process mtmd chunk\",\"type\":\"server_error\"}}"
+  ],
+  "status": "ok",
+  "response": "The image shows three product packaging labels. The question asks about Pack B, and the relevant information is on the rightmost label.\n\nLooking at the \"Contains\" section under \"Declarations\" for Pack B, it states \"Contains SESAME\". There is no mention of milk in this section.\n\nThe label for Pack B says \"Honey millet crackers\" and the \"Contains\" line under \"Declarations\" says \"Contains SESAME\". There is no mention of milk.\n\nANSWER: NO",
+  "finish_reason": "stop",
+  "detail": "HTTP Error 500: Internal Server Error {\"error\":{\"code\":500,\"message\":\"failed to process mtmd chunk\",\"type\":\"server_error\"}}",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 101,
+    "prompt_tokens": 1236,
+    "total_tokens": 1337,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The image shows three product packaging labels. The question asks about Pack B, and the relevant information is on the rightmost label.\n\nLooking at the \"Contains\" section under \"Declarations\" for Pack B, it states \"Contains SESAME\". There is no mention of milk in this section.\n\nThe label for Pack B says \"Honey millet crackers\" and the \"Contains\" line under \"Declarations\" says \"Contains SESAME\". There is no mention of milk.\n\nANSWER: NO"
+        }
+      }
+    ],
+    "created": 1796493204,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 101,
+      "prompt_tokens": 1236,
+      "total_tokens": 1337,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-2KexuIhED4Udkcj9bBtaCx193rvg4e4O",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1236,
+      "prompt_ms": 682.674,
+      "prompt_per_token_ms": 0.5523252427184466,
+      "prompt_per_second": 1810.5274259749162,
+      "predicted_n": 101,
+      "predicted_ms": 2697.443,
+      "predicted_per_token_ms": 26.97443,
+      "predicted_per_second": 37.072145732087755
+    }
+  },
+  "elapsed_seconds": 37.365
+}

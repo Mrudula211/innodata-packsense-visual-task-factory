@@ -5,5 +5,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 ENV PYTHONUNBUFFERED=1
 ENTRYPOINT ["python", "-m", "packsense"]
-CMD ["validate", "tasks/final"]
+CMD ["reproduce", "--out", "/out"]
 

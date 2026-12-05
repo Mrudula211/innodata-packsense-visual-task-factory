@@ -1,0 +1,47 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "task_id": "ps-f4ea6c0f212b",
+  "question": "Does the Contains line on Pack A list milk? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.",
+  "image_sha256": "ee57e3fcc4601e843cf348f2058413ba775b37ecc027bcb3baf24c23228c7df5",
+  "started": "2026-12-05T17:25:16.148967+00:00",
+  "status": "ok",
+  "response": "YES",
+  "finish_reason": "stop",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "YES"
+        }
+      }
+    ],
+    "created": 1796491518,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 2,
+      "prompt_tokens": 1032,
+      "total_tokens": 1034,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-nzgmbX2827KW87o0ePMl1TiewJRkb1mV",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1032,
+      "prompt_ms": 511.236,
+      "prompt_per_token_ms": 0.49538372093023253,
+      "prompt_per_second": 2018.637185174753,
+      "predicted_n": 2,
+      "predicted_ms": 8.251,
+      "predicted_per_token_ms": 8.251,
+      "predicted_per_second": 121.19743061447097
+    }
+  },
+  "elapsed_seconds": 2.744
+}

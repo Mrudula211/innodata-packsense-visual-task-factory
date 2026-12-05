@@ -1,0 +1,15 @@
+{
+  "models": [
+    "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M"
+  ],
+  "endpoint": "http://localhost:8081/v1",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "retries": 3,
+  "system_prompt": "You are reading photographs of product packaging. Answer only from evidence that is visible in the image. If the information needed to answer is hidden or not printed, the correct answer is CANNOT DETERMINE.",
+  "prompt_template": "{question}\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "answer_extraction": "last line starting with ANSWER:, normalised (see eval/runner.py)",
+  "input": "re-encoded PNG pixels + question text",
+  "task_manifest_sha256": "a4080a6761d359a3e48037f0be272b2d46733cf502f4f7ae997628f9cc97cbea",
+  "tasks": 100
+}

@@ -1,0 +1,73 @@
+{
+  "accuracy": {
+    "n": 2,
+    "d": 10,
+    "rate": 0.2
+  },
+  "by_family": {
+    "declaration": {
+      "n": 1,
+      "d": 2,
+      "rate": 0.5
+    },
+    "nutrition": {
+      "n": 0,
+      "d": 2,
+      "rate": 0.0
+    },
+    "storage": {
+      "n": 1,
+      "d": 2,
+      "rate": 0.5
+    },
+    "sufficiency": {
+      "n": 0,
+      "d": 4,
+      "rate": 0.0
+    }
+  },
+  "by_capture": {
+    "clean": {
+      "n": 0,
+      "d": 4,
+      "rate": 0.0
+    },
+    "degraded": {
+      "n": 2,
+      "d": 6,
+      "rate": 0.3333
+    }
+  },
+  "intervention_pairs_both_correct": {
+    "n": 0,
+    "d": 5,
+    "rate": 0.0
+  },
+  "capture_pairs_both_correct": {
+    "n": 0,
+    "d": 2,
+    "rate": 0.0
+  },
+  "abstention_precision": {
+    "n": 0,
+    "d": 0,
+    "rate": null
+  },
+  "abstention_recall": {
+    "n": 0,
+    "d": 2,
+    "rate": 0.0
+  },
+  "unsupported_decisions": {
+    "n": 2,
+    "d": 2,
+    "rate": 1.0
+  },
+  "false_assurance": {
+    "n": 0,
+    "d": 3,
+    "rate": 0.0
+  },
+  "api_errors": 0,
+  "unparsed": 0
+}

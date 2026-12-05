@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-ceda8e81ed42",
+  "prompt": "Does the Contains line on Pack B list milk? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "c3158b2d5232487a418046bdfcc8377637d31ab1bc4116e149846eb260370057",
+  "started": "2026-12-05T17:52:46.907069+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The Contains line on Pack B states \"Contains SESAME\". There is no mention of milk in this line.\n\nANSWER: NO",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 27,
+    "prompt_tokens": 1236,
+    "total_tokens": 1263,
+    "prompt_tokens_details": {
+      "cached_tokens": 50
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The Contains line on Pack B states \"Contains SESAME\". There is no mention of milk in this line.\n\nANSWER: NO"
+        }
+      }
+    ],
+    "created": 1796493170,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 27,
+      "prompt_tokens": 1236,
+      "total_tokens": 1263,
+      "prompt_tokens_details": {
+        "cached_tokens": 50
+      }
+    },
+    "id": "chatcmpl-rdMYX4hb7H0hJUJZ3EMvY7ryydi8m6Tk",
+    "timings": {
+      "cache_n": 50,
+      "prompt_n": 1186,
+      "prompt_ms": 677.09,
+      "prompt_per_token_ms": 0.5709021922428331,
+      "prompt_per_second": 1751.6135225745468,
+      "predicted_n": 27,
+      "predicted_ms": 499.396,
+      "predicted_per_token_ms": 19.207538461538462,
+      "predicted_per_second": 52.06289197350399
+    }
+  },
+  "elapsed_seconds": 3.454
+}

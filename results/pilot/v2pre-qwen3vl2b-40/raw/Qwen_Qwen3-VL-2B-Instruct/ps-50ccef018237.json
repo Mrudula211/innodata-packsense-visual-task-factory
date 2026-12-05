@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "task_id": "ps-50ccef018237",
+  "prompt": "Does the Contains line on Pack C list mustard? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "fc771a96c57c84a933394bdba137de269acfe3cdce6f7c93c716997e68d9eff0",
+  "started": "2026-12-05T17:38:20.462705+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The \"Contains\" line on Pack C states \"Contains EGG MUSTARD\". This means that mustard is listed as a component of the product.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 34,
+    "prompt_tokens": 1236,
+    "total_tokens": 1270,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The \"Contains\" line on Pack C states \"Contains EGG MUSTARD\". This means that mustard is listed as a component of the product.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796492303,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 34,
+      "prompt_tokens": 1236,
+      "total_tokens": 1270,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-IXXcgsppDCKjuaBIpKS8vr7PS6QBG3Xg",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1236,
+      "prompt_ms": 618.598,
+      "prompt_per_token_ms": 0.5004838187702265,
+      "prompt_per_second": 1998.0665957536237,
+      "predicted_n": 34,
+      "predicted_ms": 396.815,
+      "predicted_per_token_ms": 12.02469696969697,
+      "predicted_per_second": 83.16217884908585
+    }
+  },
+  "elapsed_seconds": 3.299
+}

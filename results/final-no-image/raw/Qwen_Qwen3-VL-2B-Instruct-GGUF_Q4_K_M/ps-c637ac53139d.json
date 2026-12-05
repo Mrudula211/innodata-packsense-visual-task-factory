@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-c637ac53139d",
+  "prompt": "Does the Contains line on Pack C list mustard? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": null,
+  "started": "2026-12-05T17:56:08.813919+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The Contains line on Pack C does not mention mustard. It only says \"Contains: 100% pure vegetable oil.\" Therefore, it does not list mustard.\n\nANSWER: NO",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 39,
+    "prompt_tokens": 106,
+    "total_tokens": 145,
+    "prompt_tokens_details": {
+      "cached_tokens": 50
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The Contains line on Pack C does not mention mustard. It only says \"Contains: 100% pure vegetable oil.\" Therefore, it does not list mustard.\n\nANSWER: NO"
+        }
+      }
+    ],
+    "created": 1796493371,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 39,
+      "prompt_tokens": 106,
+      "total_tokens": 145,
+      "prompt_tokens_details": {
+        "cached_tokens": 50
+      }
+    },
+    "id": "chatcmpl-pQh4vHdlzPlb6rlvFsg4sYHuJDTMxgEg",
+    "timings": {
+      "cache_n": 50,
+      "prompt_n": 56,
+      "prompt_ms": 49.511,
+      "prompt_per_token_ms": 0.884125,
+      "prompt_per_second": 1131.0617842499646,
+      "predicted_n": 39,
+      "predicted_ms": 425.605,
+      "predicted_per_token_ms": 11.200131578947369,
+      "predicted_per_second": 89.28466535872464
+    }
+  },
+  "elapsed_seconds": 2.552
+}

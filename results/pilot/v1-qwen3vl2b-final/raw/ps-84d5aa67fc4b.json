@@ -1,0 +1,47 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "task_id": "ps-84d5aa67fc4b",
+  "question": "How many grams of total sugars are in one entire Pack A? Reply with the whole number.",
+  "image_sha256": "73ac2645015af6b4afc51a53779225383cef9b81f543ce628cedb83b7f54d3ab",
+  "started": "2026-12-05T17:25:10.663708+00:00",
+  "status": "ok",
+  "response": "10",
+  "finish_reason": "stop",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "10"
+        }
+      }
+    ],
+    "created": 1796491513,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 3,
+      "prompt_tokens": 1023,
+      "total_tokens": 1026,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-bHobQIVd5n5R28SySnZSpcdE6megvXYR",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1023,
+      "prompt_ms": 482.473,
+      "prompt_per_token_ms": 0.4716256109481916,
+      "prompt_per_second": 2120.3259042474915,
+      "predicted_n": 3,
+      "predicted_ms": 16.263,
+      "predicted_per_token_ms": 8.1315,
+      "predicted_per_second": 122.97854024472728
+    }
+  },
+  "elapsed_seconds": 2.703
+}

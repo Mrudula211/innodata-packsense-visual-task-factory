@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-4a0b9aedcf8e",
+  "prompt": "After opening, does Pack B need to be refrigerated? Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "e23282909c372d57536ec43b6a0d89024b496063abc8f52e9f4ec974a88cb40e",
+  "started": "2026-12-05T17:49:29.010038+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The storage guide for Pack B is \"After opening: Refrigerate\". This indicates that after opening, Pack B needs to be refrigerated.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 33,
+    "prompt_tokens": 1233,
+    "total_tokens": 1266,
+    "prompt_tokens_details": {
+      "cached_tokens": 1232
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The storage guide for Pack B is \"After opening: Refrigerate\". This indicates that after opening, Pack B needs to be refrigerated.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796492973,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 33,
+      "prompt_tokens": 1233,
+      "total_tokens": 1266,
+      "prompt_tokens_details": {
+        "cached_tokens": 1232
+      }
+    },
+    "id": "chatcmpl-bO3msDnXRg3trQYay8b2fa8UAR8omdnT",
+    "timings": {
+      "cache_n": 1232,
+      "prompt_n": 1,
+      "prompt_ms": 15.803,
+      "prompt_per_token_ms": 15.803,
+      "prompt_per_second": 63.279124216920835,
+      "predicted_n": 33,
+      "predicted_ms": 435.467,
+      "predicted_per_token_ms": 13.60834375,
+      "predicted_per_second": 73.48432831879339
+    }
+  },
+  "elapsed_seconds": 4.264
+}

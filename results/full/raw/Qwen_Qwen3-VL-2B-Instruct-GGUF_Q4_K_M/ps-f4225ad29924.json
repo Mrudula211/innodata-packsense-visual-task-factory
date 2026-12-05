@@ -1,0 +1,61 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-f4225ad29924",
+  "prompt": "Does the Contains line on Pack C list mustard? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "d011a670eb6026352109aaf940fd3557b5051789200ca40df6660b7c690b543d",
+  "started": "2026-12-05T17:53:50.861804+00:00",
+  "attempts": [
+    "HTTP Error 500: Internal Server Error {\"error\":{\"code\":500,\"message\":\"failed to process mtmd chunk\",\"type\":\"server_error\"}}",
+    "HTTP Error 500: Internal Server Error {\"error\":{\"code\":500,\"message\":\"failed to process mtmd chunk\",\"type\":\"server_error\"}}"
+  ],
+  "status": "ok",
+  "response": "The image shows the packaging for three different products. The question asks about the contents of Pack C.\n\nLooking at the packaging for Pack C, which is the leftmost of the three, the \"Contains\" line is listed as \"Contains MUSTARD, PEANUT\". This means that mustard is listed as a component of the product.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "detail": "HTTP Error 500: Internal Server Error {\"error\":{\"code\":500,\"message\":\"failed to process mtmd chunk\",\"type\":\"server_error\"}}",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 72,
+    "prompt_tokens": 1236,
+    "total_tokens": 1308,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The image shows the packaging for three different products. The question asks about the contents of Pack C.\n\nLooking at the packaging for Pack C, which is the leftmost of the three, the \"Contains\" line is listed as \"Contains MUSTARD, PEANUT\". This means that mustard is listed as a component of the product.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796493246,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 72,
+      "prompt_tokens": 1236,
+      "total_tokens": 1308,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-cgweCYFGhdQSgVWzZ0cjPEXorBjtcHUS",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1236,
+      "prompt_ms": 639.218,
+      "prompt_per_token_ms": 0.5171666666666667,
+      "prompt_per_second": 1933.6126329358685,
+      "predicted_n": 72,
+      "predicted_ms": 1453.884,
+      "predicted_per_token_ms": 20.47723943661972,
+      "predicted_per_second": 48.83470758327349
+    }
+  },
+  "elapsed_seconds": 15.353
+}

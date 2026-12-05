@@ -1,0 +1,47 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "task_id": "ps-aeb8a9876dd1",
+  "question": "Does the Contains line on Pack A list soy? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.",
+  "image_sha256": "290d600702e0937f8490ae13b82b55c9ff23943b60631a6a47d22152e510cb82",
+  "started": "2026-12-05T17:25:24.347847+00:00",
+  "status": "ok",
+  "response": "YES",
+  "finish_reason": "stop",
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "YES"
+        }
+      }
+    ],
+    "created": 1796491526,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 2,
+      "prompt_tokens": 1032,
+      "total_tokens": 1034,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-iQrg3RozwVYZpbJJzVBaomXzOTCjBN5z",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1032,
+      "prompt_ms": 487.794,
+      "prompt_per_token_ms": 0.4726686046511628,
+      "prompt_per_second": 2115.64717893209,
+      "predicted_n": 2,
+      "predicted_ms": 7.284,
+      "predicted_per_token_ms": 7.284,
+      "predicted_per_second": 137.28720483250962
+    }
+  },
+  "elapsed_seconds": 2.633
+}

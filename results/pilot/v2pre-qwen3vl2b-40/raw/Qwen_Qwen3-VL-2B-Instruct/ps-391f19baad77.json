@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "task_id": "ps-391f19baad77",
+  "prompt": "After opening, does Pack A need to be refrigerated? Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "6819fc5fbf41eeef5b9772febd9647361a43c64345d08073aaea1112fe3aa562",
+  "started": "2026-12-05T17:38:31.162914+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The storage guide for Pack A is located in the lower section of the label. It states: \"After opening Refrigerate\". This indicates that after opening, Pack A needs to be refrigerated.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 44,
+    "prompt_tokens": 1233,
+    "total_tokens": 1277,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The storage guide for Pack A is located in the lower section of the label. It states: \"After opening Refrigerate\". This indicates that after opening, Pack A needs to be refrigerated.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796492316,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 1233,
+      "total_tokens": 1277,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-VgAHeGMq7SbIcVSJgXIAK4XBNCwLwSKs",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1233,
+      "prompt_ms": 980.074,
+      "prompt_per_token_ms": 0.7948694241686942,
+      "prompt_per_second": 1258.0682683144335,
+      "predicted_n": 44,
+      "predicted_ms": 1010.151,
+      "predicted_per_token_ms": 23.491883720930232,
+      "predicted_per_second": 42.567893314959846
+    }
+  },
+  "elapsed_seconds": 4.901
+}

@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-8de461d9e95a",
+  "prompt": "Does the Contains line on Pack C list soy? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "27a243fe33c2eb5f86a86165c26416068e6673f94e42c3f78d117c30aff6d3fc",
+  "started": "2026-12-05T17:50:06.372766+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The image shows three product packaging labels. The question asks about the contents of Pack C.\n\nLooking at the label for Pack C, under the \"Declarations\" section, it states \"Contains PEANUT\". There is no mention of soy in the \"Contains\" line for Pack C.\n\nANSWER: NO",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 63,
+    "prompt_tokens": 1236,
+    "total_tokens": 1299,
+    "prompt_tokens_details": {
+      "cached_tokens": 1235
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The image shows three product packaging labels. The question asks about the contents of Pack C.\n\nLooking at the label for Pack C, under the \"Declarations\" section, it states \"Contains PEANUT\". There is no mention of soy in the \"Contains\" line for Pack C.\n\nANSWER: NO"
+        }
+      }
+    ],
+    "created": 1796493009,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 63,
+      "prompt_tokens": 1236,
+      "total_tokens": 1299,
+      "prompt_tokens_details": {
+        "cached_tokens": 1235
+      }
+    },
+    "id": "chatcmpl-DfmTs5VP5Z8LMXbyBb97SGulXXCKtspc",
+    "timings": {
+      "cache_n": 1235,
+      "prompt_n": 1,
+      "prompt_ms": 20.073,
+      "prompt_per_token_ms": 20.073,
+      "prompt_per_second": 49.818163702485926,
+      "predicted_n": 63,
+      "predicted_ms": 913.798,
+      "predicted_per_token_ms": 14.738677419354838,
+      "predicted_per_second": 67.84869303719202
+    }
+  },
+  "elapsed_seconds": 3.544
+}

@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-aae989d69bac",
+  "prompt": "Does the Contains line on Pack C list mustard? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "3300e2a63dfe6d9426820722aaf823cd0e9b5e3e6d3edaf3e9bd5648adbe75e0",
+  "started": "2026-12-05T17:54:13.674408+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The image shows three product packaging labels. The label for Pack C, which is on the left, is for \"Mirren Maple corn crackers\". The \"Contains\" section under the \"Declarations\" part of this label states \"Contains PEANUT\" and \"May contain MUSTARD\". The question asks if the \"Contains\" line on Pack C lists mustard.\n\nLooking at the \"Contains\" line on Pack C, it says \"Contains PEANUT\" and \"May contain MUSTARD\". The \"Contains\" line does not list mustard; it only says \"May contain MUSTARD\". The \"Contains\" line does not list mustard.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 133,
+    "prompt_tokens": 1236,
+    "total_tokens": 1369,
+    "prompt_tokens_details": {
+      "cached_tokens": 50
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The image shows three product packaging labels. The label for Pack C, which is on the left, is for \"Mirren Maple corn crackers\". The \"Contains\" section under the \"Declarations\" part of this label states \"Contains PEANUT\" and \"May contain MUSTARD\". The question asks if the \"Contains\" line on Pack C lists mustard.\n\nLooking at the \"Contains\" line on Pack C, it says \"Contains PEANUT\" and \"May contain MUSTARD\". The \"Contains\" line does not list mustard; it only says \"May contain MUSTARD\". The \"Contains\" line does not list mustard.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796493259,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 133,
+      "prompt_tokens": 1236,
+      "total_tokens": 1369,
+      "prompt_tokens_details": {
+        "cached_tokens": 50
+      }
+    },
+    "id": "chatcmpl-cBIIifgts5Yr682JwyT8VruaeZjjBr0u",
+    "timings": {
+      "cache_n": 50,
+      "prompt_n": 1186,
+      "prompt_ms": 660.469,
+      "prompt_per_token_ms": 0.5568878583473862,
+      "prompt_per_second": 1795.6936661675263,
+      "predicted_n": 133,
+      "predicted_ms": 2826.485,
+      "predicted_per_token_ms": 21.412765151515153,
+      "predicted_per_second": 46.7011146353156
+    }
+  },
+  "elapsed_seconds": 5.869
+}

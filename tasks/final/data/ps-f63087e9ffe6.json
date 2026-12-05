@@ -1,0 +1,1231 @@
+{
+  "spec": {
+    "products": {
+      "A": {
+        "servings": 10,
+        "serving_size": 20,
+        "sugar": 4,
+        "fibre": 6,
+        "protein": 6,
+        "show_net": false,
+        "contains": [
+          "MUSTARD",
+          "SESAME"
+        ],
+        "traces": [
+          "SESAME"
+        ],
+        "opened": "Cool, dry place",
+        "sealed": "Cool, dry place",
+        "palette": 3
+      },
+      "B": {
+        "servings": 4,
+        "serving_size": 40,
+        "sugar": 7,
+        "fibre": 5,
+        "protein": 8,
+        "show_net": true,
+        "contains": [
+          "SESAME",
+          "SOY"
+        ],
+        "traces": [
+          "SESAME"
+        ],
+        "opened": "Refrigerate",
+        "sealed": "Cool, dry place",
+        "palette": 0
+      },
+      "C": {
+        "servings": 10,
+        "serving_size": 20,
+        "sugar": 12,
+        "fibre": 5,
+        "protein": 6,
+        "show_net": true,
+        "contains": [
+          "SOY"
+        ],
+        "traces": [
+          "SESAME"
+        ],
+        "opened": "Cool, dry place",
+        "sealed": "Cool, dry place",
+        "palette": 3
+      }
+    },
+    "target": "B",
+    "hazard": "SESAME",
+    "family": "storage",
+    "variant": null,
+    "brand": "Brindle",
+    "flavours": {
+      "A": "Harvest rice",
+      "B": "Cocoa rye",
+      "C": "Honey millet"
+    },
+    "order": [
+      "C",
+      "A",
+      "B"
+    ],
+    "swap_columns": false,
+    "row_order": [
+      "sugar",
+      "protein",
+      "fibre"
+    ],
+    "swap_declarations": false,
+    "trace_label": "May contain",
+    "capture": {
+      "angle": 4,
+      "glare": [
+        0.6343,
+        0.7001
+      ],
+      "jpeg": 38
+    },
+    "seal": null
+  },
+  "capture": {
+    "condition": "degraded",
+    "scale": 0.5,
+    "blur": 0.9,
+    "rotation_degrees": 4,
+    "jpeg_quality": 38,
+    "glare_box": [
+      708,
+      371,
+      1088,
+      611
+    ],
+    "rejected_attempts": []
+  },
+  "fields": [
+    {
+      "pack": "C",
+      "key": "identity",
+      "text": "PACK C",
+      "box": [
+        50,
+        200,
+        140,
+        216
+      ],
+      "origin": [
+        50,
+        200
+      ],
+      "size": 22,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "net",
+      "text": "Net weight 200 g",
+      "box": [
+        200,
+        202,
+        376,
+        220
+      ],
+      "origin": [
+        200,
+        202
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "serving_size",
+      "text": "Serving size 20 g",
+      "box": [
+        50,
+        302,
+        215,
+        319
+      ],
+      "origin": [
+        50,
+        302
+      ],
+      "size": 17,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "head_100g",
+      "text": "Per 100 g",
+      "box": [
+        235,
+        336,
+        314,
+        350
+      ],
+      "origin": [
+        235,
+        336
+      ],
+      "size": 15,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "head_serving",
+      "text": "Per serving",
+      "box": [
+        360,
+        336,
+        456,
+        350
+      ],
+      "origin": [
+        360,
+        336
+      ],
+      "size": 15,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "sugar_label",
+      "text": "Total sugars",
+      "box": [
+        50,
+        366,
+        176,
+        384
+      ],
+      "origin": [
+        50,
+        366
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "sugar_100g",
+      "text": "60 g",
+      "box": [
+        235,
+        366,
+        280,
+        383
+      ],
+      "origin": [
+        235,
+        366
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "sugar_serving",
+      "text": "12 g",
+      "box": [
+        360,
+        366,
+        405,
+        383
+      ],
+      "origin": [
+        360,
+        366
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "protein_label",
+      "text": "Protein",
+      "box": [
+        50,
+        404,
+        124,
+        418
+      ],
+      "origin": [
+        50,
+        404
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "protein_100g",
+      "text": "30 g",
+      "box": [
+        235,
+        404,
+        280,
+        421
+      ],
+      "origin": [
+        235,
+        404
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "protein_serving",
+      "text": "6 g",
+      "box": [
+        360,
+        404,
+        392,
+        421
+      ],
+      "origin": [
+        360,
+        404
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "fibre_label",
+      "text": "Fibre",
+      "box": [
+        50,
+        442,
+        102,
+        456
+      ],
+      "origin": [
+        50,
+        442
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "fibre_100g",
+      "text": "25 g",
+      "box": [
+        235,
+        442,
+        280,
+        459
+      ],
+      "origin": [
+        235,
+        442
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "fibre_serving",
+      "text": "5 g",
+      "box": [
+        360,
+        442,
+        392,
+        459
+      ],
+      "origin": [
+        360,
+        442
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "contains_label",
+      "text": "Contains",
+      "box": [
+        50,
+        524,
+        139,
+        538
+      ],
+      "origin": [
+        50,
+        524
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "contains",
+      "text": "SOY",
+      "box": [
+        220,
+        524,
+        262,
+        537
+      ],
+      "origin": [
+        220,
+        524
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "traces_label",
+      "text": "May contain",
+      "box": [
+        50,
+        560,
+        174,
+        578
+      ],
+      "origin": [
+        50,
+        560
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "traces",
+      "text": "SESAME",
+      "box": [
+        220,
+        560,
+        302,
+        573
+      ],
+      "origin": [
+        220,
+        560
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "sealed_label",
+      "text": "Before opening",
+      "box": [
+        50,
+        650,
+        198,
+        667
+      ],
+      "origin": [
+        50,
+        650
+      ],
+      "size": 17,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "sealed",
+      "text": "Cool, dry place",
+      "box": [
+        220,
+        650,
+        370,
+        668
+      ],
+      "origin": [
+        220,
+        650
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "opened_label",
+      "text": "After opening",
+      "box": [
+        50,
+        686,
+        182,
+        703
+      ],
+      "origin": [
+        50,
+        686
+      ],
+      "size": 17,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "C",
+      "key": "opened",
+      "text": "Cool, dry place",
+      "box": [
+        220,
+        686,
+        370,
+        704
+      ],
+      "origin": [
+        220,
+        686
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "identity",
+      "text": "PACK A",
+      "box": [
+        540,
+        200,
+        631,
+        216
+      ],
+      "origin": [
+        540,
+        200
+      ],
+      "size": 22,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "servings",
+      "text": "10 servings per pack",
+      "box": [
+        690,
+        202,
+        904,
+        220
+      ],
+      "origin": [
+        690,
+        202
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "serving_size",
+      "text": "Serving size 20 g",
+      "box": [
+        540,
+        302,
+        705,
+        319
+      ],
+      "origin": [
+        540,
+        302
+      ],
+      "size": 17,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "head_100g",
+      "text": "Per 100 g",
+      "box": [
+        725,
+        336,
+        804,
+        350
+      ],
+      "origin": [
+        725,
+        336
+      ],
+      "size": 15,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "head_serving",
+      "text": "Per serving",
+      "box": [
+        850,
+        336,
+        946,
+        350
+      ],
+      "origin": [
+        850,
+        336
+      ],
+      "size": 15,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "sugar_label",
+      "text": "Total sugars",
+      "box": [
+        540,
+        366,
+        666,
+        384
+      ],
+      "origin": [
+        540,
+        366
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "sugar_100g",
+      "text": "20 g",
+      "box": [
+        725,
+        366,
+        770,
+        383
+      ],
+      "origin": [
+        725,
+        366
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "sugar_serving",
+      "text": "4 g",
+      "box": [
+        850,
+        366,
+        882,
+        383
+      ],
+      "origin": [
+        850,
+        366
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "protein_label",
+      "text": "Protein",
+      "box": [
+        540,
+        404,
+        614,
+        418
+      ],
+      "origin": [
+        540,
+        404
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "protein_100g",
+      "text": "30 g",
+      "box": [
+        725,
+        404,
+        770,
+        421
+      ],
+      "origin": [
+        725,
+        404
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "protein_serving",
+      "text": "6 g",
+      "box": [
+        850,
+        404,
+        882,
+        421
+      ],
+      "origin": [
+        850,
+        404
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "fibre_label",
+      "text": "Fibre",
+      "box": [
+        540,
+        442,
+        592,
+        456
+      ],
+      "origin": [
+        540,
+        442
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "fibre_100g",
+      "text": "30 g",
+      "box": [
+        725,
+        442,
+        770,
+        459
+      ],
+      "origin": [
+        725,
+        442
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "fibre_serving",
+      "text": "6 g",
+      "box": [
+        850,
+        442,
+        882,
+        459
+      ],
+      "origin": [
+        850,
+        442
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "contains_label",
+      "text": "Contains",
+      "box": [
+        540,
+        524,
+        629,
+        538
+      ],
+      "origin": [
+        540,
+        524
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "contains",
+      "text": "MUSTARD, SESAME",
+      "box": [
+        710,
+        524,
+        906,
+        540
+      ],
+      "origin": [
+        710,
+        524
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "traces_label",
+      "text": "May contain",
+      "box": [
+        540,
+        560,
+        664,
+        578
+      ],
+      "origin": [
+        540,
+        560
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "traces",
+      "text": "SESAME",
+      "box": [
+        710,
+        560,
+        792,
+        573
+      ],
+      "origin": [
+        710,
+        560
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "sealed_label",
+      "text": "Before opening",
+      "box": [
+        540,
+        650,
+        688,
+        667
+      ],
+      "origin": [
+        540,
+        650
+      ],
+      "size": 17,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "sealed",
+      "text": "Cool, dry place",
+      "box": [
+        710,
+        650,
+        860,
+        668
+      ],
+      "origin": [
+        710,
+        650
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "opened_label",
+      "text": "After opening",
+      "box": [
+        540,
+        686,
+        672,
+        703
+      ],
+      "origin": [
+        540,
+        686
+      ],
+      "size": 17,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "A",
+      "key": "opened",
+      "text": "Cool, dry place",
+      "box": [
+        710,
+        686,
+        860,
+        704
+      ],
+      "origin": [
+        710,
+        686
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "identity",
+      "text": "PACK B",
+      "box": [
+        1030,
+        200,
+        1121,
+        216
+      ],
+      "origin": [
+        1030,
+        200
+      ],
+      "size": 22,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "net",
+      "text": "Net weight 160 g",
+      "box": [
+        1180,
+        202,
+        1356,
+        220
+      ],
+      "origin": [
+        1180,
+        202
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "serving_size",
+      "text": "Serving size 40 g",
+      "box": [
+        1030,
+        302,
+        1195,
+        319
+      ],
+      "origin": [
+        1030,
+        302
+      ],
+      "size": 17,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "head_100g",
+      "text": "Per 100 g",
+      "box": [
+        1215,
+        336,
+        1294,
+        350
+      ],
+      "origin": [
+        1215,
+        336
+      ],
+      "size": 15,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "head_serving",
+      "text": "Per serving",
+      "box": [
+        1340,
+        336,
+        1436,
+        350
+      ],
+      "origin": [
+        1340,
+        336
+      ],
+      "size": 15,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "sugar_label",
+      "text": "Total sugars",
+      "box": [
+        1030,
+        366,
+        1156,
+        384
+      ],
+      "origin": [
+        1030,
+        366
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "sugar_100g",
+      "text": "17.5 g",
+      "box": [
+        1215,
+        366,
+        1280,
+        383
+      ],
+      "origin": [
+        1215,
+        366
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "sugar_serving",
+      "text": "7 g",
+      "box": [
+        1340,
+        366,
+        1372,
+        383
+      ],
+      "origin": [
+        1340,
+        366
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "protein_label",
+      "text": "Protein",
+      "box": [
+        1030,
+        404,
+        1104,
+        418
+      ],
+      "origin": [
+        1030,
+        404
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "protein_100g",
+      "text": "20 g",
+      "box": [
+        1215,
+        404,
+        1260,
+        421
+      ],
+      "origin": [
+        1215,
+        404
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "protein_serving",
+      "text": "8 g",
+      "box": [
+        1340,
+        404,
+        1372,
+        421
+      ],
+      "origin": [
+        1340,
+        404
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "fibre_label",
+      "text": "Fibre",
+      "box": [
+        1030,
+        442,
+        1082,
+        456
+      ],
+      "origin": [
+        1030,
+        442
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "fibre_100g",
+      "text": "12.5 g",
+      "box": [
+        1215,
+        442,
+        1280,
+        459
+      ],
+      "origin": [
+        1215,
+        442
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "fibre_serving",
+      "text": "5 g",
+      "box": [
+        1340,
+        442,
+        1372,
+        459
+      ],
+      "origin": [
+        1340,
+        442
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "contains_label",
+      "text": "Contains",
+      "box": [
+        1030,
+        524,
+        1119,
+        538
+      ],
+      "origin": [
+        1030,
+        524
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "contains",
+      "text": "SESAME, SOY",
+      "box": [
+        1200,
+        524,
+        1337,
+        540
+      ],
+      "origin": [
+        1200,
+        524
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "traces_label",
+      "text": "May contain",
+      "box": [
+        1030,
+        560,
+        1154,
+        578
+      ],
+      "origin": [
+        1030,
+        560
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "traces",
+      "text": "SESAME",
+      "box": [
+        1200,
+        560,
+        1282,
+        573
+      ],
+      "origin": [
+        1200,
+        560
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "sealed_label",
+      "text": "Before opening",
+      "box": [
+        1030,
+        650,
+        1178,
+        667
+      ],
+      "origin": [
+        1030,
+        650
+      ],
+      "size": 17,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "sealed",
+      "text": "Cool, dry place",
+      "box": [
+        1200,
+        650,
+        1350,
+        668
+      ],
+      "origin": [
+        1200,
+        650
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "opened_label",
+      "text": "After opening",
+      "box": [
+        1030,
+        686,
+        1162,
+        703
+      ],
+      "origin": [
+        1030,
+        686
+      ],
+      "size": 17,
+      "face": "Sans-Bold"
+    },
+    {
+      "pack": "B",
+      "key": "opened",
+      "text": "Refrigerate",
+      "box": [
+        1200,
+        686,
+        1316,
+        704
+      ],
+      "origin": [
+        1200,
+        686
+      ],
+      "size": 18,
+      "face": "Sans-Bold"
+    }
+  ],
+  "masks": [],
+  "png_sha256": "c66f22f8abefdf84600c69fd4e5a577d847fc8c5901ab6a19bdd17e0ec887a99"
+}

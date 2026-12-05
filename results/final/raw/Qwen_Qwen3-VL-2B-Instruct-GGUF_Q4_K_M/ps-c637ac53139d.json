@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-c637ac53139d",
+  "prompt": "Does the Contains line on Pack C list mustard? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "f6a8fb576e630ba56546eff008e4a059ed6340d1d212340b673356f4f406f677",
+  "started": "2026-12-05T17:48:06.432239+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The image shows the packaging for three different products. The question asks about the contents of Pack C.\n\nLooking at the packaging for Pack C, which is the leftmost label, the \"Declarations\" section states: \"Contains EGG, MUSTARD\". This directly indicates that mustard is listed as a component.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 67,
+    "prompt_tokens": 1236,
+    "total_tokens": 1303,
+    "prompt_tokens_details": {
+      "cached_tokens": 1235
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The image shows the packaging for three different products. The question asks about the contents of Pack C.\n\nLooking at the packaging for Pack C, which is the leftmost label, the \"Declarations\" section states: \"Contains EGG, MUSTARD\". This directly indicates that mustard is listed as a component.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796492890,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 67,
+      "prompt_tokens": 1236,
+      "total_tokens": 1303,
+      "prompt_tokens_details": {
+        "cached_tokens": 1235
+      }
+    },
+    "id": "chatcmpl-xPjpOrydDavB6hFYXWEvlAuGna7MvOIc",
+    "timings": {
+      "cache_n": 1235,
+      "prompt_n": 1,
+      "prompt_ms": 15.382,
+      "prompt_per_token_ms": 15.382,
+      "prompt_per_second": 65.0110518788194,
+      "predicted_n": 67,
+      "predicted_ms": 875.315,
+      "predicted_per_token_ms": 13.262348484848486,
+      "predicted_per_second": 75.40142691488207
+    }
+  },
+  "elapsed_seconds": 4.52
+}

@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-6e135397d813",
+  "prompt": "After opening, does Pack C need to be refrigerated? Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "8051c6e4d4f5855d65b3b0325b0419b349781b9e2349661d32928700e3153314",
+  "started": "2026-12-05T17:54:19.546171+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The storage guide for Pack C states \"After opening Cool, dry place\". This indicates that after opening, Pack C should be stored in a cool, dry place, but it does not specify whether refrigeration is required.\n\nANSWER: CANNOT DETERMINE",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 54,
+    "prompt_tokens": 1233,
+    "total_tokens": 1287,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The storage guide for Pack C states \"After opening Cool, dry place\". This indicates that after opening, Pack C should be stored in a cool, dry place, but it does not specify whether refrigeration is required.\n\nANSWER: CANNOT DETERMINE"
+        }
+      }
+    ],
+    "created": 1796493263,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 54,
+      "prompt_tokens": 1233,
+      "total_tokens": 1287,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-dDxy7jvYcSce0XLfPzMFN4OWI0FcI9CC",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1233,
+      "prompt_ms": 711.933,
+      "prompt_per_token_ms": 0.5773990267639902,
+      "prompt_per_second": 1731.9045471975592,
+      "predicted_n": 54,
+      "predicted_ms": 1042.608,
+      "predicted_per_token_ms": 19.671849056603772,
+      "predicted_per_second": 50.83406227460369
+    }
+  },
+  "elapsed_seconds": 3.848
+}

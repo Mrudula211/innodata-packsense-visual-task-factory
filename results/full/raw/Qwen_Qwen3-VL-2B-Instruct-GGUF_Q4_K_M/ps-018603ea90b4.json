@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-018603ea90b4",
+  "prompt": "After opening, does Pack A need to be refrigerated? Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "3d4f750fde186e8cfadc7fca17698f67b7788348760135230efa69aa6c55f2af",
+  "started": "2026-12-05T17:50:04.692895+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The information about storage after opening is visible in the image. For Pack A, the storage guide states \"After opening: Refrigerate\". This indicates that after opening, Pack A needs to be refrigerated.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 46,
+    "prompt_tokens": 1233,
+    "total_tokens": 1279,
+    "prompt_tokens_details": {
+      "cached_tokens": 1232
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The information about storage after opening is visible in the image. For Pack A, the storage guide states \"After opening: Refrigerate\". This indicates that after opening, Pack A needs to be refrigerated.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796493009,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 46,
+      "prompt_tokens": 1233,
+      "total_tokens": 1279,
+      "prompt_tokens_details": {
+        "cached_tokens": 1232
+      }
+    },
+    "id": "chatcmpl-yS8oqKQHkb5ue005OzEFGjxNRvMQrN6h",
+    "timings": {
+      "cache_n": 1232,
+      "prompt_n": 1,
+      "prompt_ms": 20.923,
+      "prompt_per_token_ms": 20.923,
+      "prompt_per_second": 47.79429336137266,
+      "predicted_n": 46,
+      "predicted_ms": 1291.854,
+      "predicted_per_token_ms": 28.707866666666668,
+      "predicted_per_second": 34.83365767339034
+    }
+  },
+  "elapsed_seconds": 5.012
+}

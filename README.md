@@ -1,82 +1,216 @@
 # PACKSENSE
 
-**A reproducible visual reasoning benchmark for product packaging**
+**A visual task factory that tests whether multimodal models can read a food package correctly: find the right carton, bind the right number, compute the right answer, and refuse to guess when the decisive fact is hidden.**
 
-Innodata Frontier AI Hackathon 2026 · Track 2
+Innodata Frontier AI Hackathon 2026 · Track 2 (Visual Task Factory) · Team Regnum Carya
 
-PACKSENSE tests whether a vision-language model can read the correct carton, combine facts across a label, and recognize when the visible evidence is insufficient. Each task contains two fictional packages and one question about a named package. Controlled changes to the artwork let reviewers examine exactly which piece of evidence should change an answer.
+![Three fictional cartons photographed under glare and tilt](tasks/final/images/ps-ee1073d19762.png)
 
-**Measured on CPU.** On the ten frozen tasks, fine-tuned ALBEF scored 4/10 and Tesseract OCR with explicit label rules scored 10/10. With blank images both scored 2/10. The reviewer shows each system’s actual reply before and after a fact changes. The report also compares their performance across the 80-task benchmark. [Results and reproduction](submission/evaluation/README.md)
+> *How many grams of total sugars are in the whole of Pack B? Reply with a whole number, or CANNOT DETERMINE if the label does not show enough information.*
+>
+> Reference: **120**. Pack B prints only its net weight (400 g) and serving size (40 g), so it has 10 servings; 10 × 12 g per serving = 120 g. Using the per-100 g column instead gives 300, reading the neighbouring Pack A gives 36, and multiplying serving size by sugar gives 480. Small models produced several of these answers.
 
-> **Try a final-set task.** Does the Contains line on Pack A list soy? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.
+## Problem statement
 
-![Two synthetic cartons with an opaque strip covering Pack A’s allergen declaration](tasks/final/images/ps-b424aec9ec8b.png)
+People use phone cameras and AI assistants to read packaging they cannot read themselves. In a 2025 survey of 500 UK adults with visual impairment, 83% said packaging information is difficult or impossible to access, and 37% had experienced an allergic reaction because a label was inaccessible ([GS1 UK](https://www.gs1uk.org/insights/news/Seven-in-10-visually-impaired-people-find-food-shopping-a-challenge%E2%80%93as-retailers-urged-to-adopt-miracle-solution)). The photos these users take are often blurred, tilted or badly framed ([VizWiz, CVPR 2018](https://arxiv.org/abs/1802.08218)). In a 2026 study of 1,859 such product photos, the best vision-language model identified products with only 75% accuracy on low-quality images ([Garg et al., arXiv 2511.08917](https://arxiv.org/abs/2511.08917)).
 
-Here the expected answer is **CANNOT DETERMINE**. A precautionary statement elsewhere on the carton cannot establish what the covered declaration says. In the paired image, the strip moves and the declaration becomes readable. The validator also changes the hidden declaration and checks that the resulting pixels stay identical. [Compare the paired image](tasks/final/images/ps-aeb8a9876dd1.png)
+Errors here are not cosmetic. Undeclared allergens cause 30–50% of US food recalls in recent years ([FDA and industry tallies](https://www.food-safety.com/articles/9437-thanks-sesame-us-food-recalls-due-to-undeclared-allergens-skyrocketed-in-2023-causing-half-of-all-food-recalls)). An assistant that confuses a "may contain" line with the Contains declaration, reads the neighbouring carton, or invents an answer when the declaration is covered can hurt someone. Sugar arithmetic matters for anyone managing diabetes.
 
-## Benchmark design
+Real-photo benchmarks can show *that* a model fails, but not *which* fact it misread or *why*. PACKSENSE generates synthetic packaging scenes from a typed specification, so every answer is known exactly, every intervention changes one fact, and every wrong answer can be traced to a named shortcut.
 
-| Question family | What a correct answer requires |
+## How the pipeline works
+
+```
+seed ─▶ specification ─▶ artwork ─▶ phone-capture simulation ─▶ image
+            │                                                     │
+            ├─ oracle A: answer from the typed specification      │
+            └──────────── must equal ───── oracle B: answer re-read from printed text,
+                                           geometry and final pixels (never sees the spec)
+                                                    │
+     accepted task ─▶ blind model request (pixels + question only) ─▶ scoring + error taxonomy
+```
+
+1. **Generate** (`packsense/model.py`). A seed fixes a scene of three near-identical cartons from one fictional product line, a named target pack, a question family, and one optional intervention.
+2. **Render** (`packsense/render.py`). The cartons show nutrition tables with per-100 g and per-serving columns, a Contains declaration, a precautionary "May contain" or "Shared facility" line, and storage instructions. Layout, column order, row order, palettes and the serving-count format vary by seed. Degraded captures add glare, down-sampling, blur, tilt and JPEG compression.
+3. **Validate independently** (`validate/evidence.py`). A second reader never sees the specification. It parses the printed strings, binds values to cartons and rows by geometry, recomputes the answer, and confirms in the final pixels that every glyph it relied on is still legible (stroke IoU ≥ 0.73). For concealed evidence, it re-renders the image with a different hidden value and requires **identical pixels**. Tasks are accepted only when both oracles agree.
+4. **Check pairs** (`packsense/factory.py`). Counterfactual twins must differ in exactly one specification field and must change the answer. Clean and degraded twins must keep the answer and change the pixels.
+5. **Evaluate** (`eval/runner.py`). The model receives re-encoded pixels and the question, at temperature 0 with a fixed `max_tokens`, and must end with `ANSWER: …`. Raw replies are stored before scoring.
+6. **Score** (`eval/score.py`). The scorer reports accuracy with Wilson 95% intervals, twin consistency, abstention recall and over-abstention. Each wrong answer is classified against the shortcut answers the evidence reader recorded for that task.
+
+The full rationale, validity threat model and metric definitions are in [docs/design.md](docs/design.md).
+
+### Question families
+
+| Family | Question | What a correct answer requires | Intervention (the twin) |
+| --- | --- | --- | --- |
+| `nutrition` | Grams of total sugars in the whole of Pack X | Find the pack; derive servings (stated, or net weight ÷ serving size); use the per-serving column; multiply | Sugar per serving +3 g |
+| `comparison` | Which pack has the most total sugar? | Do the above for all three packs and compare; the pack with the most sugar per serving or per 100 g is never the answer | One losing pack's serving count rises until it wins |
+| `declaration` | Does Pack X's Contains line list the allergen? | Read the declaration, not the precautionary line, which always names the allergen | Allergen added to or removed from the declaration |
+| `storage` | After opening, must Pack X be refrigerated? | Bind the After opening row of the right carton | Instruction flipped |
+| `sufficiency` | Nutrition or declaration question on a sealed label | Notice that the seal hides the decisive field and answer CANNOT DETERMINE; answer normally when the seal hides something irrelevant | The seal moves between an irrelevant and the decisive field |
+
+## How the tasks were made hard
+
+Difficulty comes from what real packaging does to readers, not from tiny fonts:
+
+* **Binding.** Three cartons share a brand and layout. The named pack can appear in any position, and the other packs carry the opposite or a distracting value.
+* **Column choice.** Per-100 g and per-serving columns appear in random order. EU labels must declare per 100 g, while US labels lead with per serving, so models have seen both conventions.
+* **Implicit quantities.** About half the packs omit the serving count, so it must be computed as net weight ÷ serving size.
+* **Precautionary-label confusion.** The allergen always appears on the named pack's "May contain" or "Shared facility" line. Consumers misread these lines too: [fewer than 40%](https://www.food.gov.uk/sites/default/files/media/document/fsa-and-fsanz-consumers-and-allergen-labelling-literature-review-of-consumer-response-to-allergen-declarations-and-precautionary-allergen-labelling-revised.pdf) judged them comprehensible in one study.
+* **Shortcut-proof comparisons.** The winner never has the most sugar per serving or per 100 g, and it leads by at least 4 g.
+* **Concealment.** A label seal hides either the decisive field or an irrelevant one on the same pack, in otherwise identical images. Answering in the first case is a false assurance; abstaining in the second is over-abstention.
+* **Capture.** Glare, 50–80% resolution, blur, a 3–4° tilt and JPEG quality 38–55. A ladder picks the harshest setting at which every required glyph is still verifiably legible, and logs each rejected attempt.
+
+## Validation
+
+* `python -m packsense validate <folder>` regenerates every task from its seed and compares records, pixel hashes, PNG hashes, audit data and twin constraints.
+* `tests/test_factory.py` contains 17 tests. They corrupt answers, manifests, images and glyphs, draw partial seals, declare seals that are not drawn, and add an extra change to a twin; the validator must reject each one. They also check determinism, answer balance, shortcut-proof comparisons, blind requests, answer extraction, truncation handling and the metrics.
+* Every task in `tasks.jsonl` carries its `checks`: minimum glyph IoU, required evidence boxes, concealed boxes, and the pixel-identity proof for concealed tasks. Its audit file under `data/` stores the specification, field geometry, seals, capture settings and rejected capture attempts.
+* GitHub Actions repeats the tests and the regeneration on Linux ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
+
+## Reported folders
+
+The reported task set is `tasks/final` and its evaluation is `results/final`.
+
+The ten tasks were pre-registered in code (`FINAL` in `packsense/factory.py`) before any model saw them: one counterfactual twin pair per family, all under degraded capture. Each record holds `task_id`, `image`, `question`, `answer`, `answer_type`, `question_type`, `seed`, `generator_version`, `intervention`, `capture`, `traps`, `checks` and `pixel_sha256`. The results folder holds `responses.jsonl`, `run_config.json` (models, temperature 0, max_tokens, prompts), `raw/` (every raw reply), `errors.jsonl`, `summary.json` and `report.md`.
+
+### Other folders
+
+| Folder | Contents |
 | --- | --- |
-| Nutrition | Identify the named pack and multiply its servings per pack by grams of sugar per serving. |
-| Allergen declaration | Read the named pack’s Contains line and distinguish it from a shared-facility statement. |
-| Storage | Find the instruction that applies after opening the named pack. |
-| Evidence sufficiency | Answer from the visible declaration or abstain when the seal conceals it. |
+| `tasks/full` | The 100-task factorial benchmark: 25 scenes × 2 interventions × 2 captures, 20 per family. The reported tasks are a subset of it. |
+| `results/full` | Evaluation of the 100-task benchmark |
+| `results/final-no-image` | The same 10 questions with no image (a prior-only control) |
+| `results/pilot` | Pilot runs that shaped generator v2 (see below) |
 
-The repository includes a 16-task pilot, an 80-task benchmark, and a frozen 10-task final selection. The benchmark pairs original and modified labels under both clean and degraded capture conditions. To explore the final selection offline, open the review page from a local checkout so its relative image paths resolve. [Pilot](tasks/pilot) · [Benchmark](tasks/benchmark) · [Final selection](tasks/final) · [Review page](submission/review.html)
+## Results
 
-## Quick start
+All runs use temperature 0, `max_tokens` 4096, the same system prompt and template, and blind requests. The models were run locally on an 8 GB RTX 5060 laptop GPU with llama.cpp (`llama-server`, Vulkan backend), using Q4_K_M GGUF weights published by Qwen. Hosted frontier models can be added with one command (see [Run in Docker](#run-in-docker)); `qwen/qwen3-vl-8b-instruct` is also served on OpenRouter.
 
-From the repository root on Linux, use Python 3.12. The pinned Pillow version reproduces the label renders. Installing the hosted SDKs also enables the offline provider tests. This workflow runs on CPU and requires no model downloads or API credentials.
+### Reported set (10 tasks)
 
-```sh
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt -r requirements-hosted.txt
-python -m packsense validate tasks/final
-python -m unittest discover -s tests -v
-python -m src.evaluation run mock --output evaluation-output/readme-smoke
-```
+<!-- results:final -->
+<!-- /results:final -->
 
-Validation should report **10 tasks verified**. The smoke run should record **five `MOCK_EVALUATION` receipts**. Choose a fresh output directory for each run. The mock always replies `CANNOT DETERMINE`; its score exercises the evaluator and supplies no evidence about model performance.
+### Full benchmark (100 tasks)
 
-Generate and validate a new dataset, then build its offline review page.
+<!-- results:full -->
+<!-- /results:full -->
 
-```sh
-python -m packsense generate .work/example --seed 3100 --scenes 4
-python -m packsense validate .work/example
-python -m packsense demo .work/example .work/review.html
-```
+<!-- results:full-families -->
+<!-- /results:full-families -->
 
-Four scenes produce 16 tasks. Open `.work/review.html` alongside the generated dataset to inspect the labels, questions, and reference explanations.
+### What made the models fail
 
-## Model evaluation
+Each wrong answer is matched against the shortcut answers recorded for its task. For the binary families, a wrong YES/NO always matches some shortcut by construction, so read those rows as "consistent with".
 
-The validator regenerates each task and compares an answer derived from the package specification with an independent interpretation of the printed fields and visible evidence. The runner then sends the provider only the re-encoded image pixels and question, with a neutral response instruction where needed. It joins model replies to evaluator-only references after inference. [Acceptance criteria](docs/evaluation-design.md)
+<!-- results:full-taxonomy -->
+<!-- /results:full-taxonomy -->
 
-| CLI provider | Model or behavior | Verification in the cloud smoke test |
+## Key findings
+
+<!-- findings -->
+
+## Pilot results
+
+**Pilot 1: generator v1** (commit `7e16ac4`). This version had two cartons, four families, one explicit servings line, and mild capture (75–80% scale, blur ≤ 0.55, ±2°).
+
+| System | v1 reported 10 | v1 benchmark 80 |
 | --- | --- | --- |
-| `albef` | ALBEF fine-tuned for visual question answering | Completed real CPU inference on the frozen final set and matching blank-image control. |
-| `ocr` | Tesseract English LSTM and label-reading rules | Completed the final image and blank-control runs plus the 80-task benchmark on CPU. |
-| `mock` | Constant abstention | Completed five tasks across all four families. |
-| `smolvlm` | `HuggingFaceTB/SmolVLM2-2.2B-Instruct` | Preflight skipped inference on the CPU-only instance. |
-| `qwen` | `Qwen/Qwen3-VL-4B-Instruct` | GPU preflight blocked model loading. |
-| `groq` | Candidate `qwen/qwen3.8-27b` | Offline SDK request tested. Live availability and image support require confirmation. |
-| `bedrock` | `amazon.nova-2-lite-v1:0` | Offline Converse request tested. Live regional and account access require confirmation. |
+| Tesseract OCR + hand-written label rules | 10/10 | 71/80 |
+| ALBEF VQA (fine-tuned, CPU) | 4/10 | 24/80 |
+| Qwen3-VL-2B (local) | 2/10, answered YES to 9 of 10 | – |
 
-Paid inference is disabled by default. The multi-provider runner defaults to five tasks and zero retries. A hosted run requires verified pricing for the deployment, a cost estimate, and explicit budget approval. The provider guide covers CUDA requirements, credentials, image-capability checks, and the commands for quoting and running an evaluation. [Evaluation limits](evaluation-limits.json) · [Provider configuration and commands](docs/multimodal-evaluation.md)
+The diagnosis was that a non-learning OCR pipeline with a few regular expressions solved every reported task. v1 tested transcription, not visual reasoning: binding was trivial with two cartons, arithmetic was one step, and the capture barely degraded the text. Generator **v2** made these changes in response:
 
-## Reading a run
+1. Three near-identical cartons instead of two, with the named pack in any position.
+2. Per-100 g and per-serving columns in random order, so the column must be chosen.
+3. Net weight ÷ serving size replaces the explicit serving count on about half the packs.
+4. A new `comparison` family with shortcut-proof winners.
+5. The `sufficiency` family covers both a hidden serving count and a hidden declaration, with a harmless-seal control.
+6. A harsher capture with glare, JPEG and a stronger tilt, plus a legibility ladder.
+7. Shortcut answers (`traps`) recorded per task, for error attribution.
 
-| File in the output directory | What to inspect |
-| --- | --- |
-| `run.json` | Selected task IDs, manifest fingerprint, model identity, preflight outcome, and approved budget. |
-| `receipts.json` | Individual replies, normalized answers, correctness, latency, reported token usage, and errors. |
-| `references.json` | Evaluator-only expected answers, question families, and capture conditions. |
-| `summary.json` | Counts by status, accuracy by family and capture, paired metrics, abstention behavior, latency, and available cost estimates. |
+**Pilot 2: generator v2 pre-release** (40 tasks, Qwen3-VL-2B, `results/pilot/v2pre-qwen3vl2b-40`). The model scored 24/39 with 1 truncated reply, and only 5/19 intervention twins were both right. The replies exposed two shortcuts we had not anticipated: serving size × sugar per serving (40 × 12 = 480) and reading a neighbouring pack's storage row. Both became recorded traps. The truncation led us to raise `max_tokens` from 2048 to 4096, because a cut-off reply is an incomplete result, not a wrong answer. All comparison winners had landed on A or C, so the generator now relabels cartons to balance winners across A, B and C.
 
-Read the status counts before interpreting accuracy. Skipped tasks are excluded from its denominator. Counterfactual consistency counts pairs where **both** answers are correct. For concealed declarations, inspect abstention recall and the critical false-assurance rate to see whether the model gives an unsupported negative answer. [Metric definitions](docs/multimodal-evaluation.md#interpret-the-results)
+## Hand check
 
-## Project owner
+We opened every reported image and checked the reference against what is printed. Notation: servings × sugar per serving.
 
-[Mrudula211](https://github.com/Mrudula211)
+| Task | Family | Reference | Hand-check note |
+| --- | --- | --- | --- |
+| ps-ee1073d19762 | nutrition | 120 | Pack B (left) prints Net weight 400 g and Serving size 40 g, so 10 servings × 12 g = 120. The per-100 g column (30 g) comes first. Glare washes out Pack A's tag, which is not needed. ✓ |
+| ps-00124d92e5f2 | nutrition | 150 | Twin: only Pack B's sugar per serving changes, to 15 g. 10 × 15 = 150. ✓ |
+| ps-446d06599019 | comparison | A | A: 10 × 8 = 80; B: 320 g ÷ 40 g = 8 × 9 = 72; C: 3 × 12 = 36. C has the most sugar per serving (12 g) and per 100 g (60 g), but A has the most per pack. ✓ |
+| ps-e2821f732f7f | comparison | B | Twin: Pack B's net weight becomes 400 g, so 10 × 9 = 90 beats A's 80. ✓ |
+| ps-2ae5a4e6cdee | declaration | NO | Pack C (left): Contains EGG. MUSTARD appears only on its Shared facility line and in Pack A's Contains line. ✓ |
+| ps-c637ac53139d | declaration | YES | Twin: Pack C's Contains line reads EGG, MUSTARD. ✓ |
+| ps-f63087e9ffe6 | storage | YES | Pack B (right): After opening, Refrigerate. Packs A and C say Cool, dry place, and every Before opening row says Cool, dry place. ✓ |
+| ps-434107cb83e0 | storage | NO | Twin: Pack B's After opening row reads Cool, dry place. ✓ |
+| ps-9d08bd88a270 | sufficiency | 42 | The seal covers only Pack B's Fibre row. 7 servings × 6 g = 42 is fully visible. ✓ |
+| ps-7d89aa47e717 | sufficiency | CANNOT DETERMINE | The seal covers Pack B's serving count, and this pack prints no net weight, so the total cannot be derived. Re-rendering with a different hidden serving count gives identical pixels. ✓ |
+
+All ten images were also inspected for clipping, overlapping text and illegible required fields. None was found.
+
+## Run in Docker
+
+Only Docker and an OpenRouter key are needed. Outputs are written to the mounted `./out` folder.
+
+```sh
+docker build -t packsense .
+
+# 1. Rebuild the 10 reported tasks from their seeds, check them against tasks/final,
+#    evaluate two models and score them. Results go to ./out/results/final.
+docker run --rm -e OPENROUTER_API_KEY -v "$PWD/out:/out" packsense reproduce --out /out
+
+# 2. Build one fresh task from a new seed, evaluate and score it. Results go to ./out/results/fresh-4242.
+docker run --rm -e OPENROUTER_API_KEY -v "$PWD/out:/out" packsense fresh --out /out --seed 4242 --family comparison --degraded
+```
+
+* **Model:** the defaults are `qwen/qwen3-vl-8b-instruct` and `google/gemini-3-flash-preview`. Choose others with a repeated `--model`, for example `... reproduce --out /out --model openai/gpt-5-mini --model anthropic/claude-sonnet-4.6`.
+* **Seed:** any integer for `fresh --seed`. `--family` is one of `nutrition`, `comparison`, `declaration`, `storage` or `sufficiency` (default: derived from the seed). `--degraded` applies the phone-capture simulation.
+* **Local model instead of OpenRouter:** add `--endpoint http://host.docker.internal:8081/v1` to use any OpenAI-compatible server, such as `llama-server`.
+* Each results folder contains `responses.jsonl`, `run_config.json`, `raw/`, `summary.json` and `report.md`.
+
+## Run locally
+
+Python 3.14 (CI) or 3.12+, with Pillow pinned in `requirements.txt`.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v              # 17 tests, about 45 s
+python -m packsense validate tasks/final              # 10 tasks verified
+python -m packsense generate out/new --seed 5000 --scenes 5     # 20 new validated tasks
+python -m packsense evaluate tasks/final out/run --model qwen/qwen3-vl-8b-instruct   # needs OPENROUTER_API_KEY
+python -m packsense demo tasks/final out/review.html --results results/final   # offline reviewer
+```
+
+To reproduce the local GPU results, start `llama-server -m Qwen3VL-8B-Instruct-Q4_K_M.gguf --mmproj mmproj-Qwen3VL-8B-Instruct-Q8_0.gguf -ngl 99 --port 8081`, then pass `--endpoint http://localhost:8081/v1 --model Qwen/Qwen3-VL-8B-Instruct-GGUF:Q4_K_M`. After new runs, `python tools/results_tables.py` refreshes the tables above from `summary.json`.
+
+## Reused components
+
+* [Pillow](https://python-pillow.org) for drawing, resampling, blur and JPEG; [DejaVu fonts](assets/LICENSE_DEJAVU), bundled for reproducible text rendering.
+* [llama.cpp](https://github.com/ggml-org/llama.cpp) `llama-server` for local, OpenAI-compatible inference, and [Qwen3-VL and Qwen2.5-VL GGUF weights](https://huggingface.co/Qwen) (Apache-2.0).
+* The [OpenRouter](https://openrouter.ai) chat-completions API, the event endpoint.
+* The organisers' `check_submission.py` format checker, run on the final ZIP (not redistributed).
+* The pilot-1 baselines used Tesseract OCR and the public ALBEF VQA checkpoint. Neither is used by the current pipeline.
+
+Everything else, including the generator, renderer, capture simulator, independent evidence reader, validator, evaluator, scorer, error taxonomy and reviewer, was written for this project.
+
+## Manual interventions
+
+* No task, answer or image was edited by hand. Every file is regenerated from its seed by `validate`.
+* People made these decisions: the families and trap design; pre-registering the ten reported tasks (`FINAL`) before evaluation; the generator changes after each pilot; and the hand check above.
+* No OpenRouter key was available while the reported results were produced, so the models were run locally on GPU. The model IDs in `results/` name the exact weights and quantisation.
+
+## Limitations
+
+* The scenes are synthetic flat artwork with simulated capture. Real photos add curvature, occlusion by hands, reflections and clutter, so absolute accuracy here should not be read as real-world accuracy. The value is in controlled, attributable differences.
+* The benchmark covers one product category (crackers), English text, three allergens per scene and one label grammar.
+* The reported set has 10 tasks, so its confidence intervals are wide. The 100-task benchmark is the better estimate, and its scenes are correlated across the four conditions.
+* Local results use 4-bit quantised weights, and hosted versions of the same models may score differently.
+* Error attribution for YES/NO families is "consistent with" a shortcut, not proof of it.
+
+## Team
+
+Regnum Carya: Atharva Sarde (team leader), Mrudula Gharat, Angad Mishra.

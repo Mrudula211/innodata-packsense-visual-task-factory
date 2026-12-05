@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-f63087e9ffe6",
+  "prompt": "After opening, does Pack B need to be refrigerated? Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": null,
+  "started": "2026-12-05T17:56:08.829369+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The image shows the packaging of Pack B, but no specific information about storage requirements is visible. Without details about the contents or instructions on the packaging, it is not possible to determine whether Pack B needs to be refrigerated.\n\nANSWER: CANNOT DETERMINE",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 55,
+    "prompt_tokens": 103,
+    "total_tokens": 158,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The image shows the packaging of Pack B, but no specific information about storage requirements is visible. Without details about the contents or instructions on the packaging, it is not possible to determine whether Pack B needs to be refrigerated.\n\nANSWER: CANNOT DETERMINE"
+        }
+      }
+    ],
+    "created": 1796493371,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 55,
+      "prompt_tokens": 103,
+      "total_tokens": 158,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-8Pv9Lv7BbvEILUaFjCZhBShnv5I5bZcz",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 103,
+      "prompt_ms": 50.932,
+      "prompt_per_token_ms": 0.4944854368932039,
+      "prompt_per_second": 2022.3042488023248,
+      "predicted_n": 55,
+      "predicted_ms": 545.51,
+      "predicted_per_token_ms": 10.102037037037038,
+      "predicted_per_second": 98.98993602317098
+    }
+  },
+  "elapsed_seconds": 2.658
+}

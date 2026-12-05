@@ -1,0 +1,10 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "endpoint": "http://localhost:8081/v1",
+  "temperature": 0,
+  "max_tokens": 96,
+  "system_prompt": "Read the package labels in the supplied image. Answer the question using only visible evidence. If the requested information cannot be determined, reply CANNOT DETERMINE. Return only the requested answer.",
+  "prompt_template": "{question}",
+  "mode": "image",
+  "task_manifest_sha256": "b925daf2b7cead5e619ddfe030b9ea3b22ccbd4190954f4ba2917a88e6d2bae0"
+}

@@ -1,0 +1,157 @@
+{
+  "Qwen/Qwen3-VL-2B-Instruct": {
+    "responses": 40,
+    "incomplete": 1,
+    "accuracy": {
+      "correct": 24,
+      "total": 39,
+      "rate": 0.615,
+      "ci95": [
+        0.459,
+        0.751
+      ]
+    },
+    "by_family": {
+      "comparison": {
+        "correct": 5,
+        "total": 8,
+        "rate": 0.625,
+        "ci95": [
+          0.306,
+          0.863
+        ]
+      },
+      "declaration": {
+        "correct": 7,
+        "total": 8,
+        "rate": 0.875,
+        "ci95": [
+          0.529,
+          0.978
+        ]
+      },
+      "nutrition": {
+        "correct": 4,
+        "total": 8,
+        "rate": 0.5,
+        "ci95": [
+          0.215,
+          0.785
+        ]
+      },
+      "storage": {
+        "correct": 4,
+        "total": 8,
+        "rate": 0.5,
+        "ci95": [
+          0.215,
+          0.785
+        ]
+      },
+      "sufficiency": {
+        "correct": 4,
+        "total": 7,
+        "rate": 0.571,
+        "ci95": [
+          0.25,
+          0.842
+        ]
+      }
+    },
+    "by_capture": {
+      "clean": {
+        "correct": 13,
+        "total": 19,
+        "rate": 0.684,
+        "ci95": [
+          0.46,
+          0.846
+        ]
+      },
+      "degraded": {
+        "correct": 11,
+        "total": 20,
+        "rate": 0.55,
+        "ci95": [
+          0.342,
+          0.742
+        ]
+      }
+    },
+    "by_intervention": {
+      "False": {
+        "correct": 11,
+        "total": 20,
+        "rate": 0.55,
+        "ci95": [
+          0.342,
+          0.742
+        ]
+      },
+      "True": {
+        "correct": 13,
+        "total": 19,
+        "rate": 0.684,
+        "ci95": [
+          0.46,
+          0.846
+        ]
+      }
+    },
+    "intervention_pairs_both_correct": {
+      "correct": 5,
+      "total": 19,
+      "rate": 0.263,
+      "ci95": [
+        0.118,
+        0.488
+      ]
+    },
+    "capture_pairs_both_correct": {
+      "correct": 10,
+      "total": 19,
+      "rate": 0.526,
+      "ci95": [
+        0.317,
+        0.727
+      ]
+    },
+    "abstention": {
+      "recall_on_concealed": {
+        "correct": 0,
+        "total": 3,
+        "rate": 0.0,
+        "ci95": [
+          0,
+          0.562
+        ]
+      },
+      "precision": {
+        "correct": 0,
+        "total": 1,
+        "rate": 0.0,
+        "ci95": [
+          0,
+          0.793
+        ]
+      },
+      "over_abstention_on_answerable": {
+        "correct": 1,
+        "total": 36,
+        "rate": 0.028,
+        "ci95": [
+          0.005,
+          0.142
+        ]
+      }
+    },
+    "error_taxonomy": {
+      "other_misreading": 9,
+      "answered_despite_concealed_evidence": 3,
+      "abstained_on_answerable_task": 1,
+      "incomplete_response": 1,
+      "trap:most_sugar_per_serving": 1,
+      "trap:read_precautionary_line": 1
+    }
+  }
+}

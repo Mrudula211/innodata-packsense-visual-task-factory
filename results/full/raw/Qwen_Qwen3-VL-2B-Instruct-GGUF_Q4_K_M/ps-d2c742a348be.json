@@ -1,0 +1,60 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-d2c742a348be",
+  "prompt": "After opening, does Pack A need to be refrigerated? Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "32eb184c257770d5bb793301c45cc33e1eecd4b62cb678f7b99a1870563de5f7",
+  "started": "2026-12-05T17:51:36.965833+00:00",
+  "attempts": [
+    "HTTP Error 500: Internal Server Error {\"error\":{\"code\":500,\"message\":\"failed to process mtmd chunk\",\"type\":\"server_error\"}}"
+  ],
+  "status": "ok",
+  "response": "The storage guide for Pack A states \"After opening Cool, dry place\". This indicates that after opening, the product should be stored in a cool, dry place, but it does not specify whether refrigeration is required.\n\nANSWER: CANNOT DETERMINE",
+  "finish_reason": "stop",
+  "detail": "HTTP Error 500: Internal Server Error {\"error\":{\"code\":500,\"message\":\"failed to process mtmd chunk\",\"type\":\"server_error\"}}",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 54,
+    "prompt_tokens": 1233,
+    "total_tokens": 1287,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The storage guide for Pack A states \"After opening Cool, dry place\". This indicates that after opening, the product should be stored in a cool, dry place, but it does not specify whether refrigeration is required.\n\nANSWER: CANNOT DETERMINE"
+        }
+      }
+    ],
+    "created": 1796493104,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 54,
+      "prompt_tokens": 1233,
+      "total_tokens": 1287,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-SPwe8oeJ5vNhK7oGJ0PfpqvajrlYLhOx",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1233,
+      "prompt_ms": 523.296,
+      "prompt_per_token_ms": 0.42440875912408765,
+      "prompt_per_second": 2356.219042377545,
+      "predicted_n": 54,
+      "predicted_ms": 312.527,
+      "predicted_per_token_ms": 5.896735849056603,
+      "predicted_per_second": 169.58534782594785
+    }
+  },
+  "elapsed_seconds": 7.582
+}

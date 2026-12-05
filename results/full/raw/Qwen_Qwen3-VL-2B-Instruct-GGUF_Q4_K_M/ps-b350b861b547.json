@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-b350b861b547",
+  "prompt": "Does the Contains line on Pack C list mustard? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "7ff48a640f6df7ddaf0d1d72edbb42fbde68c1c9835c3e4d579aaf4ddddd75df",
+  "started": "2026-12-05T17:49:59.715672+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The \"Contains\" line on Pack C states \"Contains EGG, MUSTARD\". This directly indicates that mustard is listed.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 1236,
+    "total_tokens": 1266,
+    "prompt_tokens_details": {
+      "cached_tokens": 1235
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The \"Contains\" line on Pack C states \"Contains EGG, MUSTARD\". This directly indicates that mustard is listed.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796493003,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 30,
+      "prompt_tokens": 1236,
+      "total_tokens": 1266,
+      "prompt_tokens_details": {
+        "cached_tokens": 1235
+      }
+    },
+    "id": "chatcmpl-lKo69Vlpm6V5u47WlYwtgxhGLJyQdgLg",
+    "timings": {
+      "cache_n": 1235,
+      "prompt_n": 1,
+      "prompt_ms": 15.056,
+      "prompt_per_token_ms": 15.056,
+      "prompt_per_second": 66.41870350690755,
+      "predicted_n": 30,
+      "predicted_ms": 289.922,
+      "predicted_per_token_ms": 9.997310344827588,
+      "predicted_per_second": 100.02690378791536
+    }
+  },
+  "elapsed_seconds": 3.306
+}

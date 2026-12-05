@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-0a301f7e10c2",
+  "prompt": "Does the Contains line on Pack C list mustard? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "e3634f676af8f32867cdd40a5f640a5ca75dadc090fbc22823e9e9aef8ca5d2e",
+  "started": "2026-12-05T17:54:10.097627+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The image shows three product packaging labels for Mirren crackers. The question asks about Pack C, which is the leftmost label.\n\nLooking at the \"Contains\" line in the \"Pack C\" section, it states \"Contains PEANUT\" and \"May contain MUSTARD\". The question asks if mustard is listed on the Contains line.\n\nThe \"Contains\" line for Pack C says \"Contains PEANUT\" and \"May contain MUSTARD\". The word \"Mustard\" is not explicitly listed in the \"Contains\" line. The \"May contain\" line indicates that mustard is a possible ingredient, but it is not listed as a \"Contains\" ingredient.\n\nTherefore, the answer is NO.\n\nANSWER: NO",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 145,
+    "prompt_tokens": 1236,
+    "total_tokens": 1381,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The image shows three product packaging labels for Mirren crackers. The question asks about Pack C, which is the leftmost label.\n\nLooking at the \"Contains\" line in the \"Pack C\" section, it states \"Contains PEANUT\" and \"May contain MUSTARD\". The question asks if mustard is listed on the Contains line.\n\nThe \"Contains\" line for Pack C says \"Contains PEANUT\" and \"May contain MUSTARD\". The word \"Mustard\" is not explicitly listed in the \"Contains\" line. The \"May contain\" line indicates that mustard is a possible ingredient, but it is not listed as a \"Contains\" ingredient.\n\nTherefore, the answer is NO.\n\nANSWER: NO"
+        }
+      }
+    ],
+    "created": 1796493255,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 145,
+      "prompt_tokens": 1236,
+      "total_tokens": 1381,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-NXter2aiSDq5eLNApis3GRr6rL4fwwGI",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1236,
+      "prompt_ms": 726.613,
+      "prompt_per_token_ms": 0.5878745954692557,
+      "prompt_per_second": 1701.0430586846092,
+      "predicted_n": 145,
+      "predicted_ms": 2278.028,
+      "predicted_per_token_ms": 15.819638888888887,
+      "predicted_per_second": 63.212568063254714
+    }
+  },
+  "elapsed_seconds": 5.106
+}

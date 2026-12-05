@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-8b48fe49dc36",
+  "prompt": "After opening, does Pack C need to be refrigerated? Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "792c9dd01418e72f2b0c6bfcdf6e9c196968b776ad9010b5e02ac116dff6e5ca",
+  "started": "2026-12-05T17:54:18.461762+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The image shows three product packaging labels for different types of crackers. The label for \"Pack C\" is on the leftmost package. The \"Storage guide\" section on this package indicates that after opening, the product should be stored in a \"Cool, dry place\" and that the product should be refrigerated after opening.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 70,
+    "prompt_tokens": 1233,
+    "total_tokens": 1303,
+    "prompt_tokens_details": {
+      "cached_tokens": 99
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The image shows three product packaging labels for different types of crackers. The label for \"Pack C\" is on the leftmost package. The \"Storage guide\" section on this package indicates that after opening, the product should be stored in a \"Cool, dry place\" and that the product should be refrigerated after opening.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796493263,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 70,
+      "prompt_tokens": 1233,
+      "total_tokens": 1303,
+      "prompt_tokens_details": {
+        "cached_tokens": 99
+      }
+    },
+    "id": "chatcmpl-halp7KYHHumBT58sqhP8dTQRK4AVGPCv",
+    "timings": {
+      "cache_n": 99,
+      "prompt_n": 1134,
+      "prompt_ms": 626.841,
+      "prompt_per_token_ms": 0.5527698412698413,
+      "prompt_per_second": 1809.0711998736522,
+      "predicted_n": 70,
+      "predicted_ms": 1985.909,
+      "predicted_per_token_ms": 28.781289855072465,
+      "predicted_per_second": 34.74479444929249
+    }
+  },
+  "elapsed_seconds": 4.871
+}

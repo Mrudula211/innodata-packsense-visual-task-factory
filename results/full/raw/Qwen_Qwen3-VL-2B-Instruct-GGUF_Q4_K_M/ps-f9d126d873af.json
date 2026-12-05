@@ -1,0 +1,57 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-f9d126d873af",
+  "prompt": "Does the Contains line on Pack B list milk? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "3bb020ae09d2a826e559a5501d149a455988b6bfbc242e239c7d45f6ac3c0b78",
+  "started": "2026-12-05T17:52:54.198409+00:00",
+  "attempts": [],
+  "status": "ok",
+  "response": "The image shows three product packaging labels. The label for Pack B is for \"Quarro Honey millet crackers\". The \"Contains\" line under the \"Declarations\" section for Pack B states \"Contains MILK\". This indicates that the product contains milk.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 57,
+    "prompt_tokens": 1236,
+    "total_tokens": 1293,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The image shows three product packaging labels. The label for Pack B is for \"Quarro Honey millet crackers\". The \"Contains\" line under the \"Declarations\" section for Pack B states \"Contains MILK\". This indicates that the product contains milk.\n\nANSWER: YES"
+        }
+      }
+    ],
+    "created": 1796493178,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 1236,
+      "total_tokens": 1293,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-UKRUmxonYV07vmL2HZVUfGnX8J5Z5Gxl",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1236,
+      "prompt_ms": 840.496,
+      "prompt_per_token_ms": 0.6800129449838187,
+      "prompt_per_second": 1470.5602406198245,
+      "predicted_n": 57,
+      "predicted_ms": 1152.042,
+      "predicted_per_token_ms": 20.57217857142857,
+      "predicted_per_second": 48.60933889563054
+    }
+  },
+  "elapsed_seconds": 4.256
+}

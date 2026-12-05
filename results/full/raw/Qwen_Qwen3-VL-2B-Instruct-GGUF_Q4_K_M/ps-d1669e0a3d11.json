@@ -1,0 +1,60 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "task_id": "ps-d1669e0a3d11",
+  "prompt": "Does the Contains line on Pack C list peanut? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "25e28496d34103a92b861cd84939ddc596296e7ce16a7951ea721a1102df7cb3",
+  "started": "2026-12-05T17:52:21.162747+00:00",
+  "attempts": [
+    "HTTP Error 500: Internal Server Error {\"error\":{\"code\":500,\"message\":\"Context size has been exceeded.\",\"type\":\"server_error\"}}"
+  ],
+  "status": "ok",
+  "response": "The image shows three product packaging labels for Kestel crackers. The question asks about the \"Contains\" line on Pack C.\n\nLooking at the packaging for Pack C, the \"Declarations\" section states: \"Contains EGG May contain PEANUT\". This indicates that the product may contain peanut, but it does not list peanut as a direct ingredient.\n\nThe question asks if the \"Contains\" line on Pack C lists peanut. The \"Contains\" line on Pack C says \"Contains EGG May contain PEANUT\". This means that peanut is not listed as a direct ingredient in the \"Contains\" line.\n\nANSWER: NO",
+  "finish_reason": "stop",
+  "detail": "HTTP Error 500: Internal Server Error {\"error\":{\"code\":500,\"message\":\"Context size has been exceeded.\",\"type\":\"server_error\"}}",
+  "served_model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+  "usage": {
+    "completion_tokens": 129,
+    "prompt_tokens": 1236,
+    "total_tokens": 1365,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "raw": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "The image shows three product packaging labels for Kestel crackers. The question asks about the \"Contains\" line on Pack C.\n\nLooking at the packaging for Pack C, the \"Declarations\" section states: \"Contains EGG May contain PEANUT\". This indicates that the product may contain peanut, but it does not list peanut as a direct ingredient.\n\nThe question asks if the \"Contains\" line on Pack C lists peanut. The \"Contains\" line on Pack C says \"Contains EGG May contain PEANUT\". This means that peanut is not listed as a direct ingredient in the \"Contains\" line.\n\nANSWER: NO"
+        }
+      }
+    ],
+    "created": 1796493157,
+    "model": "../Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+    "system_fingerprint": "b12992-a274a3948",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 129,
+      "prompt_tokens": 1236,
+      "total_tokens": 1365,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-5ASGNIaqykeQzs8si4Y8A6QFGpqt9KBC",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1236,
+      "prompt_ms": 1924.834,
+      "prompt_per_token_ms": 1.557309061488673,
+      "prompt_per_second": 642.1332956504301,
+      "predicted_n": 129,
+      "predicted_ms": 3821.977,
+      "predicted_per_token_ms": 29.8591953125,
+      "predicted_per_second": 33.49052074358375
+    }
+  },
+  "elapsed_seconds": 16.242
+}

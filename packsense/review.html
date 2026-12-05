@@ -24,7 +24,7 @@ aside{padding:clamp(18px,2.2vw,34px);display:flex;flex-direction:column;gap:17px
 </style></head><body>
 <header><strong>PACKSENSE</strong><span>Regnum Carya &nbsp; / &nbsp; Track 2</span></header>
 <main><div class="top"><h1>Evidence review</h1><div><label for="item">Task </label> <select id="item"></select></div></div>
-<div class="grid"><figure><div class="scene"><img id="photo" alt="Two fictional food package labels for the selected task"><canvas id="marks" width="1200" height="788" aria-hidden="true"></canvas></div></figure>
+<div class="grid"><figure><div class="scene"><img id="photo" alt="Three fictional food package labels for the selected task"><canvas id="marks" width="1500" height="770" aria-hidden="true"></canvas></div></figure>
 <aside><div><p class="cap" id="family"></p><h2 id="q"></h2></div>
 <div class="tools"><button id="twin">Change one fact</button><button id="quality">Change capture</button></div>
 <label for="guess">Your answer</label><form id="score" class="answer"><input id="guess" autocomplete="off" placeholder="Enter an answer" required><button>Score</button></form>
@@ -36,12 +36,13 @@ aside{padding:clamp(18px,2.2vw,34px);display:flex;flex-direction:column;gap:17px
 <script>
 const tasks=/*TASKS*/[];
 const el=id=>document.getElementById(id), ctx=el("marks").getContext("2d");
-const names={nutrition:"Whole-pack arithmetic",declaration:"Declaration binding",storage:"Storage instruction",sufficiency:"Evidence sufficiency"};
+const names={nutrition:"Whole-pack arithmetic",comparison:"Cross-pack comparison",declaration:"Declaration binding",storage:"Storage instruction",sufficiency:"Evidence sufficiency"};
 let idx=0,revealed=false;
 tasks.forEach((t,i)=>el("item").add(new Option(String(i+1).padStart(2,"0")+" · "+names[t.question_type],i)));
 function mate(axis){const t=tasks[idx];return tasks.findIndex(u=>u.seed===t.seed&&u.question_type===t.question_type&&(axis==="fact"?u.capture===t.capture&&u.intervention!==t.intervention:u.capture!==t.capture&&u.intervention===t.intervention))}
-function draw(){const t=tasks[idx];ctx.clearRect(0,0,1200,788);if(!revealed)return;ctx.save();ctx.translate(600,394);ctx.rotate(-t.checks.rotation_degrees*Math.PI/180);ctx.translate(-600,-394);
-t.checks.required_boxes.forEach(([x,y,r,b],i)=>{ctx.lineWidth=3;ctx.strokeStyle=t.checks.coverage[i]?"#b74918":"#18734e";ctx.strokeRect(x-5,y-5,r-x+10,b-y+10)});ctx.restore()}
+function draw(){const t=tasks[idx];ctx.clearRect(0,0,1500,770);if(!revealed)return;ctx.save();ctx.translate(750,385);ctx.rotate(-t.checks.rotation_degrees*Math.PI/180);ctx.translate(-750,-385);
+const mark=(color)=>([x,y,r,b])=>{ctx.lineWidth=3;ctx.strokeStyle=color;ctx.strokeRect(x-5,y-5,r-x+10,b-y+10)};
+t.checks.required_boxes.forEach(mark("#18734e"));(t.checks.concealed_boxes||[]).forEach(mark("#b74918"));ctx.restore()}
 function showEvidence(on){revealed=on;el("proof").hidden=!on;el("model").hidden=!on||!tasks[idx].replies.length;el("reveal").textContent=on?"Hide evidence":"Reveal evidence";el("reveal").setAttribute("aria-pressed",String(on));draw()}
 function select(i){idx=i;const t=tasks[i];el("item").value=i;el("photo").src=t.src;el("q").textContent=t.question;el("family").textContent=names[t.question_type];el("ref").textContent=t.answer;el("why").textContent=t.reason;
 el("check").textContent="Lowest visible glyph overlap: "+(100*t.checks.min_glyph_iou).toFixed(1)+"%.";el("meta").textContent="Seed "+t.seed+" · "+t.capture+" capture · "+(i+1)+" of "+tasks.length;
@@ -70,7 +71,7 @@ for (const reply of t.replies) {
   el("model").append(line);
 }
 showEvidence(false)}
-function norm(s){const v=String(s).trim().toUpperCase().replace(/^[ .!]+|[ .!]+$/g,"").trim();if(["YES","NO","CANNOT DETERMINE"].includes(v))return v;const n=v.match(/^(\d+)(?:\.0+)?(?:\s*(?:G|GRAMS?))?$/);return n?String(Number(n[1])):null}
+function norm(s){const v=String(s).trim().toUpperCase().replace(/^[ .!]+|[ .!]+$/g,"").trim();if(["YES","NO","CANNOT DETERMINE"].includes(v))return v;const p=v.match(/^(?:PACK\s+)?([ABC])$/);if(p)return p[1];const n=v.match(/^(\d+)(?:\.0+)?(?:\s*(?:G|GRAMS?))?$/);return n?String(Number(n[1])):null}
 el("score").onsubmit=e=>{e.preventDefault();el("feedback").textContent=norm(el("guess").value)===norm(tasks[idx].answer)?"Correct.":"Incorrect.";showEvidence(true)};
 el("item").onchange=e=>select(+e.target.value);el("reveal").onclick=()=>showEvidence(!revealed);el("prev").onclick=()=>select(idx-1);el("next").onclick=()=>select(idx+1);el("twin").onclick=()=>select(mate("fact"));el("quality").onclick=()=>select(mate("capture"));select(0);
 </script></body></html>

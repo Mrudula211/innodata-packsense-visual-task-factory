@@ -138,3 +138,47 @@ Everything is seeded (`random.Random(f"packsense:v2:{seed}:{family}")`). Fonts a
 results folder. `python -m packsense reproduce` rebuilds the reported set from scratch and checks that records,
 audit data and decoded pixels are identical before evaluating. GitHub Actions repeats validation
 on Linux.
+
+## 7. Model choices
+
+* **No model is trained or fine-tuned.** PACKSENSE is a benchmark factory; models are only evaluated.
+* **No model is used to build or check tasks.** Both oracles are deterministic code. A model-built
+  reference would inherit that model's reading errors, which is exactly what the benchmark measures.
+* **Frontier ceiling: Gemini 3 Flash and GPT-5 mini** through OpenRouter, the event endpoint. They
+  are cheap (about a tenth of a cent per task), widely used, and from two different vendors.
+* **Open, small, local: Qwen3-VL-2B and Qwen2.5-VL-3B** (Q4_K_M GGUF on `llama-server`). They run
+  free on an 8 GB laptop GPU, so every result can be reproduced offline, and they are the class of
+  model that would run on a phone, which is the assistive setting that motivates the task. Two
+  generations of one family also show that the newer, smaller model reads labels better.
+* **Settings are identical for every model:** temperature 0, the same system prompt and template,
+  4,096 completion tokens, and the same answer extraction (`eval/runner.py`). Truncated replies are
+  reported as incomplete, never as wrong.
+
+## 8. Core assumptions
+
+* A label fact is *available* only if every glyph it depends on survives capture with stroke IoU of
+  at least 0.73 against the clean rendering. Below that, a task is rejected rather than shipped
+  as "hard".
+* A fact is *concealed* only if changing it leaves the final pixels byte-identical. Partial seals,
+  and seals declared but not drawn, are rejected.
+* A correct answer to one version of a twin may be a guess; a correct answer to both versions shows
+  the changed fact was read. This is why twin consistency is reported alongside accuracy.
+* A wrong answer equal to a recorded trap value is attributed to that shortcut. For YES/NO
+  families this is "consistent with", not proof (section 5).
+* Synthetic flat artwork with simulated capture is a controlled proxy, not a substitute for real
+  photographs (README, Limitations).
+
+## 9. Task variation strategy
+
+Variation is factorial, so each axis can be measured on its own:
+
+| axis | values | what it isolates |
+|---|---|---|
+| question family | nutrition, comparison, declaration, storage, sufficiency | reasoning type |
+| counterfactual twin | original / one fact changed | whether the answer depends on the decisive fact |
+| capture twin | clean / degraded (ladder-selected) | perception vs reasoning |
+| concealment | decisive field sealed / harmless field sealed | abstention vs over-abstention |
+| scene content | brand, product, three packs, column order, serving sizes, nutrients, allergens, storage | memorisation and layout shortcuts |
+
+Every scene condition is unique (validated), answers are balanced across scenes (tested), and any
+new seed gives a fresh, validated task (`python -m packsense fresh --seed N`).

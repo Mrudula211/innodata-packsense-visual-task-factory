@@ -1,0 +1,31 @@
+$ python -m unittest discover -s tests -v
+# 2026-12-06T06:43Z, Python 3.14.7, Pillow 12.3.0
+test_answer_extraction (test_factory.EvaluationTests.test_answer_extraction) ... ok
+test_error_taxonomy_names_the_shortcut (test_factory.EvaluationTests.test_error_taxonomy_names_the_shortcut) ... ok
+test_metrics_and_confidence_interval (test_factory.EvaluationTests.test_metrics_and_confidence_interval) ... ok
+test_model_never_receives_unvalidated_pixels (test_factory.EvaluationTests.test_model_never_receives_unvalidated_pixels) ... ok
+test_request_is_blind (test_factory.EvaluationTests.test_request_is_blind) ... ok
+test_truncated_reply_is_an_error_not_a_wrong_answer (test_factory.EvaluationTests.test_truncated_reply_is_an_error_not_a_wrong_answer) ... ok
+test_wilson_interval_matches_reference_values (test_factory.EvaluationTests.test_wilson_interval_matches_reference_values) ... ok
+test_answers_are_balanced_across_scenes (test_factory.GeneratorTests.test_answers_are_balanced_across_scenes) ... ok
+test_comparison_defeats_shortcuts (test_factory.GeneratorTests.test_comparison_defeats_shortcuts) ... ok
+test_determinism_and_full_validation (test_factory.GeneratorTests.test_determinism_and_full_validation) ... ok
+test_final_set_is_preregistered_pairs (test_factory.GeneratorTests.test_final_set_is_preregistered_pairs) ... ok
+test_output_directory_is_never_overwritten (test_factory.GeneratorTests.test_output_directory_is_never_overwritten) ... ok
+test_concealed_value_is_pixel_identical_for_both_variants (test_factory.ValidatorTests.test_concealed_value_is_pixel_identical_for_both_variants) ... ok
+test_degraded_capture_records_its_ladder (test_factory.ValidatorTests.test_degraded_capture_records_its_ladder) ... ok
+test_harmless_seal_keeps_task_answerable (test_factory.ValidatorTests.test_harmless_seal_keeps_task_answerable) ... ok
+test_rejects_concealment_that_leaks (test_factory.ValidatorTests.test_rejects_concealment_that_leaks) ... ok
+test_rejects_edited_pixels_even_with_forged_png_digest (test_factory.ValidatorTests.test_rejects_edited_pixels_even_with_forged_png_digest) ... ok
+test_rejects_erased_strokes (test_factory.ValidatorTests.test_rejects_erased_strokes) ... ok
+test_rejects_partial_and_fictitious_seals (test_factory.ValidatorTests.test_rejects_partial_and_fictitious_seals) ... ok
+test_rejects_png_metadata_with_identical_pixels (test_factory.ValidatorTests.test_rejects_png_metadata_with_identical_pixels) ... ok
+test_rejects_tampered_answer_manifest_and_image (test_factory.ValidatorTests.test_rejects_tampered_answer_manifest_and_image) ... ok
+test_rejects_tied_comparison (test_factory.ValidatorTests.test_rejects_tied_comparison) ... ok
+test_twin_rejects_extra_changed_fact (test_factory.ValidatorTests.test_twin_rejects_extra_changed_fact) ... ok
+test_twin_rejects_identical_answers (test_factory.ValidatorTests.test_twin_rejects_identical_answers) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 40.271s
+
+OK

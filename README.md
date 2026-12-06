@@ -64,9 +64,11 @@ Difficulty comes from what real packaging does to readers, not from tiny fonts:
 ## Validation
 
 * `python -m packsense validate <folder>` regenerates every task from its seed and compares records, pixel hashes, PNG hashes, audit data and twin constraints.
-* `tests/test_factory.py` contains 17 tests. They corrupt answers, manifests, images and glyphs, draw partial seals, declare seals that are not drawn, and add an extra change to a twin; the validator must reject each one. They also check determinism, answer balance, shortcut-proof comparisons, blind requests, answer extraction, truncation handling and the metrics.
+* `tests/test_factory.py` contains 24 tests. They corrupt answers, manifests, images and glyphs, draw partial seals, declare seals that are not drawn, add an extra change to a twin, give twins identical answers, tie a comparison, simulate a seal that leaks the hidden value, edit pixels under a forged PNG digest, and hide data in PNG metadata; the validator must reject each one. They also check determinism, answer balance, shortcut-proof comparisons, blind requests, answer extraction, truncation handling and the metrics.
 * Every task in `tasks.jsonl` carries its `checks`: minimum glyph IoU, required evidence boxes, concealed boxes, and the pixel-identity proof for concealed tasks. Its audit file under `data/` stores the specification, field geometry, seals, capture settings and rejected capture attempts.
 * GitHub Actions repeats the tests and the regeneration on Linux ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
+* **Mutation testing** ([evidence/mutation_report.md](evidence/mutation_report.md), `python tools/mutation_test.py`): 16 deliberately broken implementations (wrong arithmetic in oracle A, a weakened glyph gate in oracle B, a disabled concealment proof, twins allowed to differ in two facts, truncation scored as wrong, narrower confidence intervals, and others), each run against the full test suite, plus 9 deliberate corruptions of `tasks/final` run against `validate`.
+* **Evidence folder** ([evidence/](evidence/)): the test log, the mutation report, and execution metrics per model (requests, retries, tokens, latency, cost) computed from the raw receipts by `python tools/metrics.py`.
 
 ## Reported folders
 
@@ -218,7 +220,7 @@ Python 3.14 (CI) or 3.12+, with Pillow pinned in `requirements.txt`.
 
 ```sh
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v              # 17 tests, about 45 s
+python -m unittest discover -s tests -v              # 24 tests, about 45 s
 python -m packsense validate tasks/final              # 10 tasks verified
 python -m packsense generate out/new --seed 5000 --scenes 5     # 20 new validated tasks
 python -m packsense evaluate tasks/final out/run --model qwen/qwen3-vl-8b-instruct   # needs OPENROUTER_API_KEY

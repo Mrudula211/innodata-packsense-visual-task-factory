@@ -5,12 +5,13 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, PngImagePlugin
 
-from eval.runner import final_answer, messages, normalize, row
+from eval.runner import blind_png, final_answer, messages, normalize, row
 from eval.score import classify, score_model, wilson
-from packsense.factory import FINAL, derive, generate, rows, validate, validate_pairs
+from packsense.factory import FINAL, derive, digest, generate, rows, validate, validate_pairs
 from packsense.model import (
     FAMILIES,
     PACKS,
@@ -146,6 +147,78 @@ class ValidatorTests(unittest.TestCase):
         self.assertIn("rejected_attempts", audit["capture"])
         self.assertGreaterEqual(record["checks"]["min_glyph_iou"], 0.73)
 
+    # The tests below were added after mutation testing (tools/mutation_test.py) showed that
+    # these planted bugs survived the original suite.
+
+    def test_rejects_tied_comparison(self):
+        s = make_case(3101, "comparison", False)
+        winner = reference(s)
+        other = next(p for p in PACKS if p != winner)
+        for key in ("sugar", "servings", "serving_size", "per100_sugar"):
+            if key in s["products"][winner]:
+                s["products"][other][key] = s["products"][winner][key]
+        im, fields, seals = draw_design(s)
+        with self.assertRaisesRegex(ValueError, "tied"):
+            inspect(im, fields, seals, question(s))
+
+    def test_rejects_concealment_that_leaks(self):
+        import packsense.factory as factory
+
+        real = factory.shoot
+        calls = []
+
+        def leaky(spec, degraded):
+            out = list(real(spec, degraded))
+            calls.append(1)
+            if len(calls) == 2:  # the re-render with a different hidden value
+                img = out[0].copy()
+                img.putpixel((0, 0), (0, 0, 0))
+                out[0] = img
+            return tuple(out)
+
+        with mock.patch.object(factory, "shoot", leaky):
+            with self.assertRaisesRegex(ValueError, "leaks"):
+                derive(3104, "sufficiency", True, False)
+
+    def test_twin_rejects_identical_answers(self):
+        records, audits = [], {}
+        for changed in (False, True):
+            r, a, _ = derive(3103, "storage", changed, False)
+            records.append(r)
+            audits[r["task_id"]] = a
+        records[1]["answer"] = records[0]["answer"]
+        with self.assertRaisesRegex(ValueError, "do not differ"):
+            validate_pairs(records, audits)
+
+    def test_rejects_edited_pixels_even_with_forged_png_digest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "set"
+            (r,) = generate(dest, 3100, single=True, family="nutrition")
+            path = dest / r["image"]
+            with Image.open(path) as im:
+                im = im.convert("RGB")
+            im.putpixel((5, 5), (0, 0, 0))
+            im.save(path)
+            audit_path = dest / "data" / (r["task_id"] + ".json")
+            audit = json.loads(audit_path.read_text(encoding="utf-8"))
+            audit["png_sha256"] = digest(path.read_bytes())
+            audit_path.write_text(json.dumps(audit), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "pixels changed"):
+                validate(dest)
+
+    def test_rejects_png_metadata_with_identical_pixels(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "set"
+            (r,) = generate(dest, 3100, single=True, family="nutrition")
+            path = dest / r["image"]
+            info = PngImagePlugin.PngInfo()
+            info.add_text("answer", str(r["answer"]))
+            with Image.open(path) as im:
+                im.load()
+                im.save(path, pnginfo=info)
+            with self.assertRaisesRegex(ValueError, "PNG digest"):
+                validate(dest)
+
 
 class EvaluationTests(unittest.TestCase):
     def test_answer_extraction(self):
@@ -161,6 +234,17 @@ class EvaluationTests(unittest.TestCase):
         ]:
             self.assertEqual(expected, final_answer(raw), raw)
         self.assertEqual("120", normalize("120 grams of total sugars"))
+
+    def test_model_never_receives_unvalidated_pixels(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "x.png"
+            Image.new("RGB", (4, 4), "white").save(path)
+            with self.assertRaisesRegex(ValueError, "validated pixels"):
+                blind_png(path, "0" * 64)
+
+    def test_wilson_interval_matches_reference_values(self):
+        self.assertEqual([0.237, 0.763], wilson(5, 10))
+        self.assertEqual([0.0, 0.278], wilson(0, 10))
 
     def test_request_is_blind(self):
         msg = messages("Which pack?", b"pixels")

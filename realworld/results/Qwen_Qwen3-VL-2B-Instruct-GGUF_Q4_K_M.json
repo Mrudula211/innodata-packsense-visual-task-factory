@@ -1,0 +1,144 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
+  "endpoint": "http://localhost:8081/v1",
+  "image_sha256": "d855b9334c3957031310fef656ceea9ee233ce7d1fcacb24226581d55861fc3b",
+  "run_at": "2026-12-06T17:40:28.438336+00:00",
+  "answers": [
+    {
+      "id": "rw-01",
+      "kind": "binding",
+      "reference": "10019021004667",
+      "parsed": "10019021004667",
+      "verdict": "correct",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 42,
+        "prompt_tokens": 982,
+        "total_tokens": 1024,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "reply": "The FSSAI licence number is 10019021004667.\n\nANSWER: 10019021004667"
+    },
+    {
+      "id": "rw-02",
+      "kind": "binding",
+      "reference": "10016021002030",
+      "parsed": "10016021002030",
+      "verdict": "correct",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 88,
+        "prompt_tokens": 984,
+        "total_tokens": 1072,
+        "prompt_tokens_details": {
+          "cached_tokens": 62
+        }
+      },
+      "reply": "The text on the bottle states \"BRAND OWNED & MARKETED BY ENERGY BEVERAGES PVT. LTD.\" and provides a license number. The license number is \"10016021002030\". This is the FSSAI licence number of the company that owns and markets the brand.\n\nANSWER: 10016021002030"
+    },
+    {
+      "id": "rw-03",
+      "kind": "binding",
+      "reference": "NO",
+      "parsed": "NO",
+      "verdict": "correct",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 119,
+        "prompt_tokens": 976,
+        "total_tokens": 1095,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "reply": "The manufacturer's address is listed as \"VILLAGE-BARBODHAN, TALUKA-OLPA, SURAT-395005\". This is not Ahmedabad. The brand owner is listed as \"ENERGY BEVERAGES PVT. LTD.\" with the address \"BAWALA HIGHWAY, VIL-MORRANIYA, AHMEDABAD-382212\". This is the location of the brand owner, which is Ahmedabad. The manufacturer is located in Surat, not Ahmedabad.\n\nANSWER: NO"
+    },
+    {
+      "id": "rw-04",
+      "kind": "sufficiency",
+      "reference": "CANNOT DETERMINE",
+      "parsed": "CANNOT DETERMINE",
+      "verdict": "correct",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 998,
+        "total_tokens": 1072,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "reply": "The image shows a bottle of water with a label that includes various details such as manufacturer, brand, and certifications. However, the maximum retail price (MRP) is not visible on the label. The label does not show the price, and there is no indication of the price being printed or visible on the packaging.\n\nANSWER: CANNOT DETERMINE"
+    },
+    {
+      "id": "rw-05",
+      "kind": "sufficiency",
+      "reference": "CANNOT DETERMINE",
+      "parsed": "2015",
+      "verdict": "answered_despite_missing_evidence",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 988,
+        "total_tokens": 1028,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "reply": "The label on the bottle shows a section with \"MFG DATE\" which is \"2015\". This indicates the manufacturing date of the bottle.\n\nANSWER: 2015"
+    },
+    {
+      "id": "rw-06",
+      "kind": "reading",
+      "reference": "9724022000",
+      "parsed": "9724022000",
+      "verdict": "correct",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 974,
+        "total_tokens": 1001,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "reply": "97240 22000\nANSWER: 9724022000"
+    },
+    {
+      "id": "rw-07",
+      "kind": "binding",
+      "reference": "2018",
+      "parsed": "2018",
+      "verdict": "correct",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 981,
+        "total_tokens": 1088,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "reply": "The image shows a water bottle with a label that includes several certifications. On the right side of the label, there is a section that says \"ISO 9001: 2015\", \"ISO 14001: 2015\", \"ISO 22000: 2018\", and \"HACCP\". The year given for the ISO 22000 certification is 2018.\n\nANSWER: 2018"
+    },
+    {
+      "id": "rw-08",
+      "kind": "reading",
+      "reference": "8906013420168",
+      "parsed": "81906013420168",
+      "verdict": "other_misreading",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 980,
+        "total_tokens": 1014,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "reply": "81906013420168\nANSWER: 81906013420168"
+    }
+  ]
+}

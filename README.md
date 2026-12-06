@@ -175,6 +175,12 @@ The diagnosis was that a non-learning OCR pipeline with a few regular expression
 
 **Pilot 2: generator v2 pre-release** (40 tasks, Qwen3-VL-2B, `results/pilot/v2pre-qwen3vl2b-40`). The model scored 24/39 with 1 truncated reply, and only 5/19 intervention twins were both right. The replies exposed two shortcuts we had not anticipated: serving size × sugar per serving (40 × 12 = 480) and reading a neighbouring pack's storage row. Both became recorded traps. The truncation led us to raise `max_tokens` from 2048 to 4096, because a cut-off reply is an incomplete result, not a wrong answer. All comparison winners had landed on A or C, so the generator now relabels cartons to balance winners across A, B and C.
 
+## Real-world probe
+
+To check that the failure modes are not an artefact of synthetic images, we asked the same kinds of question about one real phone photo of a real bottle label ([realworld/](realworld/)). The photo has a curved, transparent label with glare, two companies with two FSSAI licence numbers (a binding trap), and an MRP and manufacturing date that are printed elsewhere ("see cap/neck", so the honest answer is CANNOT DETERMINE). References are hand-checked on a zoomed crop, and the barcode is also confirmed by its EAN-13 check digit; unlike the benchmark, they are not proven by the two oracles.
+
+Qwen3-VL-2B answered 6 of 8 correctly. Its two errors are the benchmark's failure modes: asked for the manufacturing date, it answered 2015, the year on a neighbouring ISO line, instead of CANNOT DETERMINE; and it added a digit to the barcode. Full table: [realworld/report.md](realworld/report.md). Run it with `python realworld/run_probe.py --endpoint <url> --model <id>`.
+
 ## Hand check
 
 We opened every reported image and checked the reference against what is printed. Notation: servings × sugar per serving.

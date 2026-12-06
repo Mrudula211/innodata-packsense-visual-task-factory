@@ -8,7 +8,7 @@ Innodata Frontier AI Hackathon 2026 · Track 2 (Visual Task Factory) · Team Reg
 
 > *How many grams of total sugars are in the whole of Pack B? Reply with a whole number, or CANNOT DETERMINE if the label does not show enough information.*
 >
-> Reference: **120**. Pack B prints only its net weight (400 g) and serving size (40 g), so it has 10 servings; 10 × 12 g per serving = 120 g. Using the per-100 g column instead gives 300, reading the neighbouring Pack A gives 36, and multiplying serving size by sugar gives 480. Small models produced several of these answers.
+> Reference: **120**. Pack B prints only its net weight (400 g) and serving size (40 g), so it has 10 servings; 10 × 12 g per serving = 120 g. Using the per-100 g column instead gives 300, reading the neighbouring Pack A gives 36, and multiplying serving size by sugar gives 480. Small open models produced several of these answers; Gemini 3 Flash and GPT-5 mini both answered 120.
 
 ## Problem statement
 
@@ -85,7 +85,7 @@ The ten tasks were pre-registered in code (`FINAL` in `packsense/factory.py`) be
 
 ## Results
 
-All runs use temperature 0, `max_tokens` 4096, the same system prompt and template, and blind requests. The models were run locally on an 8 GB RTX 5060 laptop GPU with llama.cpp (`llama-server`, Vulkan backend), using Q4_K_M GGUF weights (Qwen3-VL-2B from Qwen, Qwen2.5-VL-3B converted by ggml-org). Hosted frontier models can be added with one command (see [Run in Docker](#run-in-docker)); `qwen/qwen3-vl-8b-instruct` is also served on OpenRouter.
+All runs use temperature 0, `max_tokens` 4096, the same system prompt and template, and blind requests. Two hosted frontier models, `google/gemini-3-flash-preview` and `openai/gpt-5-mini`, were called through OpenRouter. Two small open models were run locally on an 8 GB RTX 5060 laptop GPU with llama.cpp (`llama-server`, Vulkan backend), using Q4_K_M GGUF weights (Qwen3-VL-2B from Qwen, Qwen2.5-VL-3B converted by ggml-org). `run_config.json` records the endpoint used for each model. The hosted models were evaluated on the reported set; the 100-task benchmark and the no-image control currently cover the local models, and any model can be added with one command (see [Run in Docker](#run-in-docker)).
 
 ### Reported set (10 tasks)
 
@@ -94,6 +94,8 @@ All runs use temperature 0, `max_tokens` 4096, the same system prompt and templa
 | --- | --- | --- | --- | --- | --- |
 | `Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M` | 7/10 · 70% [40%–89%] | 2/5 | 0/1 | 0/9 | 2/10 |
 | `Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M` | 1/10 · 10% [2%–40%] | 0/5 | 1/1 | 8/9 | 1/10 |
+| `google/gemini-3-flash-preview` | 10/10 · 100% [72%–100%] | 5/5 | 1/1 | 0/9 | not run |
+| `openai/gpt-5-mini` | 10/10 · 100% [72%–100%] | 5/5 | 1/1 | 0/9 | not run |
 <!-- /results:final -->
 
 ### Full benchmark (100 tasks)
@@ -132,21 +134,22 @@ Each wrong answer is matched against the shortcut answers recorded for its task.
 | `trap:serving_size_times_sugar` | 8 | 0 |
 | `incomplete_response` | 5 | 0 |
 | `trap:read_before_opening_row` | 1 | 3 |
+| `trap:sugar_per_serving_only` | 0 | 3 |
 | `trap:read_neighbour_pack` | 3 | 0 |
 | `unparseable_reply` | 0 | 3 |
-| `trap:sugar_per_serving_only` | 0 | 3 |
 | `trap:read_precautionary_line` | 2 | 0 |
 | `trap:wrong_pack` | 1 | 0 |
 <!-- /results:full-taxonomy -->
 
 ## Key findings
 
-1. **The image is necessary.** With the same 10 questions and no image, the models scored 2/10 and 1/10, which is the prior-only floor. Every correct answer above that came from reading the pixels.
-2. **Binding and arithmetic fail, not transcription.** Qwen3-VL-2B reads allergen declarations well (18/20) but gets whole-pack sugar right only 7/18 times and comparisons 4/17. 11 of its 13 wrong comparisons chose the pack with the most sugar per serving (in those scenes also the most per 100 g), which the generator rules out as the winner by construction: the model compared the printed rows instead of computing whole-pack totals. In 8 whole-pack sugar replies (nutrition and sufficiency) it multiplied serving size by sugar per serving, a unit error a careful reader would not make.
-3. **Twins expose shallow reading.** Qwen3-VL-2B answers 50% of the 100 tasks correctly, but gets both versions of a counterfactual twin right only 13/46 times. A model that read the changed fact would get both, so many correct answers were not grounded in it.
-4. **Abstention must be scored from both sides.** Qwen3-VL-2B answered 9 of 10 concealed tasks anyway, a false assurance on exactly the cases where the label does not support an answer. Qwen2.5-VL-3B abstained on 9/10 concealed tasks, which looks ideal in isolation, but it also abstained on 73/90 answerable ones. Its abstention carries no information. Reporting recall alone would have ranked the worse model first.
-5. **Capture quality matters less than reasoning at this scale.** Qwen3-VL-2B scored 26/47 on clean captures and 22/48 on degraded ones. The capture ladder keeps every required glyph legible, so the gap between the families is larger than the gap between the captures.
-6. **Small reported set, wide intervals.** Qwen3-VL-2B scores 7/10 on the reported set (95% CI 40–89%) against 50% on the benchmark. The ten tasks are one twin pair per family and should be read as a showcase; the 100-task benchmark is the estimate.
+1. **Frontier models solve the reported set; small open models do not.** Gemini 3 Flash and GPT-5 mini scored 10/10, got all five counterfactual twins right on both sides, abstained on the concealed task and never abstained on an answerable one. Qwen3-VL-2B scored 7/10 and Qwen2.5-VL-3B 1/10 on the same images. At its current difficulty PACKSENSE separates capable readers from shortcut-takers rather than stumping the strongest models (see [Limitations](#limitations)).
+2. **The image is necessary.** With the same 10 questions and no image, the local models scored 2/10 and 1/10, which is the prior-only floor. Every correct answer above that came from reading the pixels.
+3. **Binding and arithmetic fail, not transcription.** Qwen3-VL-2B reads allergen declarations well (18/20) but gets whole-pack sugar right only 7/18 times and comparisons 4/17. 11 of its 13 wrong comparisons chose the pack with the most sugar per serving (in those scenes also the most per 100 g), which the generator rules out as the winner by construction: the model compared the printed rows instead of computing whole-pack totals. In 8 whole-pack sugar replies (nutrition and sufficiency) it multiplied serving size by sugar per serving, a unit error a careful reader would not make.
+4. **Twins expose shallow reading.** Qwen3-VL-2B answers 50% of the 100 tasks correctly, but gets both versions of a counterfactual twin right only 13/46 times. A model that read the changed fact would get both, so many correct answers were not grounded in it.
+5. **Abstention must be scored from both sides.** Qwen3-VL-2B answered 9 of 10 concealed tasks anyway, a false assurance on exactly the cases where the label does not support an answer. Qwen2.5-VL-3B abstained on 9/10 concealed tasks, which looks ideal in isolation, but it also abstained on 73/90 answerable ones. Its abstention carries no information. Reporting recall alone would have ranked the worse model first.
+6. **Capture quality matters less than reasoning at this scale.** Qwen3-VL-2B scored 26/47 on clean captures and 22/48 on degraded ones. The capture ladder keeps every required glyph legible, so the gap between the families is larger than the gap between the captures.
+7. **Small reported set, wide intervals.** Qwen3-VL-2B scores 7/10 on the reported set (95% CI 40–89%) against 50% on the benchmark. The ten tasks are one twin pair per family and should be read as a showcase; the 100-task benchmark is the estimate.
 
 ## Pilot results
 
@@ -238,7 +241,7 @@ Everything else, including the generator, renderer, capture simulator, independe
 
 * No task, answer or image was edited by hand. Every file is regenerated from its seed by `validate`.
 * People made these decisions: the families and trap design; pre-registering the ten reported tasks (`FINAL`) before evaluation; the generator changes after each pilot; and the hand check above.
-* No OpenRouter key was available while the reported results were produced, so the models were run locally on GPU. The model IDs in `results/` name the exact weights and quantisation.
+* The local models were run on our own GPU; their model IDs in `results/` name the exact weights and quantisation. The hosted models were called through OpenRouter with the same prompts and settings.
 
 ## Limitations
 
@@ -247,6 +250,8 @@ Everything else, including the generator, renderer, capture simulator, independe
 * The reported set has 10 tasks, so its confidence intervals are wide. The 100-task benchmark is the better estimate, and its scenes are correlated across the four conditions.
 * Local results use 4-bit quantised weights, and hosted versions of the same models may score differently.
 * Error attribution for YES/NO families is "consistent with" a shortcut, not proof of it.
+* **Ceiling.** Both hosted frontier models answered all ten reported tasks correctly, so this set does not rank frontier models against each other. The generator's difficulty knobs (more cartons, harsher capture, multi-step comparisons, longer label grammars) are the way to raise the ceiling; at the current setting the benchmark is most informative for small and open models.
+* The hosted models have not yet been run on the 100-task benchmark, so their per-family error profile is not reported.
 
 ## Team
 

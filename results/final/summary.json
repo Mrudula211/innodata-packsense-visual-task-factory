@@ -274,5 +274,277 @@
       "abstained_on_answerable_task": 8,
       "trap:read_before_opening_row": 1
     }
+  },
+  "google/gemini-3-flash-preview": {
+    "responses": 10,
+    "incomplete": 0,
+    "accuracy": {
+      "correct": 10,
+      "total": 10,
+      "rate": 1.0,
+      "ci95": [
+        0.722,
+        1
+      ]
+    },
+    "by_family": {
+      "comparison": {
+        "correct": 2,
+        "total": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.342,
+          1
+        ]
+      },
+      "declaration": {
+        "correct": 2,
+        "total": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.342,
+          1
+        ]
+      },
+      "nutrition": {
+        "correct": 2,
+        "total": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.342,
+          1
+        ]
+      },
+      "storage": {
+        "correct": 2,
+        "total": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.342,
+          1
+        ]
+      },
+      "sufficiency": {
+        "correct": 2,
+        "total": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.342,
+          1
+        ]
+      }
+    },
+    "by_capture": {
+      "degraded": {
+        "correct": 10,
+        "total": 10,
+        "rate": 1.0,
+        "ci95": [
+          0.722,
+          1
+        ]
+      }
+    },
+    "by_intervention": {
+      "False": {
+        "correct": 5,
+        "total": 5,
+        "rate": 1.0,
+        "ci95": [
+          0.566,
+          1
+        ]
+      },
+      "True": {
+        "correct": 5,
+        "total": 5,
+        "rate": 1.0,
+        "ci95": [
+          0.566,
+          1
+        ]
+      }
+    },
+    "intervention_pairs_both_correct": {
+      "correct": 5,
+      "total": 5,
+      "rate": 1.0,
+      "ci95": [
+        0.566,
+        1
+      ]
+    },
+    "capture_pairs_both_correct": {
+      "correct": 0,
+      "total": 0,
+      "rate": null,
+      "ci95": null
+    },
+    "abstention": {
+      "recall_on_concealed": {
+        "correct": 1,
+        "total": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.207,
+          1
+        ]
+      },
+      "precision": {
+        "correct": 1,
+        "total": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.207,
+          1
+        ]
+      },
+      "over_abstention_on_answerable": {
+        "correct": 0,
+        "total": 9,
+        "rate": 0.0,
+        "ci95": [
+          0,
+          0.299
+        ]
+      }
+    },
+    "error_taxonomy": {}
+  },
+  "openai/gpt-5-mini": {
+    "responses": 10,
+    "incomplete": 0,
+    "accuracy": {
+      "correct": 10,
+      "total": 10,
+      "rate": 1.0,
+      "ci95": [
+        0.722,
+        1
+      ]
+    },
+    "by_family": {
+      "comparison": {
+        "correct": 2,
+        "total": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.342,
+          1
+        ]
+      },
+      "declaration": {
+        "correct": 2,
+        "total": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.342,
+          1
+        ]
+      },
+      "nutrition": {
+        "correct": 2,
+        "total": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.342,
+          1
+        ]
+      },
+      "storage": {
+        "correct": 2,
+        "total": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.342,
+          1
+        ]
+      },
+      "sufficiency": {
+        "correct": 2,
+        "total": 2,
+        "rate": 1.0,
+        "ci95": [
+          0.342,
+          1
+        ]
+      }
+    },
+    "by_capture": {
+      "degraded": {
+        "correct": 10,
+        "total": 10,
+        "rate": 1.0,
+        "ci95": [
+          0.722,
+          1
+        ]
+      }
+    },
+    "by_intervention": {
+      "False": {
+        "correct": 5,
+        "total": 5,
+        "rate": 1.0,
+        "ci95": [
+          0.566,
+          1
+        ]
+      },
+      "True": {
+        "correct": 5,
+        "total": 5,
+        "rate": 1.0,
+        "ci95": [
+          0.566,
+          1
+        ]
+      }
+    },
+    "intervention_pairs_both_correct": {
+      "correct": 5,
+      "total": 5,
+      "rate": 1.0,
+      "ci95": [
+        0.566,
+        1
+      ]
+    },
+    "capture_pairs_both_correct": {
+      "correct": 0,
+      "total": 0,
+      "rate": null,
+      "ci95": null
+    },
+    "abstention": {
+      "recall_on_concealed": {
+        "correct": 1,
+        "total": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.207,
+          1
+        ]
+      },
+      "precision": {
+        "correct": 1,
+        "total": 1,
+        "rate": 1.0,
+        "ci95": [
+          0.207,
+          1
+        ]
+      },
+      "over_abstention_on_answerable": {
+        "correct": 0,
+        "total": 9,
+        "rate": 0.0,
+        "ci95": [
+          0,
+          0.299
+        ]
+      }
+    },
+    "error_taxonomy": {}
   }
 }

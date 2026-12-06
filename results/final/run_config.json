@@ -1,9 +1,16 @@
 {
   "models": [
     "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M",
-    "Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M"
+    "Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M",
+    "google/gemini-3-flash-preview",
+    "openai/gpt-5-mini"
   ],
-  "endpoint": "http://localhost:8081/v1",
+  "endpoints": {
+    "Qwen/Qwen3-VL-2B-Instruct-GGUF:Q4_K_M": "http://localhost:8081/v1",
+    "Qwen/Qwen2.5-VL-3B-Instruct-GGUF:Q4_K_M": "http://localhost:8081/v1",
+    "google/gemini-3-flash-preview": "https://openrouter.ai/api/v1",
+    "openai/gpt-5-mini": "https://openrouter.ai/api/v1"
+  },
   "temperature": 0,
   "max_tokens": 4096,
   "retries": 3,

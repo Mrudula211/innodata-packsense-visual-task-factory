@@ -52,3 +52,53 @@
 | --- | --- |
 | abstained_on_answerable_task | 8 |
 | trap:read_before_opening_row | 1 |
+
+## google/gemini-3-flash-preview
+
+- Overall: 10/10 (100%, 95% CI 72%–100%)
+- Incomplete responses: 0
+- Intervention twins both correct: 5/5 (100%, 95% CI 57%–100%)
+- Clean/degraded twins both correct: n/a
+- Abstained when evidence was concealed: 1/1 (100%, 95% CI 21%–100%)
+- Abstained when the answer was visible: 0/9 (0%, 95% CI 0%–30%)
+
+| Family | Accuracy |
+| --- | --- |
+| comparison | 2/2 (100%, 95% CI 34%–100%) |
+| declaration | 2/2 (100%, 95% CI 34%–100%) |
+| nutrition | 2/2 (100%, 95% CI 34%–100%) |
+| storage | 2/2 (100%, 95% CI 34%–100%) |
+| sufficiency | 2/2 (100%, 95% CI 34%–100%) |
+
+| Capture | Accuracy |
+| --- | --- |
+| degraded | 10/10 (100%, 95% CI 72%–100%) |
+
+| Error type | Count |
+| --- | --- |
+| none | 0 |
+
+## openai/gpt-5-mini
+
+- Overall: 10/10 (100%, 95% CI 72%–100%)
+- Incomplete responses: 0
+- Intervention twins both correct: 5/5 (100%, 95% CI 57%–100%)
+- Clean/degraded twins both correct: n/a
+- Abstained when evidence was concealed: 1/1 (100%, 95% CI 21%–100%)
+- Abstained when the answer was visible: 0/9 (0%, 95% CI 0%–30%)
+
+| Family | Accuracy |
+| --- | --- |
+| comparison | 2/2 (100%, 95% CI 34%–100%) |
+| declaration | 2/2 (100%, 95% CI 34%–100%) |
+| nutrition | 2/2 (100%, 95% CI 34%–100%) |
+| storage | 2/2 (100%, 95% CI 34%–100%) |
+| sufficiency | 2/2 (100%, 95% CI 34%–100%) |
+
+| Capture | Accuracy |
+| --- | --- |
+| degraded | 10/10 (100%, 95% CI 72%–100%) |
+
+| Error type | Count |
+| --- | --- |
+| none | 0 |

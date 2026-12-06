@@ -179,7 +179,7 @@ def run(folder, output, models=DEFAULT_MODELS, endpoint=OPENROUTER, *, blind=Fal
     output.mkdir(parents=True, exist_ok=True)
     config = {
         "models": list(models),
-        "endpoint": endpoint,
+        "endpoints": {m: endpoint for m in models},
         "temperature": TEMPERATURE,
         "max_tokens": max_tokens,
         "retries": RETRIES,
@@ -195,9 +195,13 @@ def run(folder, output, models=DEFAULT_MODELS, endpoint=OPENROUTER, *, blind=Fal
         old = json.loads(cfg.read_text(encoding="utf-8"))
         old_models = old.pop("models")
         old.pop("model_notes", None)
-        if {k: v for k, v in config.items() if k != "models"} != old:
+        # Models may be served from different endpoints; everything else must match.
+        old_endpoints = old.pop("endpoints", None) or {m: old.get("endpoint") for m in old_models}
+        old.pop("endpoint", None)
+        if {k: v for k, v in config.items() if k not in ("models", "endpoints")} != old:
             raise ValueError("this results directory belongs to a different run configuration")
         config["models"] = list(dict.fromkeys(old_models + list(models)))
+        config["endpoints"] = {**old_endpoints, **config["endpoints"]}
     write_json(cfg, config)
     images = {t["task_id"]: None if blind else blind_png(folder / t["image"], t["pixel_sha256"]) for t in tasks}
     for model in models:

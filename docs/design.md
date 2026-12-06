@@ -105,6 +105,13 @@ ladder from the harshest setting to milder ones until every required glyph passe
 gate. The rejected attempts and their reasons are stored with each task, so the difficulty of
 every image is the hardest setting at which the evidence was still provably legible.
 
+**Where the ceiling is.** Because every required glyph must stay legible, perception alone cannot make a task
+impossible; difficulty has to come from binding, arithmetic and restraint. On the reported set this separates
+small open models (Qwen3-VL-2B 7/10, Qwen2.5-VL-3B 1/10) from hosted frontier models (Gemini 3 Flash and
+GPT-5 mini, both 10/10). The levers for a harder tier are all parameters of the generator: more cartons per
+scene, comparisons that need several derived quantities, longer label grammars with more decoy rows, and
+concealment of intermediate rather than final facts.
+
 ## 5. Metrics
 
 * **Accuracy** uses only complete responses; incomplete responses (API errors or truncation) are
@@ -127,6 +134,7 @@ every image is the hardest setting at which the evidence was still provably legi
 Everything is seeded (`random.Random(f"packsense:v2:{seed}:{family}")`). Fonts are bundled
 (DejaVu), the text layout engine is fixed to Pillow's BASIC engine, and Pillow is pinned.
 `python -m packsense validate` regenerates every task and compares it with the shipped files.
-`python -m packsense reproduce` rebuilds the reported set from scratch and checks that records,
+`run_config.json` records the endpoint that served each model, so local and hosted results can share one
+results folder. `python -m packsense reproduce` rebuilds the reported set from scratch and checks that records,
 audit data and decoded pixels are identical before evaluating. GitHub Actions repeats validation
 on Linux.

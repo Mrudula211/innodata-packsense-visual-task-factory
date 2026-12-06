@@ -1,0 +1,101 @@
+{
+  "model": "openai/gpt-5-mini",
+  "task_id": "ps-c637ac53139d",
+  "prompt": "Does the Contains line on Pack C list mustard? Use only that declaration. Answer YES, NO, or CANNOT DETERMINE.\n\nYou may reason briefly. End your reply with one final line of the form\nANSWER: <your answer>",
+  "image_sha256": "f6a8fb576e630ba56546eff008e4a059ed6340d1d212340b673356f4f406f677",
+  "started": "2026-12-06T05:53:19.299544+00:00",
+  "attempts": [
+    "HTTP Error 402: Payment Required {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after yo",
+    "HTTP Error 402: Payment Required {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after yo"
+  ],
+  "status": "ok",
+  "response": "The \"Contains\" line on Pack C reads \"EGG, MUSTARD,\" so mustard is listed.\n\nANSWER: YES",
+  "finish_reason": "stop",
+  "detail": "HTTP Error 402: Payment Required {\"error\":{\"message\":\"This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.\",\"code\":402,\"metadata\":{\"reason\":\"in_flight_budget_exhausted\",\"limit_source\":\"openrouter_in_flight_budget\",\"remedy_hint\":\"Retry after yo",
+  "served_model": "openai/gpt-5-mini",
+  "usage": {
+    "prompt_tokens": 1511,
+    "completion_tokens": 239,
+    "total_tokens": 1750,
+    "cost": 0.00085575,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00085575,
+      "upstream_inference_prompt_cost": 0.00037775,
+      "upstream_inference_completions_cost": 0.000478
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 192,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "raw": {
+    "id": "gen-1796536416-y4WUaNiY0djZY4dEiz0q",
+    "object": "chat.completion",
+    "created": 1796536416,
+    "model": "openai/gpt-5-mini",
+    "provider": "OpenAI",
+    "system_fingerprint": null,
+    "service_tier": "default",
+    "choices": [
+      {
+        "index": 0,
+        "logprobs": null,
+        "finish_reason": "stop",
+        "native_finish_reason": "completed",
+        "message": {
+          "role": "assistant",
+          "content": "The \"Contains\" line on Pack C reads \"EGG, MUSTARD,\" so mustard is listed.\n\nANSWER: YES",
+          "refusal": null,
+          "reasoning": "**Providing a clear answer**\n\nI need to respond to whether the \"Contains\" line on Pack C lists mustard. Looking at Pack C, the declaration indeed shows \"EGG, MUSTARD.\" So, I can confidently say \"YES.\" I’ll craft a brief reasoning to support that: \"The 'Contains' line on Pack C reads 'EGG, MUSTARD'.\" It's important to follow the instruction to format my final line correctly. So here I go: \"ANSWER: YES.\" That’s it!",
+          "reasoning_details": [
+            {
+              "type": "reasoning.summary",
+              "summary": "**Providing a clear answer**\n\nI need to respond to whether the \"Contains\" line on Pack C lists mustard. Looking at Pack C, the declaration indeed shows \"EGG, MUSTARD.\" So, I can confidently say \"YES.\" I’ll craft a brief reasoning to support that: \"The 'Contains' line on Pack C reads 'EGG, MUSTARD'.\" It's important to follow the instruction to format my final line correctly. So here I go: \"ANSWER: YES.\" That’s it!",
+              "format": "openai-responses-v1",
+              "index": 0
+            },
+            {
+              "type": "reasoning.encrypted",
+              "data": "gAAAAABrFPhlCJTTqGw709Zgu3psVwuvbH3nIOhvPlyBnfK2DFgzCQ4bnYzYGWAzEjziQt5HqHdu4ykDuMD9bnHXkbaOi2C60uV5zRXnwyuATIzJFhPQ32GPZUEBklE77n4JMA3KkOa_l0z8OKwZP7CXabihXXxtnIKeeZOzcUtd0bRIgoiebYxqQhe-ErEyaSG3FWAXK4IdiM1AE3ppDwl7vgU1m4kdgmjS99yjS2jH3BVPhglhqyEGvq1qzvkynyK8kFazY0G79gNOzeX7vgj5m4r1DwZMRhIc6CRkHq1npi91MTXQkD5zU0hIbDVxPzXrC9uYbimtRBBetJzGifCSJhguuOIA05_dShNMuN0fT_b-fewzUevkYV3AlcokNvfH4WRDvGyNcZDb7eJQA6RlMb6WdTQADKZx93GQdSQ2VrEB5QENtvlX0hZsYs8t86D06UeRfzTkrdccdJjXZGHM-pUmMxBFMonL6SDvJAFixQ4ZPxJFgfChj6Jiw2wYuCvn2VxLRKkyBflndZ8SnQxrFCln7ntaw4N101bJ5oblj5Rfn1yOzCZa86OYuz2Z8ZRBvZ6NVAauB5qsUntW-lgYlKjhyOVbCAHuQR1FtPxXif6oMfZ_Sl12tt6FBqluU0wTew6tO-b-x-JTcQfLwkecxMBcgHMBAXYICSoim-Mx2q7g0Vow_CFhdr8BTCddzFVRWRJKjirt8V8DHGLuEBvBitIzJuk3-38xaqv6pnpk-rpSQM6aK1cgFb04JWuD3gQi7Lzp4Log6gFzKtS1qZILQtZIydxpn8UFmz0cjHURu5TWglb1X15nqFww7pb1x3_0D4QdhWnjlVpe8yuORlceSlcUJpQvk8kOAyKzl1EtZ2XRvdT2lz9HTEd6QOt2DB3yT7U6MZFD8G8i8XKdhRr-qmXWydWy2sLxhtK1GVhuV5E4WqKjo-41jbe4RNzzdCFDSrGTVWpUrLVzAojgUbmi4w7Qenpjzjm4E2qBwpJyWwI9ZgtCn3HJkKc34R6a3rWB1Fo2flpqETIAFF6pStgK9s1BvnLg4yCzTYKbYvw7eitE8OjEBLasSQqErryvw1tX8H-kW-xnCHJ0N0wTzogEL0iLACHM9krNoVlol8-XAKny-oz4kIOYV-LqbWx8GYnlXXdgDKAlC1JeyK4wa65BwE_811bpvPivHkG34hkff67spUkwAPliG4kdsIfynB2UBO_xyb0WFqBSb_LRhauHULUazu36tY8xH__LnGaf7Z2HHSB5yuHqfNwTlMt7cIw6Z5lJ0MhvZdryXuN-MsYBi1_2SlGLCTJD8W8kY3XtMnEfeMZoZaHjM0jzrVFdBIRsMHE5-zOgp6xbxWg_5zCb20_h3zJu_mr-PvdlenZdaDFcAlquma6NTfgCbHbQ5FBPGcZo11QUJ6sLmXkCHNsKYFmXC28oa4mJR0O_8ZOUUW7Ue6MdT_EeEFvkiFkbHGVD7ffcXPGeiW0foAadUTN_aDRpLKaRBEkVGpdT3FvvveABfYNE6eArOuU6E9erABPKLE7ElA1CFgQvA_asbwCo5Vrau7B4TXsCSljnvL-qAgf9anM5TbzPq2GBplyfayCG3uBbaAzHf4f_LHj5oNpv3kqUXCYfNPWeurwhMT-pRpUOK61Aegtw05W_AnP1cbz6Xd-4hCArqUjNpWlzVmdErcEbV-ZBVWWnvG8oX30VJtWAGbJm1beIWzx27ORRJcJEjmarswuLYyq768dZA_px5_onH40CJudGje9I7UG4gCZUwog-RYNhadjlCcKdpIbzaDEM_KYTkqMK2EKZ-M11uDRlyEHDcznODTp6pvPc9yXjngoltsUlGOnu0EhcuSUvSBbPz8k5k2RU7wXCPGJhLhMPB2rgkoGiHmWK5VLvvrx64ZT2sHSvRLhsahQ9eQT98vVsajTjaUZgDkqh4YGraBD5bHZEUS6DG62RhcaTvxDl71JjJRLiPYpNRd6pfvRD8fSRO4hVcTQXXku_kJrus_09vBjhsXfolDvudc7N6mYKNXXjiMTng2Sem34XlR_7t9iyzl9Nlrd_rmY5r3JX74_2UQVTd5fL-Pk66QpKnIqDb3lWRzXzlKEY1WWinplsDQ7iwR1LK4rHOHozA8NCW7UL4PDQ_d03WyclB1VGqyPbzEYoOdOQAA6QxqJmbJ4OfqVD07Wr0f_wUXop76EAKnhCTfkR0OdBKOyGm36IlC9B0RmavPfL7gOB5kRFhs0ylyzlQrmWZM91Mgu96S6X-ikOyj3YVJubu9ajBwF_EsWcURYFKhtYKitLzUGAAhX68LUfggAVRKNFrGF08oPZEcEjI8LNQkZM2F3ayno-RfgDPG9GS9sIy3F8zYjwEA2fjYbh1C6wWOAepTBjhisQY81LG2WLJxiUUIUh69His-rSaxw49neZXBvNsapcMR05p4UhgSp9tt0MdgI04F8jwsLYV1IUBUhBKfveRaagWrr15RIRYTocJ6_Cr08vc39VyMPujT4RNxuG_ZBpR9JjluqP6OOxAWrXnlOICiNh0hCy2jb0SNeig3v1uRx2rJP37U1XzR-E9OHFxTJ86n7o1mEUCwWpFryB8LttQNni-Xvzqyvry4RrKXLx5PbODqBsyKP7d0gcT-0HDW8jzau5DbJ0y6s-Ej-7O1pRLSzU0sihnueeco0Vj-EM6L9Jw0T-VDgQOUY8BppUsWw-IlOqMZbZPwTNyTA2ezbI9PZZnA6T-ajAQPx9oVcnDQyy155N1jrDQc1eiBvujRxu0jJkdjQJv7X8oCJC74LzAa2PsL1lqW2mgcEWsuL_5rlx86Ebh660DlqD3T9YdR73B1nQYEV6RAstxIj9JyQEdjPabX7FO7C71VjUEqJWE2XsFDPO4WN1HlKXO1GhuY6sVK6CzQJtNjswOqV-7FdPAy-LxNSB8LigOKHd99XT1mJP3tlYe3uFbSe2T73j_9zEf7eo7LRrW0W0AR1ZjJqNBc6WzHtZgU3YbObgosZQWQ5h0LJ05pZbQMkPS2i3bgj_dlkSeTTcDFPcApF6cppjfHeNkxUM0C0OzLNLv_VFs1MqmtT-qBqZs5Ih94pvL6J3YiScJkv9-rPP-O3fmOIzMxdjTTEhVwuACRDjf7ThW8zpYBiF5AJeRFpxax5dtSukya47VF5JFY-Oy1LUk3QvsYNNPuSF_MQ5GIDOfzmKHyj_s3q5oZpgr0hDpyIzCs_TJ6hHgrfwFERd0g5uWpINl8WHT5RsCaOr0M2n7fOVYA7ctMFaFrg_HlNWelAiojzYqsmJHt0uMVnADYQEx1Rb9YyZk8lKR613IJACUFq9e4q6dFvCtKdzLQutsguGwTsaMrVIAascX0MngsaGHkelAqt4ea7Y7DAA_t2lsEYwQwtxJcj2gVN7JKzk0CTgBYXzQl6662xpL4I5ZZdkwOJNyzMDvyL4TnvJfjFkxXnGoWM92MkdfALVOLZh2A40WglKRP9-ku4FStgC_6jejOx3z0Ged2r-tiyLQeQSjpy0JBB3tvD_bDaJWBDpLt5F1cl7TOroS5Y_I0vERGJMEEGF1RC7Xb6mwL0ADQCghwP3IbfjOD3Bb_Wb9Hh3I0JocbOaCUfXL34R1vea-XFeI9h963aTGfpdy0s9bnkHzoOgXaNYgD2upFfoPeFWTzg9I3OEFQJOirq8mIi1NN4C__O_QZvOVYMMDL7JzAPVcYICPz4Ho2NNmNm-Xfw09Bu0ox0xtQplS0NDDbUy0aF48uslJgTJuE5pqbAOoaJKSU9-BtgCsuGhdi6fMc2ti4RQdK9nnSlOBXTGA2KKEvlwV12r-za9O45wo9ZoIaOlKmIPNUqsA-2BwexudTtf3AneJCV59PUYOdtn7-9LLx0ybx-0HrH9Li9WkDT50DfRAP-rGkbhG7hr6hRF6hjhiO_dT7rS-vv-AorUaYgyhlBPCDr6Vg3PhNdrl-AaNIg6dHGr-RTMQQ376zXkh6oI7rN9SUJrDnRaOVlvoJSQNAxxTvsniyw7WM3NwUm9RFjP65KXn363tQ0OC5Nb5ujye3rmsIQLWyMaep38o8l7GD5RHI-n9fM50loc0ZTeNk9bpZSkOK1xbH-jn8IC7wHNRSbokRo1LKV-qNt_ReH9zJQrHumyrvc7Yridkd9vOJ8WPBoKHx2Mp0Dn0xo4yyZy_o-ijIiMDK_yAZrwcCfatH-izgirc9ahSr7gHIjI3Z1zJypiew4efZdwLbxUhjyuGrHORcDxVVKScKna82FDwx2pFu4NwG9b3cgh020kKDD8Bul1KkDeb-KC2H5IFkI60PD88fAcNMLYpunVxqLYk0KVh8B5J3TSJQSHxvfirhok7S-vbX24AVVjaeNv7u5xSF3PJsxjZPtw6nA-BtgfQCpM8F1ZJpzgitBUqE1b_2c=.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LW1pbmktMjAyNS0wOC0wN3xvcGVuYWkifQ",
+              "format": "openai-responses-v1",
+              "id": "rs_09476774423abb8d016b14f861efe487d181ab25ed978da598",
+              "index": 1
+            }
+          ]
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1511,
+      "completion_tokens": 239,
+      "total_tokens": 1750,
+      "cost": 0.00085575,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00085575,
+        "upstream_inference_prompt_cost": 0.00037775,
+        "upstream_inference_completions_cost": 0.000478
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 192,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    }
+  },
+  "elapsed_seconds": 22.108
+}

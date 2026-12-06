@@ -177,9 +177,9 @@ The diagnosis was that a non-learning OCR pipeline with a few regular expression
 
 ## Real-world probe
 
-To check that the failure modes are not an artefact of synthetic images, we asked the same kinds of question about one real phone photo of a real bottle label ([realworld/](realworld/)). The photo has a curved, transparent label with glare, two companies with two FSSAI licence numbers (a binding trap), and an MRP and manufacturing date that are printed elsewhere ("see cap/neck", so the honest answer is CANNOT DETERMINE). References are hand-checked on a zoomed crop, and the barcode is also confirmed by its EAN-13 check digit; unlike the benchmark, they are not proven by the two oracles.
+To check that the failure modes are not an artefact of synthetic images, we asked the same kinds of question about one real phone photo of a real bottle label ([validation_realworld/](validation_realworld/)). The photo has a curved, transparent label with glare, two companies with two FSSAI licence numbers (a binding trap), and an MRP and manufacturing date that are printed elsewhere ("see cap/neck", so the honest answer is CANNOT DETERMINE). References are hand-checked on a zoomed crop, and the barcode is also confirmed by its EAN-13 check digit; unlike the benchmark, they are not proven by the two oracles.
 
-Qwen3-VL-2B answered 6 of 8 correctly. Its two errors are the benchmark's failure modes: asked for the manufacturing date, it answered 2015, the year on a neighbouring ISO line, instead of CANNOT DETERMINE; and it added a digit to the barcode. Full table: [realworld/report.md](realworld/report.md). Run it with `python realworld/run_probe.py --endpoint <url> --model <id>`.
+Qwen3-VL-2B answered 6 of 8 correctly. Its two errors are the benchmark's failure modes: asked for the manufacturing date, it answered 2015, the year on a neighbouring ISO line, instead of CANNOT DETERMINE; and it added a digit to the barcode. Full table: [validation_realworld/report.md](validation_realworld/report.md). Run it with `python validation_realworld/run_probe.py --endpoint <url> --model <id>`.
 
 ## Hand check
 

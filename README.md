@@ -4,7 +4,7 @@
 
 Innodata Frontier AI Hackathon 2026 · Track 2 (Visual Task Factory) · Team Regnum Carya
 
-**Live prototype: https://huggingface.co/spaces/Mrudula0211/packsense**. It shows freshly generated, validated tasks for every family, the interactive reviewer with four models' replies, and the 100-task benchmark. It is built by `python app/build_static.py out/site`. `python app/server.py` runs the same app with on-demand generation for any seed at http://localhost:7860.
+**Live prototype: https://innodata-packsense-visual-task-factory.onrender.com** (generates and validates a task from any seed on demand; the free server may take about 50 s to wake up). Static mirror: https://huggingface.co/spaces/Mrudula0211/packsense. It shows freshly generated, validated tasks for every family, the interactive reviewer with four models' replies, and the 100-task benchmark. It is built by `python app/build_static.py out/site`. `python app/server.py` runs the same app with on-demand generation for any seed at http://localhost:7860.
 
 ![Three fictional cartons photographed under glare and tilt](tasks/final/images/ps-ee1073d19762.png)
 

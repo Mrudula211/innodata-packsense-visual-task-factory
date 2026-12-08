@@ -107,8 +107,11 @@ $("ask").onclick = async () => {
   try { sessionStorage.setItem("orkey", key); } catch (e) {}
   $("ask").disabled = true; $("out").style.display = "block";
   $("ans").textContent = "Thinking…"; $("ans").className = "answer"; $("reply").textContent = ""; $("meta").textContent = "";
-  const t0 = performance.now(), model = $("model").value;
-  try {
+  const t0 = performance.now(), chosen = $("model").value;
+  // Free models are often rate-limited upstream: fall back to the other free models automatically.
+  const FREE = ["nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free"];
+  const order = chosen.endsWith(":free") ? [chosen, ...FREE.filter(m => m !== chosen)] : [chosen];
+  async function ask(model) {
     const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {"Content-Type": "application/json", "Authorization": "Bearer " + key, "X-Title": "PACKSENSE"},
@@ -118,13 +121,22 @@ $("ask").onclick = async () => {
                                  {type: "image_url", image_url: {url: dataUrl}}]}]})
     });
     const body = await res.json();
-    if (!res.ok) throw new Error((body.error && body.error.message) || res.statusText);
+    if (!res.ok || body.error) throw new Error((body.error && body.error.message) || res.statusText);
+    return body;
+  }
+  let model, body, lastErr;
+  try {
+    for (model of order) {
+      try { $("ans").textContent = "Asking " + model.split("/")[1] + "…"; body = await ask(model); break; }
+      catch (e) { lastErr = e; if (/key|auth|credit|402|401/i.test(e.message)) break; }
+    }
+    if (!body) throw lastErr;
     const text = body.choices[0].message.content || "";
     const ans = finalAnswer(text);
     $("ans").textContent = ans;
     if (/CANNOT\s+(BE\s+)?DETERMINE/i.test(ans)) $("ans").className = "answer abstain";
     $("reply").textContent = text;
-    $("meta").textContent = `${model} · ${((performance.now() - t0) / 1000).toFixed(1)} s` +
+    $("meta").textContent = `${model}${model !== chosen ? " (busy model skipped: " + chosen + ")" : ""} · ${((performance.now() - t0) / 1000).toFixed(1)} s` +
       (body.usage ? ` · ${body.usage.total_tokens} tokens` : "");
   } catch (err) {
     $("ans").innerHTML = '<span class="err">Error: ' + String(err.message).replace(/</g, "&lt;") + "</span>";

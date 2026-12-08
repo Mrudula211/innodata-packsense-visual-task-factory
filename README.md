@@ -4,6 +4,8 @@
 
 Innodata Frontier AI Hackathon 2026 · Track 2 (Visual Task Factory) · Team Regnum Carya
 
+**Live prototype: https://huggingface.co/spaces/Mrudula0211/packsense**. It shows freshly generated, validated tasks for every family, the interactive reviewer with four models' replies, and the 100-task benchmark. It is built by `python app/build_static.py out/site`. `python app/server.py` runs the same app with on-demand generation for any seed at http://localhost:7860.
+
 ![Three fictional cartons photographed under glare and tilt](tasks/final/images/ps-ee1073d19762.png)
 
 > *How many grams of total sugars are in the whole of Pack B? Reply with a whole number, or CANNOT DETERMINE if the label does not show enough information.*

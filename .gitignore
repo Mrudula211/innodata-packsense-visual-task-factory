@@ -24,3 +24,7 @@ evaluation-output/
 *.ckpt
 huggingface/
 *.zip
+
+# reviewer pages built by app/server.py
+tasks/*_review.html
+out/

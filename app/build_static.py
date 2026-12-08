@@ -25,7 +25,8 @@ SEEDS = (4242, 7001, 9310)
 
 def relink(doc, depth=0):
     up = "../" * depth
-    doc = doc.replace("href='/'", f"href='{up}index.html'")
+    doc = doc.replace("href='/'", f"href='{up}index.html'").replace("href='/#generate'", f"href='{up}index.html#generate'")
+    doc = doc.replace("href='try.html'", f"href='{up}try.html'")
     doc = doc.replace("href='/reported'", f"href='{up}reported.html'").replace("href=/reported", f"href={up}reported.html")
     doc = doc.replace("href='/benchmark'", f"href='{up}benchmark.html'").replace("href=/benchmark", f"href={up}benchmark.html")
     return doc.replace("src=/photo/", f"src={up}photo/")
@@ -40,6 +41,9 @@ def main(out):
     for name, results in (("final", "reported"), ("full", "benchmark")):
         shutil.copytree(ROOT / "tasks" / name, out / "data" / name)
         export(out / "data" / name, out / f"{results}.html", [ROOT / "results" / name])
+        server.add_nav(out / f"{results}.html")
+        page = out / f"{results}.html"
+        page.write_text(relink(page.read_text(encoding="utf-8")), encoding="utf-8")
     shutil.copytree(ROOT / "validation_realworld", out / "photo", ignore=shutil.ignore_patterns("*.py", "results"))
     # gallery of fresh tasks, each generated and re-validated now
     cards = []
@@ -58,7 +62,7 @@ def main(out):
         f"<em>{'validated ✓' if ok else 'rejected by validation'}</em></a>"
         for f, s, d, k, ok in cards)
     section = (
-        "<h2>1 · Freshly generated tasks</h2><div class=card><p class=note style='margin:0 0 12px'>Each task below was "
+        "<h2 id=generate>1 · Freshly generated tasks</h2><div class=card><p class=note style='margin:0 0 12px'>Each task below was "
         "generated from its seed by the real pipeline, proven by both oracles and re-validated from the seed when this "
         "site was built. Run <code>python app/server.py</code> (or the Docker <code>fresh</code> command) to generate "
         "any seed on demand.</p><div class=tiles>" + gallery + "</div></div>"
@@ -69,7 +73,10 @@ def main(out):
         "code{background:#eef1f5;padding:1px 5px;border-radius:4px}</style>")
     landing = server.landing().replace("Everything below runs the real pipeline, live.",
                                        "Every page below was produced by the real pipeline.")
-    landing = re.sub(r"<h2>1 · Generate a fresh task, live</h2>.*?</form></div>", lambda m: section, landing, flags=re.S)
+    landing = re.sub(r"<h2 id=generate>1 · Generate a fresh task, live</h2>.*?</form></div>", lambda m: section, landing,
+                     flags=re.S)
+    landing = landing.replace("Create a brand-new\ntask from any seed. Watch it get proven and re-validated.",
+                              "Open any freshly generated\ntask below and see how it was proven and re-validated.")
     (out / "index.html").write_text(relink(landing), encoding="utf-8")
     (out / "try.html").write_text(server.try_page(), encoding="utf-8")
     print(out, len(cards), "fresh tasks")

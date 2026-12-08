@@ -99,7 +99,17 @@ shortcut that caused it. Everything below runs the real pipeline, live.</p>
 <span>Pixel evidence reader</span><i>→</i><span>Oracles agree?</span><i>→</i><span>Validated task</span><i>→</i>
 <span>Blind model test</span><i>→</i><span>Error taxonomy</span></div>
 
-<h2>1 · Generate a fresh task, live</h2>
+<h2>Start here: 3 steps, 2 minutes</h2>
+<div class=grid style="margin:0 0 6px">
+<div class=card style="border-left:5px solid var(--green)"><h3>① Generate</h3><p style="margin:0">Create a brand-new
+task from any seed. Watch it get proven and re-validated.</p></div>
+<div class=card style="border-left:5px solid var(--blue)"><h3>② Answer, then reveal</h3><p style="margin:0">Open the
+reported set, answer like a shopper, then see the proof and how 4 AI models did.</p></div>
+<div class=card style="border-left:5px solid var(--orange)"><h3>③ Try your own photo</h3><p style="margin:0">Upload a
+real package label and test a vision model on it.</p></div>
+</div>
+
+<h2 id=generate>1 · Generate a fresh task, live</h2>
 <div class=card><form action=/fresh method=get>
 <div class=row><div><label>Seed (any whole number)</label><input name=seed type=number value=4242 min=0 max=999999999></div>
 <div><label>Question family</label><select name=family><option value="">any (from seed)</option>{fam_opts}</select></div>
@@ -175,7 +185,8 @@ def fresh(params):
     traps = "".join(f"<span class=trap>trap: {html.escape(k.replace('_', ' '))} → {html.escape(str(v))}</span>"
                     for k, v in r.get("traps", {}).items())
     sealed = "<span>hidden value proven pixel-identical</span>" if r["answer"] == "CANNOT DETERMINE" else ""
-    banner = (f"<style>{BANNER_STYLE}</style><div class=ps-banner><a href='/'>← Home</a> · Fresh task from seed "
+    banner = (nav_bar(REVIEW_HINT.replace("pick a task in the <b>Task</b> menu (or Previous / Next), ", ""))
+              + f"<style>{BANNER_STYLE}</style><div class=ps-banner>✓ Fresh task from seed "
               f"<b>{seed}</b> ({html.escape(r['question_type'])}, {html.escape(r['capture'])} capture), built in "
               f"{build:.1f} s and <b>re-validated from its seed in {check:.1f} s ({n} task verified)</b>."
               f"<div class=ps-chips><span>min glyph IoU {r['checks']['min_glyph_iou']:.3f} (≥ 0.73)</span>"
@@ -194,9 +205,41 @@ def try_page():
     return doc.replace('/*SYSTEM*/""', json.dumps(SYSTEM)).replace('/*TEMPLATE*/""', json.dumps(PROMPT_TEMPLATE))
 
 
+NAV_STYLE = """
+.ps-nav{background:#0f1016;padding:14px 22px;font:15px/1.4 system-ui,Segoe UI,Roboto,sans-serif;display:flex;flex-wrap:wrap;
+gap:6px 18px;align-items:center}.ps-nav b{color:#fff;letter-spacing:.08em;margin-right:6px}
+.ps-nav a{color:#e0edac;text-decoration:none;font-size:14px}.ps-nav a:hover{text-decoration:underline}
+.ps-hint{background:#fdf3ea;border-bottom:1px solid #f1d9c0;padding:10px 22px;font:14px/1.5 system-ui,Segoe UI,sans-serif;color:#0f1016}
+.ps-hint b{color:#b3601c}
+"""
+
+
+def nav_bar(hint=""):
+    """The site menu injected at the top of the reviewer and fresh-task pages."""
+    links = [("/", "Home"), ("/#generate", "Generate a task"), ("/reported", "Reported set (10 tasks, 4 models)"),
+             ("/benchmark", "Benchmark (100 tasks)"), ("try.html", "Try your own photo"), (REPO, "GitHub")]
+    menu = "".join(f"<a href='{h}'{' target=_blank' if h == REPO else ''}>{t}</a>" for h, t in links)
+    tip = f"<div class=ps-hint>{hint}</div>" if hint else ""
+    return f"<style>{NAV_STYLE}</style><nav class=ps-nav><b>PACKSENSE</b>{menu}</nav>{tip}"
+
+
+REVIEW_HINT = ("<b>How to use:</b> pick a task in the <b>Task</b> menu (or Previous / Next), type your answer and press "
+               "<b>Score</b>, then <b>Reveal evidence</b> to see the proven answer, its derivation, the green evidence "
+               "boxes and what each AI model replied. <b>Change one fact</b> opens the counterfactual twin.")
+
+
+def add_nav(path, hint=REVIEW_HINT):
+    doc = Path(path).read_text(encoding="utf-8")
+    Path(path).write_text(doc.replace("<body>", "<body>" + nav_bar(hint), 1), encoding="utf-8")
+
+
 def build_reviews():
-    export(ROOT / "tasks/final", ROOT / "tasks/final_review.html", [ROOT / "results/final"])
-    export(ROOT / "tasks/full", ROOT / "tasks/full_review.html", [ROOT / "results/full"])
+    for name, out in (("final", "final_review.html"), ("full", "full_review.html")):
+        if not (ROOT / "tasks" / name / "tasks.jsonl").exists():
+            continue
+        results = ROOT / "results" / name
+        export(ROOT / "tasks" / name, ROOT / "tasks" / out, [results] if (results / "responses.jsonl").exists() else None)
+        add_nav(ROOT / "tasks" / out)
 
 
 class Handler(BaseHTTPRequestHandler):

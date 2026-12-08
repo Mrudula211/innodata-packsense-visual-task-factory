@@ -53,11 +53,15 @@ per-100 g, a date printed “on the cap”.</p>
     <option value="google/gemini-3-flash-preview">Gemini 3 Flash (needs credit, ~$0.001)</option>
     <option value="openai/gpt-5-mini">GPT-5 mini (needs credit, ~$0.001)</option>
   </select>
+  <div id="keybox">
   <label for="key">Your OpenRouter API key</label>
   <input id="key" type="password" placeholder="sk-or-v1-…" autocomplete="off">
   <p class="note" style="margin:6px 0 0">Free at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>.
   Your key and photo go <b>directly from your browser to OpenRouter</b>. This site has no server and stores nothing;
   the key is kept only in this tab.</p>
+  </div>
+  <p id="serverbox" class="note" style="display:none;margin:10px 0 0">✓ <b>No API key needed.</b> The demo server asks the
+  model for you. Your photo is sent once to the model provider, and is not stored by this site.</p>
   <button id="ask" class="btn">Ask the model</button>
 </div>
 </div>
@@ -75,6 +79,12 @@ const TEMPLATE = /*TEMPLATE*/"";
 const $ = id => document.getElementById(id);
 let dataUrl = null;
 try { $("key").value = sessionStorage.getItem("orkey") || ""; } catch (e) {}
+// If this page is served by the PACKSENSE app server and the server holds a demo key, visitors need no key:
+// the server makes the call. On a static host the request fails and the page asks for the visitor's own key.
+let serverMode = false;
+fetch("api/config").then(r => r.ok ? r.json() : {}).then(c => {
+  if (c && c.server_key) { serverMode = true; $("keybox").style.display = "none"; $("serverbox").style.display = "block"; }
+}).catch(() => {});
 function load(blob) {
   const img = new Image();
   img.onload = () => {
@@ -103,8 +113,8 @@ function finalAnswer(text) {
 $("ask").onclick = async () => {
   const key = $("key").value.trim();
   if (!dataUrl) return alert("Add a photo first.");
-  if (!key) return alert("Paste your OpenRouter API key.");
-  try { sessionStorage.setItem("orkey", key); } catch (e) {}
+  if (!key && !serverMode) return alert("Paste your OpenRouter API key.");
+  try { if (key) sessionStorage.setItem("orkey", key); } catch (e) {}
   $("ask").disabled = true; $("out").style.display = "block";
   $("ans").textContent = "Thinking…"; $("ans").className = "answer"; $("reply").textContent = ""; $("meta").textContent = "";
   const t0 = performance.now(), chosen = $("model").value;
@@ -112,6 +122,13 @@ $("ask").onclick = async () => {
   const FREE = ["nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free"];
   const order = chosen.endsWith(":free") ? [chosen, ...FREE.filter(m => m !== chosen)] : [chosen];
   async function ask(model) {
+    if (serverMode) {  // the server holds the key, builds the benchmark prompt and enforces limits
+      const r = await fetch("api/ask", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({model, question: $("q").value.trim(), image: dataUrl})});
+      const b = await r.json();
+      if (!r.ok || b.error) throw new Error((b.error && (b.error.message || b.error)) || r.statusText);
+      return b;
+    }
     const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {"Content-Type": "application/json", "Authorization": "Bearer " + key, "X-Title": "PACKSENSE"},
@@ -128,7 +145,7 @@ $("ask").onclick = async () => {
   try {
     for (model of order) {
       try { $("ans").textContent = "Asking " + model.split("/")[1] + "…"; body = await ask(model); break; }
-      catch (e) { lastErr = e; if (/key|auth|credit|402|401/i.test(e.message)) break; }
+      catch (e) { lastErr = e; if (/key|auth|credit|402|401|too many|daily/i.test(e.message)) break; }
     }
     if (!body) throw lastErr;
     const text = body.choices[0].message.content || "";

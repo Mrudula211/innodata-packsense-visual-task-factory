@@ -199,6 +199,62 @@ def fresh(params):
     return doc
 
 
+ASK_MODELS = {"nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free",
+              "google/gemini-3-flash-preview", "openai/gpt-5-mini"}
+ASK_PER_IP, ASK_WINDOW, ASK_PER_DAY = 12, 600, 400   # requests per visitor per 10 min; per day for the whole site
+MAX_BODY = 4_500_000                                  # bytes (a resized phone photo is well under this)
+_hits, _day = {}, {"date": "", "n": 0}
+
+
+def demo_key():
+    return os.environ.get("OPENROUTER_API_KEY", "").strip()
+
+
+def allow(ip):
+    """Per-visitor and per-day request caps. The key's own credit limit on OpenRouter is the last safety net."""
+    now = time.time()
+    today = time.strftime("%Y-%m-%d")
+    if _day["date"] != today:
+        _day.update(date=today, n=0)
+    if _day["n"] >= ASK_PER_DAY:
+        return "The demo has reached its daily limit; please try again tomorrow, or run it yourself from the GitHub README."
+    recent = [t for t in _hits.get(ip, []) if now - t < ASK_WINDOW]
+    if len(recent) >= ASK_PER_IP:
+        wait = int(ASK_WINDOW - (now - recent[0])) // 60 + 1
+        return f"Too many requests from your network; please try again in about {wait} min."
+    recent.append(now)
+    _hits[ip] = recent
+    _day["n"] += 1
+    return None
+
+
+def ask_model(payload):
+    """Run one blind question on one image with the benchmark's prompt. Returns (status, json-able body)."""
+    from urllib import error
+    from eval.runner import OPENROUTER, PROMPT_TEMPLATE, SYSTEM, call
+    model, question, image = payload.get("model"), str(payload.get("question", "")).strip(), payload.get("image", "")
+    if model not in ASK_MODELS:
+        return 400, {"error": "unknown model"}
+    if not question or len(question) > 600:
+        return 400, {"error": "question must be 1-600 characters"}
+    if not (isinstance(image, str) and image.startswith("data:image/") and len(image) < MAX_BODY):
+        return 400, {"error": "image must be a photo under 4 MB"}
+    msgs = [{"role": "system", "content": SYSTEM},
+            {"role": "user", "content": [{"type": "text", "text": PROMPT_TEMPLATE.format(question=question)},
+                                         {"type": "image_url", "image_url": {"url": image}}]}]
+    try:
+        out = call(OPENROUTER, demo_key(), model, msgs, 2048)
+        choice = out["choices"][0]
+        text = choice["message"].get("content") or ""
+        if not text.strip():
+            return 502, {"error": "model unavailable (empty reply)"}
+        return 200, {"choices": [{"message": {"content": text}}], "usage": out.get("usage"), "model": model}
+    except error.HTTPError as exc:   # never forward provider text: it can mention accounts and credits
+        return 502, {"error": f"model unavailable (provider status {exc.code})"}
+    except Exception:
+        return 502, {"error": "model unavailable"}
+
+
 def try_page():
     """Upload-your-own-photo page, filled with the benchmark's exact prompt."""
     from eval.runner import PROMPT_TEMPLATE, SYSTEM
@@ -267,6 +323,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.redirect("/tasks/full_review.html")
         if parts == ["try.html"]:
             return self.send(200, try_page())
+        if parts == ["api", "config"]:
+            return self.send(200, json.dumps({"server_key": bool(demo_key())}), "application/json")
         if parts in (["index.html"], ["reported.html"], ["benchmark.html"]):
             return self.redirect({"index.html": "/", "reported.html": "/reported",
                                   "benchmark.html": "/benchmark"}[parts[0]])
@@ -278,6 +336,28 @@ class Handler(BaseHTTPRequestHandler):
             if target.is_file() and base in target.parents and target.suffix in TYPES:
                 return self.send(200, target.read_bytes(), TYPES[target.suffix], cache=True)
         self.send(404, page("Not found", "<h1>Not found</h1><a class=btn href='/'>Home</a>"))
+
+    def do_POST(self):
+        if urlparse(self.path).path != "/api/ask":
+            return self.send(404, json.dumps({"error": "not found"}), "application/json")
+        if not demo_key():
+            return self.send(503, json.dumps({"error": "this server has no demo key"}), "application/json")
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            length = 0
+        if length <= 0 or length > MAX_BODY:
+            return self.send(413, json.dumps({"error": "photo too large (max 4 MB)"}), "application/json")
+        try:
+            payload = json.loads(self.rfile.read(length))
+        except ValueError:
+            return self.send(400, json.dumps({"error": "bad request"}), "application/json")
+        ip = (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
+        refusal = allow(ip)
+        if refusal:
+            return self.send(429, json.dumps({"error": refusal}), "application/json")
+        status, body = ask_model(payload)
+        self.send(status, json.dumps(body), "application/json")
 
     def redirect(self, where):
         self.send_response(302)

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PACKSENSE · Try your own photo</title>
+<style>
+:root{--ink:#0f1016;--muted:#5b616d;--blue:#176eb8;--green:#1f7a4d;--orange:#dc8335;--red:#b83a30;--card:#f3f6fa;--line:#dde2ea}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#fff}
+header{background:#0f1016;color:#fff;padding:18px 24px}header b{letter-spacing:.08em}
+header a{color:#e0edac;text-decoration:none;margin-left:18px;font-size:14px}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 60px}h1{font-size:32px;margin:4px 0}
+.lead{color:var(--muted);margin:0 0 20px;max-width:820px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:14px;padding:16px}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:76px;resize:vertical}
+.drop{border:2px dashed #b9c3d0;border-radius:12px;padding:18px;text-align:center;background:#fff;cursor:pointer}
+.drop.hot{border-color:var(--blue)}#preview{max-width:100%;max-height:420px;border-radius:10px;display:none;margin:0 auto}
+.chips button{font:inherit;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin:4px 4px 0 0;cursor:pointer}
+.btn{background:var(--green);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-weight:600;font-size:16px;cursor:pointer;margin-top:14px}
+.btn:disabled{opacity:.5;cursor:wait}
+.answer{font-size:30px;font-weight:700;margin:4px 0}.abstain{color:var(--orange)}
+pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;max-height:320px;overflow:auto}
+.note{font-size:13px;color:var(--muted)}.err{color:var(--red)}
+</style></head><body>
+<header><b>PACKSENSE</b><a href="index.html">Home</a><a href="reported.html">Reported set</a><a href="benchmark.html">Benchmark</a><a href="try.html">Try your photo</a></header>
+<main>
+<h1>Try your own package photo</h1>
+<p class="lead">Take a photo of any food or drink label and ask a question. A vision model answers with exactly the
+PACKSENSE protocol: same instructions, temperature 0, one final <b>ANSWER:</b> line, and permission to say
+<b>CANNOT DETERMINE</b> when the label does not show the fact. Try the traps: two companies on one label, per-serving vs
+per-100 g, a date printed “on the cap”.</p>
+<div class="cols">
+<div class="card">
+  <div id="drop" class="drop" tabindex="0"><b>Click, drop or take a photo</b><br><span class="note">JPEG/PNG · resized to 1600 px in your browser, metadata removed</span>
+    <input id="file" type="file" accept="image/*" capture="environment" hidden></div>
+  <p style="text-align:center;margin:10px 0 0"><img id="preview" alt="Your photo"></p>
+  <p class="note" style="margin:8px 0 0">No photo handy? <a href="#" id="sample">Use our real bottle-label photo</a>.</p>
+</div>
+<div class="card">
+  <label for="q">Question</label>
+  <textarea id="q">What is the maximum retail price (MRP) of this product in rupees? Reply with a whole number, or CANNOT DETERMINE if the label does not show it.</textarea>
+  <div class="chips">
+    <button data-q="What is the maximum retail price (MRP) of this product in rupees? Reply with a whole number, or CANNOT DETERMINE if the label does not show it.">MRP</button>
+    <button data-q="What is the FSSAI licence number of the company that manufactured this product? Reply with the digits only, or CANNOT DETERMINE.">Manufacturer licence</button>
+    <button data-q="How many grams of total sugars are in the whole pack? Reply with a whole number, or CANNOT DETERMINE if the label does not show enough information.">Whole-pack sugar</button>
+    <button data-q="Does this product declare peanut as an ingredient (not just 'may contain')? Reply YES, NO, or CANNOT DETERMINE.">Contains peanut?</button>
+    <button data-q="On what date was this product manufactured? Reply with the date, or CANNOT DETERMINE if the label does not show it.">Manufacture date</button>
+  </div>
+  <label for="model">Model</label>
+  <select id="model">
+    <option value="nvidia/nemotron-3.5-super-vl:free">NVIDIA Nemotron 3.5 Super VL (free)</option>
+    <option value="google/gemma-4-31b-it:free">Google Gemma 4 31B (free, may be rate-limited)</option>
+    <option value="google/gemini-3-flash-preview">Gemini 3 Flash (needs credit, ~$0.001)</option>
+    <option value="openai/gpt-5-mini">GPT-5 mini (needs credit, ~$0.001)</option>
+  </select>
+  <label for="key">Your OpenRouter API key</label>
+  <input id="key" type="password" placeholder="sk-or-v1-…" autocomplete="off">
+  <p class="note" style="margin:6px 0 0">Free at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>.
+  Your key and photo go <b>directly from your browser to OpenRouter</b>. This site has no server and stores nothing;
+  the key is kept only in this tab.</p>
+  <button id="ask" class="btn">Ask the model</button>
+</div>
+</div>
+<div id="out" class="card" style="margin-top:18px;display:none">
+  <div class="note" id="meta"></div>
+  <div class="answer" id="ans"></div>
+  <details><summary class="note">Full reply</summary><pre id="reply"></pre></details>
+</div>
+<p class="note" style="margin-top:24px">For a real photo there is no proven reference, so you are the judge. The benchmark's
+own tasks are proven by two oracles; see the <a href="reported.html">reported set</a>.</p>
+</main>
+<script>
+const SYSTEM = /*SYSTEM*/"";
+const TEMPLATE = /*TEMPLATE*/"";
+const $ = id => document.getElementById(id);
+let dataUrl = null;
+try { $("key").value = sessionStorage.getItem("orkey") || ""; } catch (e) {}
+function load(blob) {
+  const img = new Image();
+  img.onload = () => {
+    const s = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    dataUrl = c.toDataURL("image/jpeg", 0.9);
+    $("preview").src = dataUrl; $("preview").style.display = "block";
+  };
+  img.src = URL.createObjectURL(blob);
+}
+$("drop").onclick = () => $("file").click();
+$("file").onchange = e => e.target.files[0] && load(e.target.files[0]);
+$("drop").ondragover = e => { e.preventDefault(); $("drop").classList.add("hot"); };
+$("drop").ondragleave = () => $("drop").classList.remove("hot");
+$("drop").ondrop = e => { e.preventDefault(); $("drop").classList.remove("hot"); e.dataTransfer.files[0] && load(e.dataTransfer.files[0]); };
+$("sample").onclick = async e => { e.preventDefault(); load(await (await fetch("photo/bottle_label.png")).blob()); };
+document.querySelectorAll(".chips button").forEach(b => b.onclick = () => $("q").value = b.dataset.q);
+function finalAnswer(text) {
+  const hits = [...(text || "").matchAll(/^\W*(?:final\s+)?answer\s*[:\-]\s*(.+?)\s*$/gim)];
+  if (hits.length) return hits[hits.length - 1][1].replace(/\*\*/g, "").trim();
+  const lines = (text || "").trim().split("\n").filter(l => l.trim());
+  return lines.length === 1 ? lines[0] : "(no ANSWER line)";
+}
+$("ask").onclick = async () => {
+  const key = $("key").value.trim();
+  if (!dataUrl) return alert("Add a photo first.");
+  if (!key) return alert("Paste your OpenRouter API key.");
+  try { sessionStorage.setItem("orkey", key); } catch (e) {}
+  $("ask").disabled = true; $("out").style.display = "block";
+  $("ans").textContent = "Thinking…"; $("ans").className = "answer"; $("reply").textContent = ""; $("meta").textContent = "";
+  const t0 = performance.now(), model = $("model").value;
+  try {
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Authorization": "Bearer " + key, "X-Title": "PACKSENSE"},
+      body: JSON.stringify({model, temperature: 0, max_tokens: 4096, messages: [
+        {role: "system", content: SYSTEM},
+        {role: "user", content: [{type: "text", text: TEMPLATE.replace("{question}", $("q").value.trim())},
+                                 {type: "image_url", image_url: {url: dataUrl}}]}]})
+    });
+    const body = await res.json();
+    if (!res.ok) throw new Error((body.error && body.error.message) || res.statusText);
+    const text = body.choices[0].message.content || "";
+    const ans = finalAnswer(text);
+    $("ans").textContent = ans;
+    if (/CANNOT\s+(BE\s+)?DETERMINE/i.test(ans)) $("ans").className = "answer abstain";
+    $("reply").textContent = text;
+    $("meta").textContent = `${model} · ${((performance.now() - t0) / 1000).toFixed(1)} s` +
+      (body.usage ? ` · ${body.usage.total_tokens} tokens` : "");
+  } catch (err) {
+    $("ans").innerHTML = '<span class="err">Error: ' + String(err.message).replace(/</g, "&lt;") + "</span>";
+    $("meta").textContent = "If a free model is rate-limited, pick another one and try again.";
+  } finally { $("ask").disabled = false; }
+};
+</script>
+</body></html>

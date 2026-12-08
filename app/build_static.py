@@ -70,19 +70,8 @@ def main(out):
     landing = server.landing().replace("Everything below runs the real pipeline, live.",
                                        "Every page below was produced by the real pipeline.")
     landing = re.sub(r"<h2>1 · Generate a fresh task, live</h2>.*?</form></div>", lambda m: section, landing, flags=re.S)
-    try_card = ("<h2>Try your own package photo</h2><div class=card style='background:#fdf3ea'><p style='margin:0 0 12px'>"
-                "Upload a photo of any real label, ask a question, and a vision model answers with the PACKSENSE "
-                "protocol, including the honest <b>CANNOT DETERMINE</b>. Free models available; the photo and your "
-                "OpenRouter key go straight from your browser to OpenRouter.</p>"
-                "<a class='btn orange' href=try.html>Try your photo →</a></div>")
-    landing = landing.replace("<h2>2 · Explore the results</h2>", try_card + "<h2>2 · Explore the results</h2>", 1)
-    landing = landing.replace("<a href='/benchmark'>Benchmark</a>",
-                              "<a href='/benchmark'>Benchmark</a><a href='try.html'>Try your photo</a>", 1)
     (out / "index.html").write_text(relink(landing), encoding="utf-8")
-    from eval.runner import PROMPT_TEMPLATE, SYSTEM
-    page = (ROOT / "app" / "try.html").read_text(encoding="utf-8")
-    page = page.replace('/*SYSTEM*/""', json.dumps(SYSTEM)).replace('/*TEMPLATE*/""', json.dumps(PROMPT_TEMPLATE))
-    (out / "try.html").write_text(page, encoding="utf-8")
+    (out / "try.html").write_text(server.try_page(), encoding="utf-8")
     print(out, len(cards), "fresh tasks")
 
 

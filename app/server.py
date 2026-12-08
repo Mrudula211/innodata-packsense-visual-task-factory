@@ -69,7 +69,8 @@ def page(title, body):
     return (f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,"
             f"initial-scale=1'><title>{html.escape(title)}</title><style>{STYLE}</style></head><body>"
             f"<header><b>PACKSENSE</b><a href='/'>Home</a><a href='/reported'>Reported set</a>"
-            f"<a href='/benchmark'>Benchmark</a><a href='{REPO}' target=_blank>GitHub</a></header>"
+            f"<a href='/benchmark'>Benchmark</a><a href='try.html'>Try your photo</a>"
+            f"<a href='{REPO}' target=_blank>GitHub</a></header>"
             f"<main>{body}</main></body></html>")
 
 
@@ -108,6 +109,11 @@ shortcut that caused it. Everything below runs the real pipeline, live.</p>
 <p class=note style="margin-top:10px">Builds the scene, renders it, runs the capture ladder, proves the answer with
 both oracles, then re-validates the result from its seed. Takes 2–30 s. Seeds that cannot be proven legible are
 rejected, and the page tells you why.</p></form></div>
+
+<h2>Try your own package photo</h2><div class=card style='background:#fdf3ea'><p style='margin:0 0 12px'>
+Upload a photo of any real label, ask a question, and a vision model answers with the PACKSENSE protocol, including
+the honest <b>CANNOT DETERMINE</b>. Free models available; the photo and your OpenRouter key go straight from your
+browser to OpenRouter.</p><a class='btn orange' href=try.html>Try your photo →</a></div>
 
 <h2>2 · Explore the results</h2>
 <div class=grid>
@@ -181,6 +187,13 @@ def fresh(params):
     return doc
 
 
+def try_page():
+    """Upload-your-own-photo page, filled with the benchmark's exact prompt."""
+    from eval.runner import PROMPT_TEMPLATE, SYSTEM
+    doc = (ROOT / "app" / "try.html").read_text(encoding="utf-8")
+    return doc.replace('/*SYSTEM*/""', json.dumps(SYSTEM)).replace('/*TEMPLATE*/""', json.dumps(PROMPT_TEMPLATE))
+
+
 def build_reviews():
     export(ROOT / "tasks/final", ROOT / "tasks/final_review.html", [ROOT / "results/final"])
     export(ROOT / "tasks/full", ROOT / "tasks/full_review.html", [ROOT / "results/full"])
@@ -208,6 +221,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.redirect("/tasks/final_review.html")
         if parts == ["benchmark"]:
             return self.redirect("/tasks/full_review.html")
+        if parts == ["try.html"]:
+            return self.send(200, try_page())
+        if parts in (["index.html"], ["reported.html"], ["benchmark.html"]):
+            return self.redirect({"index.html": "/", "reported.html": "/reported",
+                                  "benchmark.html": "/benchmark"}[parts[0]])
         if parts == ["health"]:
             return self.send(200, "ok", "text/plain")
         if parts[0] in STATIC and len(parts) > 1:

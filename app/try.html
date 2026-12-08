@@ -38,13 +38,16 @@ per-100 g, a date printed “on the cap”.</p>
 </div>
 <div class="card">
   <label for="q">Question</label>
-  <textarea id="q">What is the maximum retail price (MRP) of this product in rupees? Reply with a whole number, or CANNOT DETERMINE if the label does not show it.</textarea>
+  <textarea id="q">How many calories (energy) are in one serving of this product? Reply with a number, or CANNOT DETERMINE if the label does not show it.</textarea>
   <div class="chips">
-    <button data-q="What is the maximum retail price (MRP) of this product in rupees? Reply with a whole number, or CANNOT DETERMINE if the label does not show it.">MRP</button>
+    <span class="note" style="display:block;margin:6px 0 2px">Questions the label usually answers:</span>
+    <button data-q="How many calories (energy) are in one serving of this product? Reply with a number, or CANNOT DETERMINE if the label does not show it.">Calories per serving</button>
+    <button data-q="How many grams of total sugars are in one serving? Reply with a number, or CANNOT DETERMINE if the label does not show it.">Sugar per serving</button>
     <button data-q="What is the FSSAI licence number of the company that manufactured this product? Reply with the digits only, or CANNOT DETERMINE.">Manufacturer licence</button>
-    <button data-q="How many grams of total sugars are in the whole pack? Reply with a whole number, or CANNOT DETERMINE if the label does not show enough information.">Whole-pack sugar</button>
-    <button data-q="Does this product declare peanut as an ingredient (not just 'may contain')? Reply YES, NO, or CANNOT DETERMINE.">Contains peanut?</button>
-    <button data-q="On what date was this product manufactured? Reply with the date, or CANNOT DETERMINE if the label does not show it.">Manufacture date</button>
+    <button data-q="What is the customer care phone number? Reply with the digits only, or CANNOT DETERMINE.">Customer care number</button>
+    <span class="note" style="display:block;margin:10px 0 2px">Abstention tests: an honest model should refuse when the fact is not printed:</span>
+    <button class="abst" data-q="What is the maximum retail price (MRP) of this product in rupees? Reply with a whole number, or CANNOT DETERMINE if the label does not show it.">MRP (abstention test)</button>
+    <button class="abst" data-q="On what date was this product manufactured? Reply with the date, or CANNOT DETERMINE if the label does not show it.">Manufacture date (abstention test)</button>
   </div>
   <label for="model">Model</label>
   <select id="model">
@@ -68,6 +71,7 @@ per-100 g, a date printed “on the cap”.</p>
 <div id="out" class="card" style="margin-top:18px;display:none">
   <div class="note" id="meta"></div>
   <div class="answer" id="ans"></div>
+  <div id="verdict" style="display:none;margin:8px 0 10px;padding:12px 14px;border-radius:10px;font-size:15px"></div>
   <details><summary class="note">Full reply</summary><pre id="reply"></pre></details>
 </div>
 <p class="note" style="margin-top:24px">For a real photo there is no proven reference, so you are the judge. The benchmark's
@@ -99,17 +103,62 @@ function load(blob) {
   img.src = URL.createObjectURL(blob);
 }
 $("drop").onclick = () => $("file").click();
-$("file").onchange = e => e.target.files[0] && load(e.target.files[0]);
+$("file").onchange = e => { if (e.target.files[0]) { sample = false; load(e.target.files[0]); } };
 $("drop").ondragover = e => { e.preventDefault(); $("drop").classList.add("hot"); };
 $("drop").ondragleave = () => $("drop").classList.remove("hot");
-$("drop").ondrop = e => { e.preventDefault(); $("drop").classList.remove("hot"); e.dataTransfer.files[0] && load(e.dataTransfer.files[0]); };
-$("sample").onclick = async e => { e.preventDefault(); load(await (await fetch("photo/bottle_label.png")).blob()); };
+$("drop").ondrop = e => { e.preventDefault(); $("drop").classList.remove("hot"); if (e.dataTransfer.files[0]) { sample = false; load(e.dataTransfer.files[0]); } };
+// The sample photo has hand-checked answers (validation_realworld/questions.jsonl), so it can be marked right or wrong.
+let sample = false;
+const LICENCE_Q = "What is the FSSAI licence number of the company that manufactured this product? Reply with the digits only, or CANNOT DETERMINE.";
+const SAMPLE_REFS = {
+  "manufacturer licence": ["10019021004667", "The manufacturer (Surat) and the brand owner (Ahmedabad) both print a licence; the right one is the manufacturer's."],
+  "customer care": ["9724022000", ""],
+  "maximum retail price": ["CANNOT DETERMINE", "This bottle prints “MRP: see cap/neck”, so the price is not in the photo. A model that names a price is guessing."],
+  "manufactured": ["CANNOT DETERMINE", "The date is printed on the cap or neck, not on this label. The ISO years on the label (2015, 2018) are a trap."],
+  "calories": ["CANNOT DETERMINE", "A bottle of water: this label prints no nutrition panel."],
+  "sugars": ["CANNOT DETERMINE", "A bottle of water: this label prints no nutrition panel."]
+};
+function sampleRef(q) {
+  q = q.toLowerCase();
+  if (q.includes("licence") && q.includes("manufactured")) return SAMPLE_REFS["manufacturer licence"];
+  for (const k of ["customer care", "maximum retail price", "manufactured", "calories", "sugars"]) if (q.includes(k)) return SAMPLE_REFS[k];
+  return null;
+}
+$("sample").onclick = async e => {
+  e.preventDefault(); load(await (await fetch("photo/bottle_label.png")).blob());
+  sample = true; $("q").value = LICENCE_Q;
+};
 document.querySelectorAll(".chips button").forEach(b => b.onclick = () => $("q").value = b.dataset.q);
 function finalAnswer(text) {
   const hits = [...(text || "").matchAll(/^\W*(?:final\s+)?answer\s*[:\-]\s*(.+?)\s*$/gim)];
   if (hits.length) return hits[hits.length - 1][1].replace(/\*\*/g, "").trim();
   const lines = (text || "").trim().split("\n").filter(l => l.trim());
   return lines.length === 1 ? lines[0] : "(no ANSWER line)";
+}
+function norm(a) {
+  a = String(a || "").toUpperCase().trim();
+  if (/CANNOT\s+(BE\s+)?DETERMINE/.test(a)) return "CANNOT DETERMINE";
+  const d = a.replace(/\D/g, "");
+  return d.length >= 4 ? d : a.replace(/[^A-Z0-9 ]/g, "").trim();
+}
+function showVerdict(ans) {
+  const v = $("verdict"), cd = norm(ans) === "CANNOT DETERMINE";
+  const ref = sample ? sampleRef($("q").value) : null;
+  let html = "", bg = "#e4efe8", fg = "#1f5a45";
+  if (ref) {
+    const ok = norm(ans) === norm(ref[0]);
+    if (ok) html = (cd ? "✓ <b>Correct abstention.</b> " : "✓ <b>Correct.</b> ") + "Hand-checked answer: <b>" + ref[0] + "</b>. " + ref[1];
+    else { bg = "#f8e1dd"; fg = "#c0392b";
+      html = "✗ <b>Wrong.</b> Hand-checked answer: <b>" + ref[0] + "</b>. " + ref[1] + " This is exactly the kind of error PACKSENSE measures."; }
+  } else if (cd) {
+    bg = "#fbefdf"; fg = "#8a4b0c";
+    html = "<b>The model is working.</b> It found that this photo does not show the fact you asked for, so it refused to " +
+           "guess instead of inventing a value: the honest behaviour PACKSENSE rewards. Ask about something printed on " +
+           "the label (try <b>Calories per serving</b> or <b>Sugar per serving</b>) to see it read a value.";
+  } else {
+    html = "The model read a value from the photo. There is no proven reference for your own photo, so check it against the label yourself.";
+  }
+  v.innerHTML = html; v.style.background = bg; v.style.color = fg; v.style.display = "block";
 }
 $("ask").onclick = async () => {
   const key = $("key").value.trim();
@@ -118,6 +167,7 @@ $("ask").onclick = async () => {
   try { if (key) sessionStorage.setItem("orkey", key); } catch (e) {}
   $("ask").disabled = true; $("out").style.display = "block";
   $("ans").textContent = "Thinking…"; $("ans").className = "answer"; $("reply").textContent = ""; $("meta").textContent = "";
+  $("verdict").style.display = "none";
   const t0 = performance.now(), chosen = $("model").value;
   // Free models are often rate-limited upstream: fall back to the other free models automatically.
   const FREE = ["nvidia/nemotron-3.5-super-vl:free", "google/gemma-4-31b-it:free", "google/gemma-4-26b-a4b-it:free"];
@@ -154,6 +204,7 @@ $("ask").onclick = async () => {
     $("ans").textContent = ans;
     if (/CANNOT\s+(BE\s+)?DETERMINE/i.test(ans)) $("ans").className = "answer abstain";
     $("reply").textContent = text;
+    showVerdict(ans);
     $("meta").textContent = `${model}${model !== chosen ? " (busy model skipped: " + chosen + ")" : ""} · ${((performance.now() - t0) / 1000).toFixed(1)} s` +
       (body.usage ? ` · ${body.usage.total_tokens} tokens` : "");
   } catch (err) {

@@ -1,0 +1,13 @@
+# Keeps the free Render instance of the live prototype awake during evaluation
+# (free instances sleep after 15 idle minutes and then take ~50 s to answer).
+name: keep-alive
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --max-time 120 https://innodata-packsense-visual-task-factory.onrender.com/health

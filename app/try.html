@@ -83,7 +83,8 @@ try { $("key").value = sessionStorage.getItem("orkey") || ""; } catch (e) {}
 // the server makes the call. On a static host the request fails and the page asks for the visitor's own key.
 let serverMode = false;
 fetch("api/config").then(r => r.ok ? r.json() : {}).then(c => {
-  if (c && c.server_key) { serverMode = true; $("keybox").style.display = "none"; $("serverbox").style.display = "block"; }
+  if (c && c.server_key) { serverMode = true; $("keybox").style.display = "none"; $("serverbox").style.display = "block";
+    $("model").value = "google/gemini-3-flash-preview"; }
 }).catch(() => {});
 function load(blob) {
   const img = new Image();

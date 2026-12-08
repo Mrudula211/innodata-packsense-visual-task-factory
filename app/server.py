@@ -110,15 +110,16 @@ real package label and test a vision model on it.</p></div>
 </div>
 
 <h2 id=generate>1 · Generate a fresh task, live</h2>
-<div class=card><form action=/fresh method=get>
+<div class=card><form action=/fresh method=get onsubmit="var b=this.querySelector('button');b.disabled=true;b.textContent='Generating + validating… (up to ~40 s)';document.getElementById('wait').style.display='block'">
 <div class=row><div><label>Seed (any whole number)</label><input name=seed type=number value=4242 min=0 max=999999999></div>
 <div><label>Question family</label><select name=family><option value="">any (from seed)</option>{fam_opts}</select></div>
 <div><label>Capture</label><select name=degraded><option value=1>phone capture (glare, blur, tilt, JPEG)</option>
 <option value=0>clean</option></select></div>
 <div style="flex:0"><button class="btn green" type=submit>Generate</button></div></div>
 <p class=note style="margin-top:10px">Builds the scene, renders it, runs the capture ladder, proves the answer with
-both oracles, then re-validates the result from its seed. Takes 2–30 s. Seeds that cannot be proven legible are
-rejected, and the page tells you why.</p></form></div>
+both oracles, then re-validates the result from its seed. Takes about 5–40 s on this free server (clean
+captures are fastest); a seed you have already generated opens instantly. Seeds that cannot be proven legible are
+rejected, and the page tells you why.</p><p id=wait style='display:none;margin:8px 0 0;color:#1f7a4d;font-weight:600'>⏳ Building the scene, running the capture ladder, proving the answer with both oracles, then re-validating from the seed… please keep this tab open.</p></form></div>
 
 <h2>Try your own package photo</h2><div class=card style='background:#fdf3ea'><p style='margin:0 0 12px'>
 Upload a photo of any real label, ask a question, and a vision model answers with the PACKSENSE protocol, including
@@ -289,6 +290,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     build_reviews()
+    # Warm the cache for the form's default values so the first "Generate" click is instant.
+    threading.Thread(target=fresh, args=({"seed": ["4242"], "family": [""], "degraded": ["1"]},), daemon=True).start()
     port = int(os.environ.get("PORT", "7860"))
     print(f"PACKSENSE app on http://0.0.0.0:{port}", flush=True)
     ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()

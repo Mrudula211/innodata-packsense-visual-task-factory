@@ -26,9 +26,11 @@ SEEDS = (4242, 7001, 9310)
 def relink(doc, depth=0):
     up = "../" * depth
     doc = doc.replace("href='/'", f"href='{up}index.html'").replace("href='/#generate'", f"href='{up}index.html#generate'")
-    doc = doc.replace("href='try.html'", f"href='{up}try.html'")
+    doc = doc.replace("href='try.html'", f"href='{up}try.html'").replace("href='/try.html'", f"href='{up}try.html'")
     doc = doc.replace("href='/reported'", f"href='{up}reported.html'").replace("href=/reported", f"href={up}reported.html")
     doc = doc.replace("href='/benchmark'", f"href='{up}benchmark.html'").replace("href=/benchmark", f"href={up}benchmark.html")
+    doc = doc.replace("live server · tasks generated and validated on demand",
+                      "static mirror · pages pre-built by the real pipeline")
     return doc.replace("src=/photo/", f"src={up}photo/")
 
 
@@ -41,7 +43,7 @@ def main(out):
     for name, results in (("final", "reported"), ("full", "benchmark")):
         shutil.copytree(ROOT / "tasks" / name, out / "data" / name)
         export(out / "data" / name, out / f"{results}.html", [ROOT / "results" / name])
-        server.add_nav(out / f"{results}.html")
+        server.add_nav(out / f"{results}.html", active="rep" if name == "final" else "bench")
         page = out / f"{results}.html"
         page.write_text(relink(page.read_text(encoding="utf-8")), encoding="utf-8")
     shutil.copytree(ROOT / "validation_realworld", out / "photo", ignore=shutil.ignore_patterns("*.py", "results"))
@@ -61,24 +63,9 @@ def main(out):
         f"<a class=tile href='fresh/{k}.html'><b>{f}</b><span>seed {s} · {'phone' if d else 'clean'}</span>"
         f"<em>{'validated ✓' if ok else 'rejected by validation'}</em></a>"
         for f, s, d, k, ok in cards)
-    section = (
-        "<h2 id=generate>1 · Freshly generated tasks</h2><div class=card><p class=note style='margin:0 0 12px'>Each task below was "
-        "generated from its seed by the real pipeline, proven by both oracles and re-validated from the seed when this "
-        "site was built. Run <code>python app/server.py</code> (or the Docker <code>fresh</code> command) to generate "
-        "any seed on demand.</p><div class=tiles>" + gallery + "</div></div>"
-        "<style>.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}"
-        ".tile{display:block;background:#fff;border:1px solid #dde2ea;border-radius:10px;padding:10px;text-decoration:none;"
-        "color:#0f1016}.tile:hover{border-color:#176eb8}.tile b{display:block;text-transform:capitalize}"
-        ".tile span{display:block;font-size:13px;color:#5b616d}.tile em{font-size:12px;color:#1f7a4d;font-style:normal}"
-        "code{background:#eef1f5;padding:1px 5px;border-radius:4px}</style>")
-    landing = server.landing().replace("Everything below runs the real pipeline, live.",
-                                       "Every page below was produced by the real pipeline.")
-    landing = re.sub(r"<h2 id=generate>1 · Generate a fresh task, live</h2>.*?</form></div>", lambda m: section, landing,
-                     flags=re.S)
-    landing = landing.replace("Create a brand-new\ntask from any seed. Watch it get proven and re-validated.",
-                              "Open any freshly generated\ntask below and see how it was proven and re-validated.")
-    (out / "index.html").write_text(relink(landing), encoding="utf-8")
-    (out / "try.html").write_text(server.try_page(), encoding="utf-8")
+    (out / "index.html").write_text(relink(server.landing(gallery=gallery)), encoding="utf-8")
+    (out / "hero.png").write_bytes(server.hero()["png"])
+    (out / "try.html").write_text(relink(server.try_page(static=True)), encoding="utf-8")
     print(out, len(cards), "fresh tasks")
 
 

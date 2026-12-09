@@ -487,7 +487,11 @@ class Handler(BaseHTTPRequestHandler):
         if cache:
             self.send_header("Cache-Control", "public, max-age=86400")
         self.end_headers()
-        self.wfile.write(data)
+        if self.command != "HEAD":  # HEAD gets the same status and headers, with no body
+            self.wfile.write(data)
+
+    def do_HEAD(self):
+        self.do_GET()
 
     def do_GET(self):
         url = urlparse(self.path)
@@ -502,6 +506,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.redirect("/tasks/full_review.html")
         if parts == ["try.html"] or parts == ["tasks", "try.html"]:
             return self.send(200, try_page())
+        if parts == ["favicon.ico"]:
+            return self.send(204, b"", "image/x-icon", cache=True)
         if parts == ["hero.png"]:
             return self.send(200, hero()["png"], "image/png", cache=True)
         if parts == ["api", "config"]:
